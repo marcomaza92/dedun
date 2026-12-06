@@ -1,0 +1,632 @@
+{
+ "endeca:siteState": {
+  "siteId": "/superSite"
+ },
+ "contents": [
+  {
+   "@type": "NeticelS_CategoryLandingPage",
+   "MainCategoryContentN": [
+    {
+     "@type": "NeticelS_CategoryBreadcrumbs"
+    },
+    {
+     "@type": "NeticelS_CategoryGridProd",
+     "totalNumRecs": 6,
+     "recsPerPage": 6,
+     "firstRecNum": 1,
+     "lastRecNum": 6,
+     "records": [
+      {
+       "detailsAction": {
+        "recordState": "/dulce-de-leche-ilolay-x-400-gr-/_/A-2080303-2080303-s?format=json"
+       },
+       "attributes": {
+        "product.brand": [
+         "ILOLAY"
+        ],
+        "product.displayName": [
+         "DULCE DE LECHE ILOLAY X 400 GR."
+        ],
+        "product.ean": [
+         "7790787153664"
+        ],
+        "product.mediumImage.url": [
+         "//statics.dinoonline.com.ar/imagenes/medium_150x150/2080303_m.jpg"
+        ],
+        "product.fraccionVta": [
+         "0.0"
+        ],
+        "product.repositoryId": [
+         "prod2080303"
+        ],
+        "product.category": [
+         "Dulce de Leche"
+        ],
+        "sku.activePrice": [
+         "2690.000000"
+        ],
+        "product.pesable": [
+         "No"
+        ]
+       },
+       "records": [
+        {
+         "attributes": {
+          "product.brand": [
+           "ILOLAY"
+          ],
+          "product.displayName": [
+           "DULCE DE LECHE ILOLAY X 400 GR."
+          ],
+          "product.ean": [
+           "7790787153664"
+          ],
+          "product.mediumImage.url": [
+           "//statics.dinoonline.com.ar/imagenes/medium_150x150/2080303_m.jpg"
+          ],
+          "product.priceListPair": [
+           "salePrices_listPrices"
+          ],
+          "product.fraccionVta": [
+           "0.0"
+          ],
+          "product.oferta": [
+           "No"
+          ],
+          "product.siteId": [
+           "superSite"
+          ],
+          "product.rangocapacidad": [
+           "De 251 a 500 Gr."
+          ],
+          "sku.repositoryId": [
+           "2080303"
+          ],
+          "product.repositoryId": [
+           "prod2080303"
+          ],
+          "sku.precioUniReff": [
+           "6725.000000"
+          ],
+          "product.filtro4": [
+           "x 400 gr"
+          ],
+          "product.disponible": [
+           "Disponible"
+          ],
+          "product.category": [
+           "Dulce de Leche"
+          ],
+          "sku.activePrice": [
+           "2690.000000"
+          ],
+          "product.contenidoTotal": [
+           "0.4"
+          ],
+          "allAncestors.displayName": [
+           "Almacén",
+           "Dulce de Leche",
+           "Dulces",
+           "SuperMami"
+          ],
+          "product.pesable": [
+           "No"
+          ],
+          "product.disp_1": [
+           "1"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "detailsAction": {
+        "recordState": "/gaseosa-coca-cola-botella-no-retornable-x-2-500-cc-/_/A-3080288-3080288-s?format=json"
+       },
+       "attributes": {
+        "product.brand": [
+         "COCA COLA"
+        ],
+        "product.displayName": [
+         "GASEOSA COCA COLA BOTELLA NO RETORNABLE X 2.500 CC."
+        ],
+        "product.ean": [
+         "7790895005794"
+        ],
+        "product.mediumImage.url": [
+         "//statics.dinoonline.com.ar/imagenes/medium_150x150/3080288_m.jpg"
+        ],
+        "product.fraccionVta": [
+         "0.0"
+        ],
+        "product.repositoryId": [
+         "prod3080288"
+        ],
+        "product.category": [
+         "Colas "
+        ],
+        "sku.activePrice": [
+         "6390.000000"
+        ],
+        "product.pesable": [
+         "No"
+        ]
+       },
+       "records": [
+        {
+         "attributes": {
+          "product.brand": [
+           "COCA COLA"
+          ],
+          "product.displayName": [
+           "GASEOSA COCA COLA BOTELLA NO RETORNABLE X 2.500 CC."
+          ],
+          "product.ean": [
+           "7790895005794"
+          ],
+          "product.mediumImage.url": [
+           "//statics.dinoonline.com.ar/imagenes/medium_150x150/3080288_m.jpg"
+          ],
+          "product.priceListPair": [
+           "salePrices_listPrices"
+          ],
+          "product.fraccionVta": [
+           "0.0"
+          ],
+          "product.oferta": [
+           "No"
+          ],
+          "product.siteId": [
+           "superSite"
+          ],
+          "product.rangocapacidad": [
+           "De 2,01 a 2,5 Lts."
+          ],
+          "sku.repositoryId": [
+           "3080288"
+          ],
+          "product.repositoryId": [
+           "prod3080288"
+          ],
+          "sku.precioUniReff": [
+           "2556.000000"
+          ],
+          "product.filtro4": [
+           "Más de 2 lts."
+          ],
+          "product.disponible": [
+           "Disponible"
+          ],
+          "product.category": [
+           "Colas "
+          ],
+          "sku.activePrice": [
+           "6390.000000"
+          ],
+          "product.contenidoTotal": [
+           "2.5"
+          ],
+          "allAncestors.displayName": [
+           "Bebidas",
+           "Colas ",
+           "Gaseosas",
+           "SuperMami"
+          ],
+          "product.pesable": [
+           "No"
+          ],
+          "product.disp_1": [
+           "1"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "detailsAction": {
+        "recordState": "/huevo-avicola-mediterranea-blanco-n-2-x-12-un-/_/A-3520004-3520004-s?format=json"
+       },
+       "attributes": {
+        "product.brand": [
+         "AVICOLA MEDITERRANEA"
+        ],
+        "product.displayName": [
+         "HUEVO AVICOLA MEDITERRANEA BLANCO Nº2 X 12 UN."
+        ],
+        "product.ean": [
+         "7798075740022"
+        ],
+        "product.mediumImage.url": [
+         "//statics.dinoonline.com.ar/imagenes/medium_150x150/3520004_m.jpg"
+        ],
+        "product.fraccionVta": [
+         "0.0"
+        ],
+        "product.repositoryId": [
+         "prod3520004"
+        ],
+        "product.category": [
+         "Huevos"
+        ],
+        "sku.activePrice": [
+         "3750.000000"
+        ],
+        "product.pesable": [
+         "No"
+        ]
+       },
+       "records": [
+        {
+         "attributes": {
+          "product.brand": [
+           "AVICOLA MEDITERRANEA"
+          ],
+          "product.displayName": [
+           "HUEVO AVICOLA MEDITERRANEA BLANCO Nº2 X 12 UN."
+          ],
+          "product.ean": [
+           "7798075740022"
+          ],
+          "product.mediumImage.url": [
+           "//statics.dinoonline.com.ar/imagenes/medium_150x150/3520004_m.jpg"
+          ],
+          "product.priceListPair": [
+           "salePrices_listPrices"
+          ],
+          "product.unidMedReff": [
+           "Unidad"
+          ],
+          "product.fraccionVta": [
+           "0.0"
+          ],
+          "product.oferta": [
+           "No"
+          ],
+          "product.siteId": [
+           "superSite"
+          ],
+          "product.rangocapacidad": [
+           "De 6 a 12 Un."
+          ],
+          "sku.repositoryId": [
+           "3520004"
+          ],
+          "product.repositoryId": [
+           "prod3520004"
+          ],
+          "sku.precioUniReff": [
+           "312.500000"
+          ],
+          "product.filtro4": [
+           "x 12 un."
+          ],
+          "product.disponible": [
+           "Disponible"
+          ],
+          "product.category": [
+           "Huevos"
+          ],
+          "sku.activePrice": [
+           "3750.000000"
+          ],
+          "product.contenidoTotal": [
+           "12.0"
+          ],
+          "allAncestors.displayName": [
+           "Fresco",
+           "Frutas y Verduras",
+           "Huevos",
+           "SuperMami"
+          ],
+          "product.pesable": [
+           "No"
+          ],
+          "product.disp_1": [
+           "1"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "detailsAction": {
+        "recordState": "/papel-higienico-campanita-doble-hoja-ultra-x-4-un-x-30-mt-/_/A-2720429-2720429-s?format=json"
+       },
+       "attributes": {
+        "product.brand": [
+         "CAMPANITA"
+        ],
+        "product.displayName": [
+         "PAPEL HIGIENICO CAMPANITA DOBLE HOJA ULTRA X 4 UN. X 30 MT."
+        ],
+        "product.ean": [
+         "7791070000856"
+        ],
+        "product.mediumImage.url": [
+         "//statics.dinoonline.com.ar/imagenes/medium_150x150/2720429_m.jpg"
+        ],
+        "product.fraccionVta": [
+         "0.0"
+        ],
+        "product.repositoryId": [
+         "prod2720429"
+        ],
+        "product.category": [
+         "Papel Higiénico"
+        ],
+        "sku.activePrice": [
+         "2699.000000"
+        ],
+        "product.pesable": [
+         "No"
+        ]
+       },
+       "records": [
+        {
+         "attributes": {
+          "product.brand": [
+           "CAMPANITA"
+          ],
+          "product.displayName": [
+           "PAPEL HIGIENICO CAMPANITA DOBLE HOJA ULTRA X 4 UN. X 30 MT."
+          ],
+          "product.ean": [
+           "7791070000856"
+          ],
+          "product.mediumImage.url": [
+           "//statics.dinoonline.com.ar/imagenes/medium_150x150/2720429_m.jpg"
+          ],
+          "product.priceListPair": [
+           "salePrices_listPrices"
+          ],
+          "product.fraccionVta": [
+           "0.0"
+          ],
+          "product.oferta": [
+           "No"
+          ],
+          "product.siteId": [
+           "superSite"
+          ],
+          "product.rangocapacidad": [
+           "De 80 a 180 Mts."
+          ],
+          "sku.repositoryId": [
+           "2720429"
+          ],
+          "product.repositoryId": [
+           "prod2720429"
+          ],
+          "sku.precioUniReff": [
+           "22.490000"
+          ],
+          "product.disponible": [
+           "Disponible"
+          ],
+          "product.category": [
+           "Papel Higiénico"
+          ],
+          "sku.activePrice": [
+           "2699.000000"
+          ],
+          "product.contenidoTotal": [
+           "120.0"
+          ],
+          "allAncestors.displayName": [
+           "Limpieza",
+           "Papel Higiénico",
+           "Papeles",
+           "SuperMami"
+          ],
+          "product.pesable": [
+           "No"
+          ],
+          "product.disp_1": [
+           "1"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "detailsAction": {
+        "recordState": "/banana-ecuador-x-kg-/_/A-3390128-3390128-s?format=json"
+       },
+       "attributes": {
+        "product.displayName": [
+         "BANANA ECUADOR X KG."
+        ],
+        "product.ean": [
+         "2390128000005"
+        ],
+        "product.mediumImage.url": [
+         "//statics.dinoonline.com.ar/imagenes/medium_150x150/3390128_m.jpg"
+        ],
+        "product.fraccionVta": [
+         "500.0"
+        ],
+        "product.repositoryId": [
+         "prod3390128"
+        ],
+        "product.category": [
+         "Frutas"
+        ],
+        "sku.activePrice": [
+         "2.990000"
+        ],
+        "product.pesable": [
+         "Si"
+        ]
+       },
+       "records": [
+        {
+         "attributes": {
+          "product.displayName": [
+           "BANANA ECUADOR X KG."
+          ],
+          "product.ean": [
+           "2390128000005"
+          ],
+          "product.mediumImage.url": [
+           "//statics.dinoonline.com.ar/imagenes/medium_150x150/3390128_m.jpg"
+          ],
+          "product.priceListPair": [
+           "salePrices_listPrices"
+          ],
+          "product.unidMedReff": [
+           "Kilogramo"
+          ],
+          "product.fraccionVta": [
+           "500.0"
+          ],
+          "product.oferta": [
+           "No"
+          ],
+          "product.siteId": [
+           "superSite"
+          ],
+          "product.rangocapacidad": [
+           "De 504 Gr. a 1 Kg."
+          ],
+          "sku.repositoryId": [
+           "3390128"
+          ],
+          "product.repositoryId": [
+           "prod3390128"
+          ],
+          "sku.precioUniReff": [
+           "2990.000000"
+          ],
+          "product.disponible": [
+           "Disponible"
+          ],
+          "product.category": [
+           "Frutas"
+          ],
+          "sku.activePrice": [
+           "2.990000"
+          ],
+          "product.contenidoTotal": [
+           "1.0"
+          ],
+          "allAncestors.displayName": [
+           "Fresco",
+           "Frutas",
+           "Frutas y Verduras",
+           "SuperMami"
+          ],
+          "product.pesable": [
+           "Si"
+          ],
+          "product.disp_1": [
+           "1"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "detailsAction": {
+        "recordState": "/cereal-nestum-banana-x-225-gr-/_/A-2150848-2150848-s?format=json"
+       },
+       "attributes": {
+        "product.brand": [
+         "NESTUM"
+        ],
+        "product.displayName": [
+         "CEREAL NESTUM BANANA X 225 GR."
+        ],
+        "product.ean": [
+         "8445290615879"
+        ],
+        "product.mediumImage.url": [
+         "//statics.dinoonline.com.ar/imagenes/medium_150x150/2150848_m.jpg"
+        ],
+        "product.fraccionVta": [
+         "0.0"
+        ],
+        "product.repositoryId": [
+         "prod2150848"
+        ],
+        "product.category": [
+         "Alimento para Bebé"
+        ],
+        "sku.activePrice": [
+         "6449.000000"
+        ],
+        "product.pesable": [
+         "No"
+        ]
+       },
+       "records": [
+        {
+         "attributes": {
+          "product.brand": [
+           "NESTUM"
+          ],
+          "product.displayName": [
+           "CEREAL NESTUM BANANA X 225 GR."
+          ],
+          "product.ean": [
+           "8445290615879"
+          ],
+          "product.mediumImage.url": [
+           "//statics.dinoonline.com.ar/imagenes/medium_150x150/2150848_m.jpg"
+          ],
+          "product.priceListPair": [
+           "salePrices_listPrices"
+          ],
+          "product.fraccionVta": [
+           "0.0"
+          ],
+          "product.oferta": [
+           "No"
+          ],
+          "product.siteId": [
+           "superSite"
+          ],
+          "product.rangocapacidad": [
+           "De 101 a 250 Gr."
+          ],
+          "sku.repositoryId": [
+           "2150848"
+          ],
+          "product.repositoryId": [
+           "prod2150848"
+          ],
+          "sku.precioUniReff": [
+           "28662.220000"
+          ],
+          "product.disponible": [
+           "Disponible"
+          ],
+          "product.category": [
+           "Alimento para Bebé"
+          ],
+          "sku.activePrice": [
+           "6449.000000"
+          ],
+          "product.contenidoTotal": [
+           "0.23"
+          ],
+          "allAncestors.displayName": [
+           "Alimento para Bebé",
+           "Bebé",
+           "SuperMami"
+          ],
+          "product.pesable": [
+           "No"
+          ],
+          "product.disp_1": [
+           "0"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
