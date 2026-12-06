@@ -1,0 +1,22 @@
+{
+ "endeca:siteState": {
+  "siteId": "/superSite"
+ },
+ "contents": [
+  {
+   "@type": "NeticelS_CategoryLandingPage",
+   "MainCategoryContentN": [
+    {
+     "@type": "NeticelS_CategoryBreadcrumbs"
+    },
+    {
+     "@type": "NeticelS_CategoryGridProd",
+     "totalNumRecs": 0,
+     "recsPerPage": 3,
+     "firstRecNum": 0,
+     "lastRecNum": 0
+    }
+   ]
+  }
+ ]
+}
