@@ -31,6 +31,7 @@ Read `.prds/0001-shopping-assistant/DESIGN-RESEARCH.md`. In short:
 - **Cozy**: warm, soft palette with rounded shapes and generous spacing, in light and dark
 - **Accessible**: WCAG 2.2 AA contrast, 48px targets, never colour alone
 - **Friendly empty states** on every data-driven view
+- **Spanish copy** (Argentina, voseo: "Ingresá", "Elegí", "Marcá") in every frame; use the PTS wording for empty states
 
 ## Workflow (per D-XX issue)
 

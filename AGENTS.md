@@ -10,6 +10,7 @@ Plugs the global generic skills (`~/.claude/skills/`) into this project. Files i
 - **Package manager**: pnpm
 - **No Tailwind. No inline styles.**
 - **Design tool**: Pencil, single file `designs/dedun.pen`
+- **Language**: interface copy in Spanish (Argentina, voseo) for now; code, comments, commits and docs in English; i18n later
 
 ## Code layout
 
