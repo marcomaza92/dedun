@@ -54,3 +54,5 @@ next-env.d.ts
 designs/screenshots/
 .worktrees/
 __pycache__/
+/playwright-report/
+/test-results/
