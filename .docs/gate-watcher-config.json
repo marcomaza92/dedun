@@ -20,14 +20,14 @@
     [
       "D-01",
       "DED-17",
-      "authentication screens",
-      "Sign-up (email and password only), login, reset password, update password. PTS section 11."
+      "login screen",
+      "One screen in Spanish: a \"Continuar con Google\" button, a short privacy line, a loading state and an error state. No sign-up or password pages. PTS section 11."
     ],
     [
       "D-02",
       "DED-18",
       "profile page",
-      "Avatar, name, email, password reset, theme. PTS section 11."
+      "Name, theme, avatar and sign-out. No password or email change. PTS section 11."
     ],
     [
       "D-03",
@@ -128,12 +128,12 @@
   "fe_issues": {
     "DEV-01": [
       "DED-24",
-      "Add sign-up, login and password reset. Email and password only; confirmation required; rate limits on sign-up",
+      "Add sign-in with Google. A new user signs in with Google and lands in the app; protected routes redirect to the login screen; sign-out works; failures show the error state",
       "D-01, I-05, Q-01"
     ],
     "DEV-02": [
       "DED-25",
-      "Add the profile page. Avatar, name, email change, password reset and theme work",
+      "Add the profile page. Name, theme and avatar work; sign-out works",
       "D-02, DEV-01"
     ],
     "DEV-03": [
@@ -190,6 +190,11 @@
       "DED-37",
       "Build the suggested list for next month. Each suggestion shows its reason; season factors editable; empty state",
       "D-07, DEV-05, DEV-04, DEV-11"
+    ],
+    "DEV-16": [
+      "DED-48",
+      "Translate the interface to Spanish. No English text is visible; html lang is es; lint and build pass",
+      "I-02"
     ]
   },
   "qa_triggers": {
@@ -198,7 +203,7 @@
         "DEV-01"
       ],
       "DED-38",
-      "Test sign-up, login and password reset"
+      "Test sign-in with Google"
     ],
     "Q-03": [
       [
@@ -257,7 +262,7 @@
     ],
     "Q-02": [
       "DED-38",
-      "Test sign-up, login and password reset",
+      "Test sign-in with Google",
       "DEV-01"
     ],
     "Q-03": [
@@ -304,7 +309,8 @@
     "DEV-10",
     "DEV-11",
     "DEV-12",
-    "DEV-13"
+    "DEV-13",
+    "DEV-16"
   ],
   "regression_issue": "Q-09",
   "regression_lid": "DED-45",
