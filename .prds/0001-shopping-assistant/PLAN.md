@@ -38,6 +38,7 @@ Tested from a local machine on 2026-12-05. Samples were small.
 | A Carrefour search for "huevos" returns toys and Easter items before or among eggs | Matching must filter by category |
 | Carrefour's best-seller sort returned the same order as the default for one query | "Popular" ranking is unproven |
 | 24 searches, 4 at a time, took 3.2 s | About 1 minute to price a new 200-item list |
+| `dinoonline.com.ar` is branded "Super MaMi" with a Dino tag, and `supermami.com.ar` returned a byte-identical response (278,658 bytes) for the same search | Probably one storefront; confirm before building two adapters |
 
 Dino branch selection has not been investigated.
 
@@ -222,3 +223,4 @@ Mobile-first, simple and friendly, a cozy warm palette, one clear primary action
 | Question | Default |
 |---|---|
 | Which email provider? | Resend, as in Yorokobu; needs a verified sending domain |
+| Interface language: Spanish (voseo) or English? | Not decided; the messages in this plan are drafted in English |
