@@ -1,0 +1,249 @@
+/* Mobile first: 320 is one column with the action in thumb reach. */
+.page {
+  min-height: 100dvh;
+  display: flex;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.layout {
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 48px 24px 32px;
+}
+
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.basket {
+  width: 44px;
+  height: 44px;
+}
+
+.brand {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.pitch {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.headline {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.sub {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.panel {
+  padding-top: 32px;
+}
+
+/* Visible only in the split desktop layout. */
+.title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button:disabled {
+  cursor: progress;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.4s;
+  }
+}
+
+.note {
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--muted-foreground);
+}
+
+.error {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius-m);
+  background: var(--color-error);
+  color: var(--color-error-foreground);
+}
+
+.alertIcon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+}
+
+.errorTitle {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.errorText {
+  margin-top: 2px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* Tablet: everything sits in one centered card. */
+@media (min-width: 640px) {
+  .page {
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+  }
+
+  .layout {
+    width: 100%;
+    max-width: 480px;
+    min-height: 0;
+    padding: 40px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    background: var(--card);
+    color: var(--card-foreground);
+    box-shadow: var(--shadow-card);
+  }
+
+  .hero {
+    flex: none;
+  }
+
+  .panel {
+    padding-top: 32px;
+  }
+}
+
+/* Desktop: brand on the left, sign-in card on the right. */
+@media (min-width: 1024px) {
+  .page {
+    padding: 0;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: none;
+    min-height: 100dvh;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .hero {
+    align-items: flex-start;
+    justify-content: center;
+    padding: 48px 96px;
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+    text-align: left;
+  }
+
+  .pitch {
+    max-width: 400px;
+  }
+
+  .panel {
+    align-self: center;
+    justify-self: center;
+    width: 440px;
+    max-width: calc(100% - 48px);
+    padding: 40px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    background: var(--card);
+    color: var(--card-foreground);
+    box-shadow: var(--shadow-card);
+  }
+
+  .title {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    margin-bottom: 24px;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+}
