@@ -72,7 +72,7 @@ const Toolbar = ({
 
   const save = () => {
     onSaveSession(
-      sessionName.trim() || `Session ${new Date().toLocaleDateString()}`,
+      sessionName.trim() || `Sesión ${new Date().toLocaleDateString("es-AR")}`,
     );
     setSessionName("");
     setIsSaving(false);
@@ -80,23 +80,23 @@ const Toolbar = ({
 
   return (
     <div className={styles.toolbar}>
-      <span className={controls.label}>People</span>
+      <span className={controls.label}>Personas</span>
       <input
         className={controls.input}
         value={personName}
-        placeholder="Person name"
+        placeholder="Nombre de la persona"
         onChange={(event) => setPersonName(event.target.value)}
         onKeyDown={(event) => event.key === "Enter" && addPerson()}
       />
       <button className={controls.button} onClick={addPerson}>
-        + Add
+        + Agregar
       </button>
       {people.map((person) => (
         <span key={person.id} className={styles.chip}>
           {person.name}
           <button
             className={controls.remove}
-            aria-label={`Remove ${person.name}`}
+            aria-label={`Quitar a ${person.name}`}
             onClick={() => onRemovePerson(person.id)}
           >
             ×
@@ -119,7 +119,7 @@ const Toolbar = ({
             <input
               className={controls.input}
               value={sessionName}
-              placeholder="Session name"
+              placeholder="Nombre de la sesión"
               autoFocus
               onChange={(event) => setSessionName(event.target.value)}
               onKeyDown={(event) => {
@@ -128,13 +128,13 @@ const Toolbar = ({
               }}
             />
             <button className={controls.primary} onClick={save}>
-              Save
+              Guardar
             </button>
             <button
               className={controls.button}
               onClick={() => setIsSaving(false)}
             >
-              Cancel
+              Cancelar
             </button>
           </>
         ) : (
@@ -143,11 +143,11 @@ const Toolbar = ({
             onClick={() => setIsSaving(true)}
             disabled={!hasRows}
           >
-            Save session
+            Guardar sesión
           </button>
         )}
         <button className={controls.button} onClick={onAddRow}>
-          + Row
+          + Fila
         </button>
       </div>
     </div>

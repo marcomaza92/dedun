@@ -8,7 +8,7 @@ const Summary = ({ people, rows }: GroceryList) => (
     <div className={styles.card}>
       <p className={controls.label}>Total</p>
       <p className={styles.amount}>{formatCurrency(grandTotal(rows))}</p>
-      <p className={controls.label}>All items</p>
+      <p className={controls.label}>Todos los productos</p>
     </div>
     {people.map((person) => (
       <div key={person.id} className={`${styles.card} ${styles.person}`}>
@@ -16,12 +16,12 @@ const Summary = ({ people, rows }: GroceryList) => (
         <p className={styles.amount}>
           {formatCurrency(personTotal(rows, person.id))}
         </p>
-        <p className={controls.label}>Share</p>
+        <p className={controls.label}>Parte</p>
       </div>
     ))}
     {people.length === 0 && (
       <p className={`${controls.label} ${styles.empty}`}>
-        Add people to see per-person totals
+        Agregá personas para ver los totales de cada una
       </p>
     )}
   </div>

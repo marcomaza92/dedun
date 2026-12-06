@@ -28,25 +28,25 @@ const GroceryTable = ({ people, rows, onUpdateRow, onRemoveRow }: Props) => {
       <table className={styles.table}>
         <thead>
           <tr className={styles.groups}>
-            <th colSpan={5}>Item</th>
+            <th colSpan={5}>Producto</th>
             {people.length > 0 && (
               <th colSpan={distributionColumns} className={styles.divided}>
-                Distribution
+                Reparto
               </th>
             )}
             <th />
           </tr>
           <tr className={styles.columns}>
-            <th>Name</th>
-            <th>Category</th>
-            <th className={styles.number}>Quantity</th>
-            <th className={styles.number}>Unit price</th>
-            <th className={styles.number}>Sub-total price</th>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th className={styles.number}>Cantidad</th>
+            <th className={styles.number}>Precio unitario</th>
+            <th className={styles.number}>Subtotal</th>
             {people.map((person) => (
               <Fragment key={person.id}>
                 <th className={styles.divided}>{person.name}</th>
-                <th className={styles.number}>Quantity</th>
-                <th className={styles.number}>Sub-total price</th>
+                <th className={styles.number}>Cantidad</th>
+                <th className={styles.number}>Subtotal</th>
               </Fragment>
             ))}
             <th />
@@ -56,7 +56,7 @@ const GroceryTable = ({ people, rows, onUpdateRow, onRemoveRow }: Props) => {
           {rows.length === 0 && (
             <tr>
               <td colSpan={6 + distributionColumns} className={styles.empty}>
-                No items — import a CSV or add rows manually
+                Sin productos — importá un CSV o agregá filas a mano
               </td>
             </tr>
           )}
@@ -65,7 +65,7 @@ const GroceryTable = ({ people, rows, onUpdateRow, onRemoveRow }: Props) => {
               <td className={styles.nameCell}>
                 <textarea
                   className={`${styles.field} ${styles.name}`}
-                  aria-label="Name"
+                  aria-label="Nombre"
                   value={row.name}
                   maxLength={80}
                   rows={2}
@@ -77,7 +77,7 @@ const GroceryTable = ({ people, rows, onUpdateRow, onRemoveRow }: Props) => {
               <td>
                 <input
                   className={styles.field}
-                  aria-label="Category"
+                  aria-label="Categoría"
                   value={row.category}
                   onChange={(event) =>
                     onUpdateRow(row.id, { category: event.target.value })
@@ -87,7 +87,7 @@ const GroceryTable = ({ people, rows, onUpdateRow, onRemoveRow }: Props) => {
               <td className={styles.number}>
                 <input
                   className={`${styles.field} ${styles.quantity}`}
-                  aria-label="Quantity"
+                  aria-label="Cantidad"
                   type="number"
                   value={row.quantity}
                   onChange={(event) =>
@@ -100,7 +100,7 @@ const GroceryTable = ({ people, rows, onUpdateRow, onRemoveRow }: Props) => {
               <td className={styles.number}>
                 <input
                   className={`${styles.field} ${styles.price}`}
-                  aria-label="Unit price"
+                  aria-label="Precio unitario"
                   type="number"
                   value={row.unitPrice}
                   onChange={(event) =>
@@ -123,7 +123,7 @@ const GroceryTable = ({ people, rows, onUpdateRow, onRemoveRow }: Props) => {
                     <td className={styles.number}>
                       <input
                         className={`${styles.field} ${styles.quantity}`}
-                        aria-label={`${person.name} quantity`}
+                        aria-label={`Cantidad de ${person.name}`}
                         type="number"
                         value={quantity}
                         onChange={(event) =>
@@ -145,7 +145,7 @@ const GroceryTable = ({ people, rows, onUpdateRow, onRemoveRow }: Props) => {
               <td>
                 <button
                   className={controls.remove}
-                  aria-label="Remove row"
+                  aria-label="Quitar fila"
                   onClick={() => onRemoveRow(row.id)}
                 >
                   ×
