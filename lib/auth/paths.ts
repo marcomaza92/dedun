@@ -1,8 +1,11 @@
 export const LOGIN_PATH = "/login";
 export const DEFAULT_REDIRECT = "/lists";
 
-/** Paths that can be opened without a session. Everything else is protected. */
-const PUBLIC_PREFIXES = ["/login", "/auth"];
+/**
+ * Paths that can be opened without a session. Everything else is protected.
+ * `/api/cron` has no user: each handler checks `CRON_SECRET` itself.
+ */
+const PUBLIC_PREFIXES = ["/login", "/auth", "/api/cron"];
 
 export function isPublicPath(pathname: string): boolean {
   return PUBLIC_PREFIXES.some(
