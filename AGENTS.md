@@ -68,6 +68,16 @@ PR titles use the Linear identifier: `[DED-XX] type(scope): description`.
 - [PA: Dedun](https://linear.app/dedun/document/pa-dedun-37b6c0c5ea9f)
 - [PTS: Shopping assistant](https://linear.app/dedun/document/pts-shopping-assistant-a60875787e6a)
 
+## Autonomous mode (v0.0.1 run)
+
+For the v0.0.1 run the owner has pre-approved everything. Do **not** ask the owner questions and do not wait for an answer in Linear.
+
+- When something is unclear, pick the simplest option that fits `.prds/0001-shopping-assistant/PLAN.md`, write one row in `DECISIONS.md`, and continue.
+- Put the decision in your PR description too, under "Assumptions".
+- The owner's session reviews, ticks checklists, merges PRs and applies migrations. You still open a PR for your own work, link it to the Linear issue, and stop. You never merge or approve your own work.
+- The interface is Spanish (Argentina, voseo). Sign-in is Google only.
+- If you are truly blocked (a missing secret, or a service that is down), say exactly what is missing in a Linear comment and finish the rest of the issue.
+
 ## Current state (2026-12-06)
 
 Phase 0. Pipeline and issues created; Gate 0 awaits approval. No shopping-assistant feature is implemented beyond the migrated calculator.
