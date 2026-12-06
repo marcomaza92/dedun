@@ -154,12 +154,12 @@
     "DEV-06": [
       "DED-29",
       "Add user-defined measures and size parsing. Parser tests pass on real names from both stores; maple and x3 pack behave as described",
-      "DEV-03"
+      "Q-01"
     ],
     "DEV-07": [
       "DED-30",
       "Add Dino and Carrefour adapters for Córdoba. Region checked against both websites; per-user search limit; works from Vercel",
-      "DEV-03"
+      "Q-01"
     ],
     "DEV-08": [
       "DED-32",

@@ -28,8 +28,8 @@ Created 2026-12-06 in the [Dedun project](https://linear.app/dedun/project/dedun
 | DEV-03 | DED-26 | Store private lists and list history | D-03, I-06, DEV-01 |
 | DEV-04 | DED-27 | Build the shared empty state | D-03, DEV-01 |
 | DEV-05 | DED-28 | Record purchases and import the old session archive | DEV-03 |
-| DEV-06 | DED-29 | Add user-defined measures and size parsing | DEV-03 |
-| DEV-07 | DED-30 | Add Dino and Carrefour adapters for Córdoba | DEV-03 |
+| DEV-06 | DED-29 | Add user-defined measures and size parsing | Q-01 |
+| DEV-07 | DED-30 | Add Dino and Carrefour adapters for Córdoba | Q-01 |
 | I-07 | DED-31 | Save weekly price snapshots | DEV-07 |
 | DEV-08 | DED-32 | Price lists in batches | DEV-06, DEV-07 |
 | DEV-09 | DED-33 | Build the product choice screen | D-04, DEV-08 |
@@ -48,3 +48,4 @@ Created 2026-12-06 in the [Dedun project](https://linear.app/dedun/project/dedun
 | DEV-14 | DED-46 | Release to production | Q-09 |
 | DEV-15 | DED-47 | Evaluate Copilot pre-selection | DEV-10 |
 | DEV-16 | DED-48 | Translate the interface to Spanish | I-02 |
+| I-08 | DED-49 | Record Google-only sign-in and Spanish interface in the plan | — |
