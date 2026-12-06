@@ -1,22 +1,31 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { parseCsv, toCsv } from "../_lib/csv";
 import { downloadFile } from "../_lib/download";
 import { importJson, saveSession, useSessions } from "../_lib/sessions";
 import type { GroceryList, GroceryRow } from "../_lib/types";
+import { usePricing } from "../_lib/usePricing";
 import GroceryTable from "./GroceryTable";
+import PricingProgress from "./PricingProgress";
 import SessionArchive from "./SessionArchive";
 import Summary from "./Summary";
 import Toolbar from "./Toolbar";
 import styles from "./GroceryCalculator.module.css";
 
 const EMPTY_LIST: GroceryList = { people: [], rows: [] };
+// The calculator is one local list until lists move to the database (DEV-03).
+const CALCULATOR_LIST_ID = "calculator";
 
 const GroceryCalculator = () => {
   const [{ people, rows }, setList] = useState<GroceryList>(EMPTY_LIST);
   const [notice, setNotice] = useState("");
   const sessions = useSessions();
+  const pricingItems = useMemo(
+    () => rows.map(({ id, name }) => ({ id, name })),
+    [rows],
+  );
+  const pricing = usePricing(CALCULATOR_LIST_ID, pricingItems);
 
   const addPerson = (name: string) => {
     const id = crypto.randomUUID();
@@ -124,6 +133,7 @@ const GroceryCalculator = () => {
         }
         onSaveSession={(name) => saveSession({ name, people, rows })}
       />
+      <PricingProgress pricing={pricing} />
       <p className={styles.hint}>
         Formato CSV — columnas: name, category, quantity, unit price
       </p>
