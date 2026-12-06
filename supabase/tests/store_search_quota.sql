@@ -1,4 +1,4 @@
--- Check for DEV-07 (DED-30). Run after 20261206130000_store_search_quota.sql is
+-- Check for DEV-07 (DED-30). Run after 20261206131000_store_search_quota.sql is
 -- applied, e.g. in the Supabase SQL editor or via `execute_sql`. Everything rolls
 -- back; it raises on the first failed expectation and ends with a NOTICE on success.
 begin;
