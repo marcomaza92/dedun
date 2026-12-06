@@ -47,7 +47,7 @@ Uber says shoppers can choose how unavailable items are replaced ([newsroom](htt
 11. **One compact header row**: menu, logo, search, list count (Jumbo, Carrefour).
 12. **Three levels of button emphasis**: one primary, one soft secondary, one text link (Uber Eats).
 13. **Sideways category chips** as shortcuts (Carrefour, Coto).
-14. **Plain Argentine Spanish in voseo** if the interface is in Spanish (Coto). The language is an open question.
+14. **Plain Argentine Spanish in voseo** (Coto). Decided: the interface is in Spanish for now.
 
 Avoid: banners above the content, floating overlays, icon-only add buttons, cut-off names, raw unit prices, long capitalised legal text.
 
