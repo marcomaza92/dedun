@@ -26,6 +26,17 @@ function wait(ms: number, signal?: AbortSignal): Promise<void> {
   });
 }
 
+/** What a refusal page says, so "blocked" tells the owner who blocked and why. */
+async function describeRefusal(response: Response): Promise<string> {
+  try {
+    const text = await response.text();
+    const title = /<title[^>]*>([^<]{1,80})/i.exec(text)?.[1]?.trim();
+    return title ?? text.replace(/\s+/g, " ").trim().slice(0, 80);
+  } catch {
+    return "";
+  }
+}
+
 /**
  * GET or POST JSON to a store and return the parsed body. Every failure is a
  * `StoreError`, so callers can tell "no results" apart from "request failed".
@@ -65,7 +76,12 @@ export async function fetchJson(
     }
 
     if (response.status === 403 || response.status === 429) {
-      throw new StoreError("blocked", store, `${store} refused the request (${response.status})`);
+      const detail = await describeRefusal(response);
+      throw new StoreError(
+        "blocked",
+        store,
+        `${store} refused the request (${response.status})${detail ? `: ${detail}` : ""}`,
+      );
     }
     if (response.status >= 500) {
       lastError = new StoreError("unavailable", store, `${store} answered ${response.status}`);

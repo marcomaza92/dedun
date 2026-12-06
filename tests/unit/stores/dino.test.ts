@@ -185,6 +185,14 @@ describe("dino adapter", () => {
       await expect(adapter.search("leche")).rejects.toMatchObject({ kind: "blocked", store: "dino" });
     });
 
+    it("says what the refusal page says", async () => {
+      const stub = fakeFetch(
+        () => new Response("<html><head><title>Access Denied</title></head></html>", { status: 403 }),
+      );
+      const adapter = createDinoAdapter({ http: { fetch: stub.fetch, retries: 0 } });
+      await expect(adapter.search("leche")).rejects.toThrow("dino refused the request (403): Access Denied");
+    });
+
     it("reports a web page served with a 200 as blocked", async () => {
       const stub = fakeFetch(() => new Response("<html>Estamos trabajando en el sitio</html>"));
       const adapter = createDinoAdapter({ http: { fetch: stub.fetch, retries: 0 } });

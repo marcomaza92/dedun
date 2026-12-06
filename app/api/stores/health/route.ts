@@ -9,6 +9,8 @@ import { getStoreAdapters, type RegionCheck, type StoreAdapter } from "@/lib/sto
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+// Run close to Argentina: Dino refused requests from Vercel's default region.
+export const preferredRegion = "gru1";
 
 const CACHE_MS = 5 * 60 * 1000;
 
