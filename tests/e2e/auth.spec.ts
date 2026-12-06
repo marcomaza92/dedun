@@ -19,12 +19,12 @@ test.describe("sign-in", () => {
     await expect(
       page.getByRole("heading", { level: 1, name: "Armá tu lista de compras" }),
     ).toBeVisible();
-    await expect(page.getByRole("alert")).toHaveCount(0);
+    await expect(page.getByRole("region", { name: "Ingresá a Dedun" }).getByRole("alert")).toHaveCount(0);
   });
 
   test("a failed sign-in shows the error state with a retry button", async ({ page }) => {
     await page.goto("/login?error=google");
-    await expect(page.getByRole("alert")).toContainText(
+    await expect(page.getByRole("region", { name: "Ingresá a Dedun" }).getByRole("alert")).toContainText(
       "No pudimos ingresar con Google",
     );
     await expect(
@@ -35,6 +35,6 @@ test.describe("sign-in", () => {
   test("a callback without a code returns to the error state", async ({ page }) => {
     await page.goto("/auth/callback?error=access_denied");
     await expect(page).toHaveURL(/\/login\?error=google$/);
-    await expect(page.getByRole("alert")).toBeVisible();
+    await expect(page.getByRole("region", { name: "Ingresá a Dedun" }).getByRole("alert")).toBeVisible();
   });
 });
