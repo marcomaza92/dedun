@@ -26,5 +26,6 @@
     "eslint-config-next": "15.5.29",
     "typescript": "^5",
     "vitest": "^5.1.2"
-  }
+  },
+  "packageManager": "pnpm@10.13.1"
 }
