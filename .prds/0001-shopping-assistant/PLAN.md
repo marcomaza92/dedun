@@ -68,7 +68,7 @@ Next.js App Router (server components, server actions, route handlers)
 | `/suggested` | Next month's suggested list |
 | `/favorites` | Favorite products |
 | `/dashboard` | Statistics |
-| `/profile` | Avatar, name, email, password, theme |
+| `/profile` | Avatar, name, theme, sign-out |
 
 ## 5. Data model
 
@@ -146,7 +146,7 @@ Price comparisons need snapshots from two different months, so snapshots start i
 
 Store categories differ, so dedun needs its own category list and a mapping from each store.
 
-## 11. Sign-up and profile
+## 11. Sign-in and profile
 
 **Sign-in** is Google only, with one button on `/login` ("Continuar con Google"). The first sign-in creates the account and fills the profile name and photo from Google. There are no passwords, no confirmation emails and no reset. Options considered and why: `AUTH-OPTIONS.md`.
 
@@ -162,7 +162,7 @@ Anyone with a Google account can sign in, so keep Supabase's auth rate limits an
 
 - 1,500 credits a month. Estimated, not measured: about 3 credits per 200-item list on Claude Haiku 5.5, about 120 on Claude Opus 5.5, before runtime overhead.
 - Use only to pre-select among candidates; prices always come from the stores.
-- Before building: check GitHub's terms for other users (sign-up is open) on a personal plan, and whether the Copilot SDK runtime fits the hosting.
+- Before building: check GitHub's terms for other users (anyone with a Google account can sign in) on a personal plan, and whether the Copilot SDK runtime fits the hosting.
 - Keep it behind one `matchProducts()` function.
 
 ## 13. Empty states
