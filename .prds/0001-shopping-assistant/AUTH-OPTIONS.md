@@ -1,6 +1,6 @@
 # Dedun — sign-in options without password reset
 
-Status: proposal, awaiting a decision · 2026-12-06. Facts come from the Supabase docs read on that date; items I could not confirm are marked.
+Status: **decided 2026-12-06: Google sign-in only (option A).** Email code (option B) may come later. Facts come from the Supabase docs read on that date; items I could not confirm are marked.
 
 ## The real constraint is email, not the reset
 
@@ -46,7 +46,39 @@ Open points to check before building A: whether Google's "testing" mode for the 
 
 If B with Gmail SMTP is chosen instead: `I-04` configures Gmail SMTP, `D-01` designs an email screen and a code screen, and `DEV-01` calls `signInWithOtp` and `verifyOtp`. Everything else above stays.
 
-## Decision needed
+## Setup checklist for Google sign-in
 
-1. A, B, or A then B?
-2. If A: create the Google Cloud project, or should I list the steps?
+Do these in order. Steps 1 to 3 and 5 are yours; I can do the rest once the values are in `.env`.
+
+**Google Cloud** ([console](https://console.cloud.google.com/))
+1. Create a project (for example "Dedun").
+2. Google Auth Platform: fill **Branding** (app name "Dedun", your support email) and set **Audience** to External.
+3. **Data Access**: add the scopes `openid`, `.../auth/userinfo.email` and `.../auth/userinfo.profile`. They are the basic scopes.
+   - While the app is in *Testing*, only the Google accounts you list as test users can sign in. Add yours and the second user's, or publish the app to production. I have not confirmed what Google asks for when publishing with basic scopes only; the console will say.
+
+**Supabase** (after the project exists)
+4. Note the project URL, the project ref and the keys (listed below).
+5. Back in Google Cloud, **Clients** → create a **Web application** client:
+   - Authorized redirect URI: `https://<project-ref>.supabase.co/auth/v1/callback`
+   - Authorized JavaScript origins: `http://localhost:3000` and the production address
+   - Copy the **Client ID** and **Client secret**.
+6. Supabase → Authentication → Providers → **Google**: enable it and paste the Client ID and secret.
+7. Authentication → URL Configuration: set the **Site URL** to the production address; add redirect URLs for `http://localhost:3000/**`, the production address `/**`, and a preview pattern such as `https://*-marco-mazas-projects.vercel.app/**` so preview deployments can sign in.
+8. Authentication → Providers → **Email**: turn it off, so Google is the only way in.
+
+**Values to put in `.env`**
+
+| Variable | Where it comes from |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Project settings → API |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Same page; the anon / publishable key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Same page; server-only |
+| `SUPABASE_PROJECT_REF` | The id in the project URL |
+| `SUPABASE_DB_PASSWORD` | Set when you create the project |
+| `SUPABASE_ACCESS_TOKEN` | Account → Access tokens; lets agents apply migrations and set auth options |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Step 5; only needed if agents should configure Supabase for you |
+| `NEXT_PUBLIC_APP_URL` | The production address Vercel gave you |
+
+**Vercel:** run `vercel login` and `vercel link` once from the repo (the project already exists). The agent then adds the Supabase variables to Vercel with the CLI.
+
+**Known limits.** On Google's consent screen people see the `supabase.co` address unless you set up a Supabase custom domain. Google cannot be automated in tests, so end-to-end tests create sessions through the Supabase admin API.

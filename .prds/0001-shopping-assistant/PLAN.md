@@ -1,6 +1,6 @@
 # Dedun — Shopping assistant: analysis and plan
 
-Status: draft, awaiting approval · 2026-12-05
+Status: Gate 0 approved · updated 2026-12-06
 
 ## 1. Goal
 
@@ -13,7 +13,7 @@ Expected peak: 2 users × 2 lists × 200 items.
 | Topic | Decision |
 |---|---|
 | Users | Separate accounts; lists and all personal data are private to each user |
-| Registration | Open sign-up on its own page, asking for as little as possible |
+| Sign-in | Google only. The first sign-in creates the account; there are no passwords and no email sending |
 | Hosting | Vercel with Supabase |
 | Top five | The products the user interacts with, selects or buys most |
 | Empty data | Every data-driven view has a friendly empty state |
@@ -63,7 +63,7 @@ Next.js App Router (server components, server actions, route handlers)
 
 | Route | Content |
 |---|---|
-| `/sign-up`, `/login`, `/reset-password`, `/update-password` | Auth |
+| `/login`, `/auth/callback` | Sign in with Google |
 | `/lists`, `/lists/[id]` | History and list editor (today's calculator) |
 | `/suggested` | Next month's suggested list |
 | `/favorites` | Favorite products |
@@ -148,15 +148,15 @@ Store categories differ, so dedun needs its own category list and a mapping from
 
 ## 11. Sign-up and profile
 
-**Sign-up** asks for email and password only. Name and avatar are optional and added later in the profile. The email must be confirmed before first use.
+**Sign-in** is Google only, with one button on `/login` ("Continuar con Google"). The first sign-in creates the account and fills the profile name and photo from Google. There are no passwords, no confirmation emails and no reset. Options considered and why: `AUTH-OPTIONS.md`.
 
-Because anyone can register, rely on email confirmation and Supabase's auth rate limits, and add a per-user limit on store searches. No CAPTCHA for now; add one if abuse appears.
+Anyone with a Google account can sign in, so keep Supabase's auth rate limits and a per-user limit on store searches. Make sign-in invite-only, or add a CAPTCHA, if abuse appears.
 
 **Profile**
 
 - Avatar upload to Supabase Storage, limited by type and size.
-- Name, email (change confirmed by email), password reset, theme.
-- **Email: Resend, as in Yorokobu, connected to Supabase Auth as its custom SMTP sender** (host `smtp.resend.com`, user `resend`, the API key as password). Sign-up confirmation and password reset need it: Supabase's built-in sender only delivers to project team members and is limited to 2 emails an hour ([SMTP docs](https://supabase.com/docs/guides/auth/auth-smtp)). Resend delivers to other people only once a sending domain is verified.
+- Name, theme and sign-out. The email comes from Google and cannot be changed here.
+- **No email sender is needed** while Google is the only sign-in. A later email-code sign-in would need one (Gmail SMTP, or a verified domain).
 
 ## 12. AI with Copilot Pro (optional, last)
 
@@ -192,7 +192,7 @@ Each phase is one or more PRs, with a Linear issue created before each.
 | # | Phase | Size | Done when |
 |---|---|---|---|
 | 0 | Groundwork: merge the calculator; upgrade Next.js; add Vitest and Playwright; set up Vercel and Supabase | S | Build and tests pass on the upgraded version |
-| 1 | Sign-up, auth and profile | M | A new user can sign up and confirm; two users can sign in, reset a password and edit their profile; neither can read the other's data (tested) |
+| 1 | Google sign-in and profile | M | A new user can sign in with Google; two users can sign in and edit their profile; neither can read the other's data (tested) |
 | 2 | Lists in the database, history, purchases, shared empty state, import of the old archive | M | A list survives a change of device; concurrent edits don't silently overwrite |
 | 3 | Measures and size parsing | M | Parser tests pass on real names from both stores; maple and x3 pack behave as in section 6 |
 | 4 | Store adapters, region, batch pricing, weekly snapshots | L | A 200-item list prices with progress and resumes after a failure; prices match both websites for a 20-item spot check |
@@ -212,7 +212,7 @@ Each phase is one or more PRs, with a Linear issue created before each.
 | Store terms may not allow this | Read them before phase 4; keep request volume low; cache prices |
 | Cloud hosting gets blocked | Test from the chosen host early in phase 4 |
 | Wrong region or promotions | Spot checks; call totals estimates; store list price and offer price separately |
-| Open sign-up is abused | Email confirmation, auth rate limits, per-user search limit; CAPTCHA if needed |
+| Anyone with a Google account can sign in | Auth rate limits, per-user search limit; invite-only or CAPTCHA if abuse appears |
 | Wrong automatic matches | Auto-accept only remembered or barcode matches |
 
 ## 17. Design direction
@@ -221,8 +221,8 @@ Mobile-first, simple and friendly, a cozy warm palette, one clear primary action
 
 ## 18. Open questions
 
-(Sign-in method without password reset: see `AUTH-OPTIONS.md`.)
+(Sign-in decided: Google only. See `AUTH-OPTIONS.md`.)
 
 | Question | Default |
 |---|---|
-| Which email provider? | Resend, as in Yorokobu; needs a verified sending domain |
+| Email sender | Not needed now. Needed only if an email-code sign-in is added later |
