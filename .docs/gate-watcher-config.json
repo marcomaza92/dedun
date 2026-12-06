@@ -7,9 +7,9 @@
   ],
   "roadmap_doc_id": "f64e5dda-4cdb-4fea-921c-a59b2a0bd5a2",
   "pts_url": "https://linear.app/dedun/document/pts-shopping-assistant-a60875787e6a",
-  "prod_url": "",
+  "prod_url": "https://dedun-ebon.vercel.app",
   "staging_url": "",
-  "supabase_project_ref": "",
+  "supabase_project_ref": "oiyjafxzfmkiyxcccemw",
   "gate0_issues": [
     "G-01",
     "G-02",

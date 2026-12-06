@@ -1,0 +1,23 @@
+# DECISIONS.md — assumptions made during the v0.0.1 run
+
+During the v0.0.1 run nobody answers questions. When something is unclear, **assume, record it here, and keep going**. Append one row per decision at the end of the table. If two branches conflict on this file, keep both rows.
+
+Row format: `| date | issue | decision | why | how to undo |`
+
+## Standing grants from the owner (2026-12-06)
+
+- All designs, Linear issues and GitHub PRs are pre-approved, and merging to `staging` and `main` is pre-approved, for the v0.0.1 run only. The order still applies: DS → D → DEV → Q → deploy to production.
+- The owner's Claude Code session ticks the review checklists, posts `/approve`, merges PRs and applies migrations. Spawned agents still do not merge their own PRs or approve their own work.
+- The standing rules that still hold: never commit secrets (the repo is public), priority never above High, never edit `DESIGN.md` by hand, tests must pass before a PR is ready.
+
+## Decisions
+
+| Date | Issue | Decision | Why | How to undo |
+|---|---|---|---|---|
+| 2026-12-06 | — | Sign-in is Google only; no passwords, no email sending | Needs no email sender; the owner chose it | Add an email-code issue later; see `.prds/0001-shopping-assistant/AUTH-OPTIONS.md` |
+| 2026-12-06 | — | Interface in Spanish (Argentina, voseo); i18n later | Owner decision | `DED-48` translates the existing screens |
+| 2026-12-06 | — | Production address is `https://dedun-ebon.vercel.app`; no custom domain | The owner has no domain for this app | Change `NEXT_PUBLIC_APP_URL` and the Supabase redirect URLs |
+| 2026-12-06 | — | Vercel previews and production share one Supabase project (no separate staging database) | One project exists; the app has no real users yet | Create a second Supabase project and split the keys per environment |
+| 2026-12-06 | — | Google consent screen stays in Testing mode with the owner and a second user as test users | Publishing needs Google review; v0.0.1 is for two people | Publish the app in Google Cloud |
+| 2026-12-06 | — | If a store blocks requests from Vercel or the data cannot be read, the price search degrades to manual price entry instead of failing the release | The plan lists this as the largest risk | Replace the adapter when a working source exists |
+| 2026-12-06 | — | Design review checklists are ticked by the owner's session without a human visual review | The owner asked to approve everything for v0.0.1 | Redo the design review before a public launch |
