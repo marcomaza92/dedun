@@ -1,0 +1,315 @@
+{
+  "armed": true,
+  "sub_app": "shopping assistant",
+  "team_id": "eeb52c88-dec8-48ac-99cb-cc373192d8be",
+  "project_ids": [
+    "32b43818-69be-4254-9050-cd353fa92f15"
+  ],
+  "roadmap_doc_id": "f64e5dda-4cdb-4fea-921c-a59b2a0bd5a2",
+  "pts_url": "https://linear.app/dedun/document/pts-shopping-assistant-a60875787e6a",
+  "prod_url": "",
+  "staging_url": "",
+  "supabase_project_ref": "",
+  "gate0_issues": [
+    "G-01",
+    "G-02",
+    "G-03",
+    "G-04"
+  ],
+  "design_issues": [
+    [
+      "D-01",
+      "DED-17",
+      "authentication screens",
+      "Sign-up (email and password only), login, reset password, update password. PTS section 11."
+    ],
+    [
+      "D-02",
+      "DED-18",
+      "profile page",
+      "Avatar, name, email, password reset, theme. PTS section 11."
+    ],
+    [
+      "D-03",
+      "DED-19",
+      "list history, list editor and empty states",
+      "/lists and /lists/[id], mark as purchased, archive import. PTS sections 5 and 13."
+    ],
+    [
+      "D-04",
+      "DED-20",
+      "product choice screen",
+      "Top 5 popular brands, top 5 cheapest, search again, pricing progress, totals per store. PTS section 7."
+    ],
+    [
+      "D-05",
+      "DED-21",
+      "favorites page",
+      "Pin, hide, empty state. PTS section 8."
+    ],
+    [
+      "D-06",
+      "DED-22",
+      "dashboard",
+      "Price change of top five, most expensive, cheaper next time; each block with its own empty state. PTS sections 10 and 13."
+    ],
+    [
+      "D-07",
+      "DED-23",
+      "suggested list",
+      "Suggestions with reasons, editable season factors, empty state. PTS section 9."
+    ]
+  ],
+  "ds_issues": {
+    "DS-01": "DED-16"
+  },
+  "d_to_ds_map": {
+    "D-01": "DS-01",
+    "D-02": "DS-01",
+    "D-03": "DS-01",
+    "D-04": "DS-01",
+    "D-05": "DS-01",
+    "D-06": "DS-01",
+    "D-07": "DS-01"
+  },
+  "design_dev_map": {
+    "D-01": [
+      "DEV-01",
+      [
+        "I-05",
+        "Q-01"
+      ]
+    ],
+    "D-02": [
+      "DEV-02",
+      [
+        "DEV-01"
+      ]
+    ],
+    "D-03": [
+      "DEV-03",
+      [
+        "I-06",
+        "DEV-01"
+      ]
+    ],
+    "D-04": [
+      "DEV-09",
+      [
+        "DEV-08"
+      ]
+    ],
+    "D-05": [
+      "DEV-11",
+      [
+        "DEV-04",
+        "DEV-10"
+      ]
+    ],
+    "D-06": [
+      "DEV-12",
+      [
+        "DEV-05",
+        "DEV-04",
+        "I-07",
+        "DEV-11"
+      ]
+    ],
+    "D-07": [
+      "DEV-13",
+      [
+        "DEV-05",
+        "DEV-04",
+        "DEV-11"
+      ]
+    ]
+  },
+  "multi_dep_unlocks": [],
+  "fe_issues": {
+    "DEV-01": [
+      "DED-24",
+      "Add sign-up, login and password reset. Email and password only; confirmation required; rate limits on sign-up",
+      "D-01, I-05, Q-01"
+    ],
+    "DEV-02": [
+      "DED-25",
+      "Add the profile page. Avatar, name, email change, password reset and theme work",
+      "D-02, DEV-01"
+    ],
+    "DEV-03": [
+      "DED-26",
+      "Store private lists and list history. Row-level security tested between two users; a list survives a change of device; edits do not silently overwrite",
+      "D-03, I-06, DEV-01"
+    ],
+    "DEV-04": [
+      "DED-27",
+      "Build the shared empty state. Matches the design; distinct from loading and error states; used by list history",
+      "D-03, DEV-01"
+    ],
+    "DEV-05": [
+      "DED-28",
+      "Record purchases and import the old session archive. A purchase keeps its prices and date after the list is edited",
+      "DEV-03"
+    ],
+    "DEV-06": [
+      "DED-29",
+      "Add user-defined measures and size parsing. Parser tests pass on real names from both stores; maple and x3 pack behave as described",
+      "DEV-03"
+    ],
+    "DEV-07": [
+      "DED-30",
+      "Add Dino and Carrefour adapters for Córdoba. Region checked against both websites; per-user search limit; works from Vercel",
+      "DEV-03"
+    ],
+    "DEV-08": [
+      "DED-32",
+      "Price lists in batches. 200 items with progress; resumes after a failure",
+      "DEV-06, DEV-07"
+    ],
+    "DEV-09": [
+      "DED-33",
+      "Build the product choice screen. Top 5 popular brands and top 5 cheapest; search again; empty state",
+      "D-04, DEV-08"
+    ],
+    "DEV-10": [
+      "DED-34",
+      "Remember matches and compare totals per store. Repricing a known list asks for no choices; missing items are flagged",
+      "DEV-09"
+    ],
+    "DEV-11": [
+      "DED-35",
+      "Add favorites and product activity. Derived from activity; pin and hide; empty state",
+      "D-05, DEV-04, DEV-10"
+    ],
+    "DEV-12": [
+      "DED-36",
+      "Build the dashboard. Figures match a hand calculation; each block has its empty state",
+      "D-06, DEV-05, DEV-04, I-07, DEV-11"
+    ],
+    "DEV-13": [
+      "DED-37",
+      "Build the suggested list for next month. Each suggestion shows its reason; season factors editable; empty state",
+      "D-07, DEV-05, DEV-04, DEV-11"
+    ]
+  },
+  "qa_triggers": {
+    "Q-02": [
+      [
+        "DEV-01"
+      ],
+      "DED-38",
+      "Test sign-up, login and password reset"
+    ],
+    "Q-03": [
+      [
+        "DEV-02"
+      ],
+      "DED-39",
+      "Test the profile page"
+    ],
+    "Q-04": [
+      [
+        "DEV-03",
+        "DEV-04",
+        "DEV-05"
+      ],
+      "DED-40",
+      "Test lists, history, purchases and empty states"
+    ],
+    "Q-05": [
+      [
+        "DEV-06",
+        "DEV-07",
+        "DEV-08",
+        "DEV-09",
+        "DEV-10"
+      ],
+      "DED-41",
+      "Test measures, pricing and product choice"
+    ],
+    "Q-06": [
+      [
+        "DEV-11"
+      ],
+      "DED-42",
+      "Test favorites"
+    ],
+    "Q-07": [
+      [
+        "DEV-12"
+      ],
+      "DED-43",
+      "Test the dashboard"
+    ],
+    "Q-08": [
+      [
+        "DEV-13"
+      ],
+      "DED-44",
+      "Test the suggested list"
+    ]
+  },
+  "qa_spawn": {
+    "Q-01": [
+      "DED-15",
+      "Set up Vitest, Playwright and CI",
+      "none"
+    ],
+    "Q-02": [
+      "DED-38",
+      "Test sign-up, login and password reset",
+      "DEV-01"
+    ],
+    "Q-03": [
+      "DED-39",
+      "Test the profile page",
+      "DEV-02"
+    ],
+    "Q-04": [
+      "DED-40",
+      "Test lists, history, purchases and empty states",
+      "DEV-03, DEV-04, DEV-05"
+    ],
+    "Q-05": [
+      "DED-41",
+      "Test measures, pricing and product choice",
+      "DEV-06, DEV-07, DEV-08, DEV-09, DEV-10"
+    ],
+    "Q-06": [
+      "DED-42",
+      "Test favorites",
+      "DEV-11"
+    ],
+    "Q-07": [
+      "DED-43",
+      "Test the dashboard",
+      "DEV-12"
+    ],
+    "Q-08": [
+      "DED-44",
+      "Test the suggested list",
+      "DEV-13"
+    ]
+  },
+  "all_dev_keys": [
+    "DEV-01",
+    "DEV-02",
+    "DEV-03",
+    "DEV-04",
+    "DEV-05",
+    "DEV-06",
+    "DEV-07",
+    "DEV-08",
+    "DEV-09",
+    "DEV-10",
+    "DEV-11",
+    "DEV-12",
+    "DEV-13"
+  ],
+  "regression_issue": "Q-09",
+  "regression_lid": "DED-45",
+  "staging_issue": "DEV-14",
+  "staging_lid": "DED-46",
+  "releases": [],
+  "cycle_sequence": []
+}

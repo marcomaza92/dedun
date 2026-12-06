@@ -1,0 +1,8 @@
+#!/bin/sh
+branch=$(git branch --show-current)
+if [ "$branch" = "main" ]; then
+  echo "❌ Direct commits to 'main' are blocked."
+  echo "   Switch to staging or a feature branch first."
+  echo "   Only hotfixes and release merges touch main — and those go through PRs."
+  exit 1
+fi

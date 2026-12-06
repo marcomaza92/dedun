@@ -39,3 +39,18 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+!.env.example
+
+# agentic pipeline: local settings and runtime artifacts
+.claude/settings.local.json
+.docs/mcp-configs/
+.docs/gate-watcher.log
+.docs/gate-watcher-nohup.out
+.docs/gate-watcher-state.json
+.docs/gate-watcher-map.json
+.docs/pending-agents.json
+.docs/agent-logs/
+.docs/design-screenshots/
+designs/screenshots/
+.worktrees/
+__pycache__/
