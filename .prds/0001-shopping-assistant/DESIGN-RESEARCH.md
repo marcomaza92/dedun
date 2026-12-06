@@ -15,6 +15,22 @@ Read from public product pages and articles on 2026-12-06, not from hands-on use
 | Precios Claros, Pricely, Mirá | Compare a whole basket across chains; barcode search (Pricely) | [overview](https://www.naranjax.com/blog/herramientas-gratis-para-comparar-precios-en-argentina-y-obtener-reintegros) |
 | Baymard grocery research | Show "buy again" where shoppers already look, not in a long order history; show substitutions inside the cart and let people pick their own; swap "Add" for a quantity stepper once added | [Baymard](https://baymard.com/blog/online-grocery-ecommerce-ux-2026) |
 
+## Argentine stores on a phone
+
+Screenshots of each home page at 390 px wide, taken 2026-12-06 with a headless browser.
+
+| Site | What it does | Take |
+|---|---|---|
+| Dino / Super MaMi ([dinoonline.com.ar](https://www.dinoonline.com.ar/super/home)) | Yellow header with menu, logo and search icon. Two-column product grid: large price, "x un.", price without national taxes, struck-through old price, name cut at two lines, a cart button with only an icon. The unit price is printed raw ("$ 3900.0 x Kilogramo1"). A floating help bubble and a promo pop-up cover content | The two-column grid with a big price and a struck old price scans fast. Avoid covering overlays, icon-only add buttons, cut names and raw unit prices |
+| Carrefour ([carrefour.com.ar](https://www.carrefour.com.ar/)) | A large search field ("¿Qué estás buscando hoy?") with a microphone; header icons for menu, express delivery, favorites (heart), account and cart with a count; category chips that scroll sideways | Search first. A heart for favorites. Chips as shortcuts |
+| Jumbo ([jumbo.com.ar](https://www.jumbo.com.ar/)) | Search sits in the header on one row between the logo and the cart count | One compact header row |
+| Coto ([cotodigital.com.ar](https://www.cotodigital.com.ar/)) | Large search ("¿Qué querés comprar hoy?", in voseo), one red button, big icon cards for Descuentos and Ofertas, a weekly strip with prices per kg | Voseo copy suits the audience. Large shortcut cards |
+| Uber Eats ([ubereats.com/ar](https://www.ubereats.com/ar)) | Only the first screen was reachable: a bottom sheet with one dark primary button, one light secondary button and one text link, with very round corners | Three levels of button emphasis; bottom sheets for choices |
+| PedidosYa | Blocked automated access ("Acceso ha sido denegado"); not worked around | Not assessed. No reliable source found for its reorder or list features |
+| Mercado Libre supermarket | The URL I tried returned "page doesn't exist" | Not assessed |
+
+Uber says shoppers can choose how unavailable items are replaced ([newsroom](https://www.uber.com/us/en/newsroom/grocery-product/)), and Baymard found 76% of users had at least some difficulty choosing substitutions ([Baymard](https://baymard.com/blog/grocery-substitutions)). Dedun's "pick from five" screen should stay simple for that reason.
+
 ## What Dedun borrows
 
 1. **Quick add with suggestions from the user's own history** (AnyList). Feeds the remembered matches in PTS section 7.
@@ -26,6 +42,14 @@ Read from public product pages and articles on 2026-12-06, not from hands-on use
 7. **A quantity stepper replaces the add button** once an item is on the list (Baymard).
 8. **Let the user search again and choose their own alternative** (Baymard).
 9. **Checking items off in the shop** with a large tap target.
+
+10. **Search first**: a large search field at the top, with a plain prompt (Carrefour, Coto).
+11. **One compact header row**: menu, logo, search, list count (Jumbo, Carrefour).
+12. **Three levels of button emphasis**: one primary, one soft secondary, one text link (Uber Eats).
+13. **Sideways category chips** as shortcuts (Carrefour, Coto).
+14. **Plain Argentine Spanish in voseo** if the interface is in Spanish (Coto). The language is an open question.
+
+Avoid: banners above the content, floating overlays, icon-only add buttons, cut-off names, raw unit prices, long capitalised legal text.
 
 Left out: ads, recipes, flyers, bank-benefit tracking, voice input and shared real-time lists. Lists are private by decision. Flyers and benefits could return later.
 
