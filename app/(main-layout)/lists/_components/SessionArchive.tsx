@@ -22,12 +22,12 @@ const SessionArchive = ({ sessions, onLoad }: Props) => {
   return (
     <div className={styles.archive}>
       <div className={styles.header}>
-        <h2 className={controls.label}>Session archive</h2>
+        <h2 className={controls.label}>Archivo de sesiones</h2>
         <button
           className={controls.button}
           onClick={() => exportJson(sessions, "grocery-sessions")}
         >
-          ↓ Archive
+          ↓ Archivo
         </button>
       </div>
       <ul>
@@ -36,14 +36,14 @@ const SessionArchive = ({ sessions, onLoad }: Props) => {
             <div className={styles.details}>
               <p className={styles.name}>{session.name}</p>
               <p className={styles.meta}>
-                {new Date(session.savedAt).toLocaleString()} ·{" "}
-                {session.rows.length} items ·{" "}
+                {new Date(session.savedAt).toLocaleString("es-AR")} ·{" "}
+                {session.rows.length} productos ·{" "}
                 {session.people.map((person) => person.name).join(", ") ||
-                  "no people"}
+                  "sin personas"}
               </p>
             </div>
             <button className={controls.button} onClick={() => onLoad(session)}>
-              Load
+              Cargar
             </button>
             <button
               className={controls.button}
@@ -53,7 +53,7 @@ const SessionArchive = ({ sessions, onLoad }: Props) => {
             </button>
             <button
               className={controls.remove}
-              aria-label={`Delete ${session.name}`}
+              aria-label={`Eliminar ${session.name}`}
               onClick={() => deleteSession(session.id)}
             >
               ×
