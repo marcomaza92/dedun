@@ -15,7 +15,1789 @@
           "width": 15024,
           "height": 30637.5,
           "fill": "$--muted-foreground",
-          "layout": "none"
+          "layout": "none",
+          "children": [
+            {
+              "type": "frame",
+              "id": "DdWaD",
+              "x": 96,
+              "y": 96,
+              "name": "[D-01]",
+              "fill": "$--white",
+              "layout": "vertical",
+              "gap": 48,
+              "padding": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "roh94",
+                  "name": "Row — Ready to Sign In",
+                  "gap": 48,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "A0kKf",
+                      "name": "[D-01] Login — Ready to Sign In — 320px",
+                      "clip": true,
+                      "width": 320,
+                      "height": 640,
+                      "fill": "$--background",
+                      "layout": "vertical",
+                      "gap": 24,
+                      "padding": 24,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "w4tjr",
+                          "name": "Welcome",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "layout": "vertical",
+                          "gap": 24,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "bgzWB",
+                              "name": "Brand",
+                              "layout": "vertical",
+                              "gap": 12,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "j8shmp",
+                                  "name": "Brand Circle",
+                                  "width": 96,
+                                  "height": 96,
+                                  "fill": "$--accent",
+                                  "cornerRadius": "$--radius-pill",
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "Hnr7B",
+                                      "name": "Brand Icon",
+                                      "width": 44,
+                                      "height": 44,
+                                      "icon": "shopping-basket",
+                                      "library": "lucide",
+                                      "fill": "$--accent-foreground"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "vuzZa",
+                                  "name": "Wordmark",
+                                  "fill": "$--foreground",
+                                  "content": "Dedun",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 28,
+                                  "fontWeight": "800"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "sEbso",
+                              "name": "Intro",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "eB3xB",
+                                  "name": "Title",
+                                  "fill": "$--foreground",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Armá tu lista de compras",
+                                  "textAlign": "center",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 22,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "L4WfX",
+                                  "name": "Subtitle",
+                                  "fill": "$--muted-foreground",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Compará precios entre Dino y Carrefour y elegí lo más barato.",
+                                  "lineHeight": 1.4,
+                                  "textAlign": "center",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "imgDh",
+                          "name": "Sign-In Actions",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 16,
+                          "children": [
+                            {
+                              "id": "n7KHp",
+                              "type": "ref",
+                              "ref": "L8amB",
+                              "name": "Sign-In Button",
+                              "width": "fill_container",
+                              "descendants": {
+                                "XHoM6": {
+                                  "content": "Continuar con Google"
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "nctit",
+                              "name": "Privacy Line",
+                              "fill": "$--muted-foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Usamos tu nombre y tu foto de Google solo para crear tu perfil. Tus listas son privadas.",
+                              "lineHeight": 1.4,
+                              "textAlign": "center",
+                              "fontFamily": "$--font-primary",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Dtb7d",
+                      "name": "[D-01] Login — Ready to Sign In — 820px",
+                      "clip": true,
+                      "width": 820,
+                      "height": 1024,
+                      "fill": "$--background",
+                      "layout": "vertical",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "u8QxpC",
+                          "name": "Sign-In Card",
+                          "width": 480,
+                          "fill": "$--card",
+                          "cornerRadius": "$--radius-l",
+                          "stroke": "$--border",
+                          "strokeWidth": 1,
+                          "strokeAlignment": "inner",
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#3B2A2014",
+                            "offset": {
+                              "x": 0,
+                              "y": 4
+                            },
+                            "blur": 16
+                          },
+                          "layout": "vertical",
+                          "gap": 32,
+                          "padding": 40,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "sFK54",
+                              "name": "Brand",
+                              "layout": "vertical",
+                              "gap": 12,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "S6q4C",
+                                  "name": "Brand Circle",
+                                  "width": 96,
+                                  "height": 96,
+                                  "fill": "$--accent",
+                                  "cornerRadius": "$--radius-pill",
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "I5S2M",
+                                      "name": "Brand Icon",
+                                      "width": 44,
+                                      "height": 44,
+                                      "icon": "shopping-basket",
+                                      "library": "lucide",
+                                      "fill": "$--accent-foreground"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "RssX7",
+                                  "name": "Wordmark",
+                                  "fill": "$--foreground",
+                                  "content": "Dedun",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 28,
+                                  "fontWeight": "800"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "lUAnc",
+                              "name": "Intro",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "pgPie",
+                                  "name": "Title",
+                                  "fill": "$--foreground",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Armá tu lista de compras",
+                                  "textAlign": "center",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 22,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Z7cXlA",
+                                  "name": "Subtitle",
+                                  "fill": "$--muted-foreground",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Compará precios entre Dino y Carrefour y elegí lo más barato.",
+                                  "lineHeight": 1.4,
+                                  "textAlign": "center",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "aXQgv",
+                              "name": "Sign-In Actions",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 16,
+                              "children": [
+                                {
+                                  "id": "zmR40",
+                                  "type": "ref",
+                                  "ref": "L8amB",
+                                  "name": "Sign-In Button",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "XHoM6": {
+                                      "content": "Continuar con Google"
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "bJHNw",
+                                  "name": "Privacy Line",
+                                  "fill": "$--muted-foreground",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Usamos tu nombre y tu foto de Google solo para crear tu perfil. Tus listas son privadas.",
+                                  "lineHeight": 1.4,
+                                  "textAlign": "center",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "t7vCc",
+                      "name": "[D-01] Login — Ready to Sign In — 1440px",
+                      "clip": true,
+                      "width": 1440,
+                      "height": 900,
+                      "fill": "$--background",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "AcmDJ",
+                          "name": "Welcome Panel",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "$--secondary",
+                          "layout": "vertical",
+                          "gap": 24,
+                          "padding": 96,
+                          "justifyContent": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Glnko",
+                              "name": "Brand",
+                              "layout": "vertical",
+                              "gap": 12,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "mkCVZ",
+                                  "name": "Brand Circle",
+                                  "width": 96,
+                                  "height": 96,
+                                  "fill": "$--accent",
+                                  "cornerRadius": "$--radius-pill",
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "L4WcGr",
+                                      "name": "Brand Icon",
+                                      "width": 44,
+                                      "height": 44,
+                                      "icon": "shopping-basket",
+                                      "library": "lucide",
+                                      "fill": "$--accent-foreground"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "fNHSg",
+                                  "name": "Wordmark",
+                                  "fill": "$--foreground",
+                                  "content": "Dedun",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 28,
+                                  "fontWeight": "800"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "jlGrj",
+                              "name": "Intro Width",
+                              "width": 440,
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "zcFrg",
+                                  "name": "Intro",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 8,
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "CLgHU",
+                                      "name": "Title",
+                                      "fill": "$--foreground",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Armá tu lista de compras",
+                                      "fontFamily": "$--font-primary",
+                                      "fontSize": 22,
+                                      "fontWeight": "800"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "XiQnv",
+                                      "name": "Subtitle",
+                                      "fill": "$--muted-foreground",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Compará precios entre Dino y Carrefour y elegí lo más barato.",
+                                      "lineHeight": 1.4,
+                                      "fontFamily": "$--font-primary",
+                                      "fontSize": 16,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "mY8fW",
+                          "name": "Sign-In Side",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Wipta",
+                              "name": "Sign-In Card",
+                              "width": 440,
+                              "fill": "$--card",
+                              "cornerRadius": "$--radius-l",
+                              "stroke": "$--border",
+                              "strokeWidth": 1,
+                              "strokeAlignment": "inner",
+                              "effect": {
+                                "type": "shadow",
+                                "shadowType": "outer",
+                                "color": "#3B2A2014",
+                                "offset": {
+                                  "x": 0,
+                                  "y": 4
+                                },
+                                "blur": 16
+                              },
+                              "layout": "vertical",
+                              "gap": 24,
+                              "padding": 40,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "cUvO3",
+                                  "name": "Card Title",
+                                  "fill": "$--foreground",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Ingresá a Dedun",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 22,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "Q9dBA1",
+                                  "name": "Sign-In Actions",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 16,
+                                  "children": [
+                                    {
+                                      "id": "C3ste",
+                                      "type": "ref",
+                                      "ref": "L8amB",
+                                      "name": "Sign-In Button",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "XHoM6": {
+                                          "content": "Continuar con Google"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "qVLGS",
+                                      "name": "Privacy Line",
+                                      "fill": "$--muted-foreground",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Usamos tu nombre y tu foto de Google solo para crear tu perfil. Tus listas son privadas.",
+                                      "lineHeight": 1.4,
+                                      "textAlign": "center",
+                                      "fontFamily": "$--font-primary",
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "SIHD0",
+                  "name": "Row — Opening Google",
+                  "gap": 48,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "j2qfyD",
+                      "name": "[D-01] Login — Opening Google — 320px",
+                      "clip": true,
+                      "width": 320,
+                      "height": 640,
+                      "fill": "$--background",
+                      "layout": "vertical",
+                      "gap": 24,
+                      "padding": 24,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "KSr4S",
+                          "name": "Welcome",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "layout": "vertical",
+                          "gap": 24,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "trMbA",
+                              "name": "Brand",
+                              "layout": "vertical",
+                              "gap": 12,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "dqJIQ",
+                                  "name": "Brand Circle",
+                                  "width": 96,
+                                  "height": 96,
+                                  "fill": "$--accent",
+                                  "cornerRadius": "$--radius-pill",
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "LspeV",
+                                      "name": "Brand Icon",
+                                      "width": 44,
+                                      "height": 44,
+                                      "icon": "shopping-basket",
+                                      "library": "lucide",
+                                      "fill": "$--accent-foreground"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "KEdQb",
+                                  "name": "Wordmark",
+                                  "fill": "$--foreground",
+                                  "content": "Dedun",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 28,
+                                  "fontWeight": "800"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "dxgbN",
+                              "name": "Intro",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "jPw8a",
+                                  "name": "Title",
+                                  "fill": "$--foreground",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Armá tu lista de compras",
+                                  "textAlign": "center",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 22,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "BjBf8",
+                                  "name": "Subtitle",
+                                  "fill": "$--muted-foreground",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Compará precios entre Dino y Carrefour y elegí lo más barato.",
+                                  "lineHeight": 1.4,
+                                  "textAlign": "center",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "tEzjF",
+                          "name": "Sign-In Actions",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 16,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "oJTSn",
+                              "name": "Button Loading",
+                              "width": "fill_container",
+                              "height": 52,
+                              "fill": "$--primary",
+                              "cornerRadius": "$--radius-pill",
+                              "gap": 10,
+                              "padding": [
+                                0,
+                                28
+                              ],
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "AXmSd",
+                                  "name": "Spinner Icon",
+                                  "width": 22,
+                                  "height": 22,
+                                  "icon": "loader-circle",
+                                  "library": "lucide",
+                                  "fill": "$--primary-foreground"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "iD0Mb",
+                                  "name": "Label",
+                                  "fill": "$--primary-foreground",
+                                  "content": "Abriendo Google…",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 17,
+                                  "fontWeight": "700"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "C4oOEd",
+                              "name": "Privacy Line",
+                              "fill": "$--muted-foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Usamos tu nombre y tu foto de Google solo para crear tu perfil. Tus listas son privadas.",
+                              "lineHeight": 1.4,
+                              "textAlign": "center",
+                              "fontFamily": "$--font-primary",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Gbr7Y",
+                      "name": "[D-01] Login — Opening Google — 820px",
+                      "clip": true,
+                      "width": 820,
+                      "height": 1024,
+                      "fill": "$--background",
+                      "layout": "vertical",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "ANwMA",
+                          "name": "Sign-In Card",
+                          "width": 480,
+                          "fill": "$--card",
+                          "cornerRadius": "$--radius-l",
+                          "stroke": "$--border",
+                          "strokeWidth": 1,
+                          "strokeAlignment": "inner",
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#3B2A2014",
+                            "offset": {
+                              "x": 0,
+                              "y": 4
+                            },
+                            "blur": 16
+                          },
+                          "layout": "vertical",
+                          "gap": 32,
+                          "padding": 40,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "HCJTW",
+                              "name": "Brand",
+                              "layout": "vertical",
+                              "gap": 12,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "jIGnD",
+                                  "name": "Brand Circle",
+                                  "width": 96,
+                                  "height": 96,
+                                  "fill": "$--accent",
+                                  "cornerRadius": "$--radius-pill",
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "oLOTR",
+                                      "name": "Brand Icon",
+                                      "width": 44,
+                                      "height": 44,
+                                      "icon": "shopping-basket",
+                                      "library": "lucide",
+                                      "fill": "$--accent-foreground"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "WfmDF",
+                                  "name": "Wordmark",
+                                  "fill": "$--foreground",
+                                  "content": "Dedun",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 28,
+                                  "fontWeight": "800"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "TwBYg",
+                              "name": "Intro",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "YKWY1",
+                                  "name": "Title",
+                                  "fill": "$--foreground",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Armá tu lista de compras",
+                                  "textAlign": "center",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 22,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "A6X2d",
+                                  "name": "Subtitle",
+                                  "fill": "$--muted-foreground",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Compará precios entre Dino y Carrefour y elegí lo más barato.",
+                                  "lineHeight": 1.4,
+                                  "textAlign": "center",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "m1FHj",
+                              "name": "Sign-In Actions",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 16,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "ihSJk",
+                                  "name": "Button Loading",
+                                  "width": "fill_container",
+                                  "height": 52,
+                                  "fill": "$--primary",
+                                  "cornerRadius": "$--radius-pill",
+                                  "gap": 10,
+                                  "padding": [
+                                    0,
+                                    28
+                                  ],
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "x5stR",
+                                      "name": "Spinner Icon",
+                                      "width": 22,
+                                      "height": 22,
+                                      "icon": "loader-circle",
+                                      "library": "lucide",
+                                      "fill": "$--primary-foreground"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "IiPSY",
+                                      "name": "Label",
+                                      "fill": "$--primary-foreground",
+                                      "content": "Abriendo Google…",
+                                      "fontFamily": "$--font-primary",
+                                      "fontSize": 17,
+                                      "fontWeight": "700"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "zKXt5",
+                                  "name": "Privacy Line",
+                                  "fill": "$--muted-foreground",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Usamos tu nombre y tu foto de Google solo para crear tu perfil. Tus listas son privadas.",
+                                  "lineHeight": 1.4,
+                                  "textAlign": "center",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "GHnc6",
+                      "name": "[D-01] Login — Opening Google — 1440px",
+                      "clip": true,
+                      "width": 1440,
+                      "height": 900,
+                      "fill": "$--background",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "PBXE4",
+                          "name": "Welcome Panel",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "$--secondary",
+                          "layout": "vertical",
+                          "gap": 24,
+                          "padding": 96,
+                          "justifyContent": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "F6HyGi",
+                              "name": "Brand",
+                              "layout": "vertical",
+                              "gap": 12,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "zKJ3K",
+                                  "name": "Brand Circle",
+                                  "width": 96,
+                                  "height": 96,
+                                  "fill": "$--accent",
+                                  "cornerRadius": "$--radius-pill",
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "t6mQ0",
+                                      "name": "Brand Icon",
+                                      "width": 44,
+                                      "height": 44,
+                                      "icon": "shopping-basket",
+                                      "library": "lucide",
+                                      "fill": "$--accent-foreground"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "adMkv",
+                                  "name": "Wordmark",
+                                  "fill": "$--foreground",
+                                  "content": "Dedun",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 28,
+                                  "fontWeight": "800"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "BOpXc",
+                              "name": "Intro Width",
+                              "width": 440,
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "XlPk9",
+                                  "name": "Intro",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 8,
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "b9qHD",
+                                      "name": "Title",
+                                      "fill": "$--foreground",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Armá tu lista de compras",
+                                      "fontFamily": "$--font-primary",
+                                      "fontSize": 22,
+                                      "fontWeight": "800"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "XNAlD",
+                                      "name": "Subtitle",
+                                      "fill": "$--muted-foreground",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Compará precios entre Dino y Carrefour y elegí lo más barato.",
+                                      "lineHeight": 1.4,
+                                      "fontFamily": "$--font-primary",
+                                      "fontSize": 16,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "tzMpG",
+                          "name": "Sign-In Side",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "VT2J2",
+                              "name": "Sign-In Card",
+                              "width": 440,
+                              "fill": "$--card",
+                              "cornerRadius": "$--radius-l",
+                              "stroke": "$--border",
+                              "strokeWidth": 1,
+                              "strokeAlignment": "inner",
+                              "effect": {
+                                "type": "shadow",
+                                "shadowType": "outer",
+                                "color": "#3B2A2014",
+                                "offset": {
+                                  "x": 0,
+                                  "y": 4
+                                },
+                                "blur": 16
+                              },
+                              "layout": "vertical",
+                              "gap": 24,
+                              "padding": 40,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ipXZh",
+                                  "name": "Card Title",
+                                  "fill": "$--foreground",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Ingresá a Dedun",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 22,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "M4fq1w",
+                                  "name": "Sign-In Actions",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 16,
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "nFPLA",
+                                      "name": "Button Loading",
+                                      "width": "fill_container",
+                                      "height": 52,
+                                      "fill": "$--primary",
+                                      "cornerRadius": "$--radius-pill",
+                                      "gap": 10,
+                                      "padding": [
+                                        0,
+                                        28
+                                      ],
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "icon",
+                                          "id": "ZfK7f",
+                                          "name": "Spinner Icon",
+                                          "width": 22,
+                                          "height": 22,
+                                          "icon": "loader-circle",
+                                          "library": "lucide",
+                                          "fill": "$--primary-foreground"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "K8Q7V",
+                                          "name": "Label",
+                                          "fill": "$--primary-foreground",
+                                          "content": "Abriendo Google…",
+                                          "fontFamily": "$--font-primary",
+                                          "fontSize": 17,
+                                          "fontWeight": "700"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "L5ain",
+                                      "name": "Privacy Line",
+                                      "fill": "$--muted-foreground",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Usamos tu nombre y tu foto de Google solo para crear tu perfil. Tus listas son privadas.",
+                                      "lineHeight": 1.4,
+                                      "textAlign": "center",
+                                      "fontFamily": "$--font-primary",
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "YXxs1",
+                  "name": "Row — Google Sign-In Failed",
+                  "gap": 48,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "TsiqG",
+                      "name": "[D-01] Login — Google Sign-In Failed — 320px",
+                      "clip": true,
+                      "width": 320,
+                      "height": 640,
+                      "fill": "$--background",
+                      "layout": "vertical",
+                      "gap": 24,
+                      "padding": 24,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "so5FY",
+                          "name": "Welcome",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "layout": "vertical",
+                          "gap": 24,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "OsulY",
+                              "name": "Brand",
+                              "layout": "vertical",
+                              "gap": 12,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "z43vC",
+                                  "name": "Brand Circle",
+                                  "width": 96,
+                                  "height": 96,
+                                  "fill": "$--accent",
+                                  "cornerRadius": "$--radius-pill",
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "yHfwZ",
+                                      "name": "Brand Icon",
+                                      "width": 44,
+                                      "height": 44,
+                                      "icon": "shopping-basket",
+                                      "library": "lucide",
+                                      "fill": "$--accent-foreground"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Z3yfY",
+                                  "name": "Wordmark",
+                                  "fill": "$--foreground",
+                                  "content": "Dedun",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 28,
+                                  "fontWeight": "800"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "dlt7P",
+                              "name": "Intro",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Ips6y",
+                                  "name": "Title",
+                                  "fill": "$--foreground",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Armá tu lista de compras",
+                                  "textAlign": "center",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 22,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "hoJMI",
+                                  "name": "Subtitle",
+                                  "fill": "$--muted-foreground",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Compará precios entre Dino y Carrefour y elegí lo más barato.",
+                                  "lineHeight": 1.4,
+                                  "textAlign": "center",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "SeEuc",
+                          "name": "Sign-In Actions",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 16,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "q41FfF",
+                              "name": "Error Banner",
+                              "width": "fill_container",
+                              "fill": "$--color-error",
+                              "cornerRadius": "$--radius-m",
+                              "gap": 12,
+                              "padding": 16,
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "EIc3x",
+                                  "name": "Error Icon",
+                                  "width": 24,
+                                  "height": 24,
+                                  "icon": "circle-alert",
+                                  "library": "lucide",
+                                  "fill": "$--color-error-foreground"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "ERfYl",
+                                  "name": "Error Text",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 4,
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "A6QuH",
+                                      "name": "Error Title",
+                                      "fill": "$--color-error-foreground",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "No pudimos ingresar con Google",
+                                      "fontFamily": "$--font-primary",
+                                      "fontSize": 16,
+                                      "fontWeight": "800"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "n4AYRE",
+                                      "name": "Error Message",
+                                      "fill": "$--color-error-foreground",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Cancelaste el ingreso o algo falló. Probá de nuevo.",
+                                      "lineHeight": 1.4,
+                                      "fontFamily": "$--font-primary",
+                                      "fontSize": 15,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "id": "RZQV9",
+                              "type": "ref",
+                              "ref": "L8amB",
+                              "name": "Sign-In Button",
+                              "width": "fill_container",
+                              "descendants": {
+                                "XHoM6": {
+                                  "content": "Intentar de nuevo"
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "PhQo2",
+                              "name": "Privacy Line",
+                              "fill": "$--muted-foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Usamos tu nombre y tu foto de Google solo para crear tu perfil. Tus listas son privadas.",
+                              "lineHeight": 1.4,
+                              "textAlign": "center",
+                              "fontFamily": "$--font-primary",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "kZi45",
+                      "name": "[D-01] Login — Google Sign-In Failed — 820px",
+                      "clip": true,
+                      "width": 820,
+                      "height": 1024,
+                      "fill": "$--background",
+                      "layout": "vertical",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "j0I7XI",
+                          "name": "Sign-In Card",
+                          "width": 480,
+                          "fill": "$--card",
+                          "cornerRadius": "$--radius-l",
+                          "stroke": "$--border",
+                          "strokeWidth": 1,
+                          "strokeAlignment": "inner",
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#3B2A2014",
+                            "offset": {
+                              "x": 0,
+                              "y": 4
+                            },
+                            "blur": 16
+                          },
+                          "layout": "vertical",
+                          "gap": 32,
+                          "padding": 40,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Uqs7X",
+                              "name": "Brand",
+                              "layout": "vertical",
+                              "gap": 12,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "gia8u",
+                                  "name": "Brand Circle",
+                                  "width": 96,
+                                  "height": 96,
+                                  "fill": "$--accent",
+                                  "cornerRadius": "$--radius-pill",
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "i9b1RY",
+                                      "name": "Brand Icon",
+                                      "width": 44,
+                                      "height": 44,
+                                      "icon": "shopping-basket",
+                                      "library": "lucide",
+                                      "fill": "$--accent-foreground"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "T0NSB9",
+                                  "name": "Wordmark",
+                                  "fill": "$--foreground",
+                                  "content": "Dedun",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 28,
+                                  "fontWeight": "800"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "w9m1e",
+                              "name": "Intro",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "E0LRkB",
+                                  "name": "Title",
+                                  "fill": "$--foreground",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Armá tu lista de compras",
+                                  "textAlign": "center",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 22,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "vT443",
+                                  "name": "Subtitle",
+                                  "fill": "$--muted-foreground",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Compará precios entre Dino y Carrefour y elegí lo más barato.",
+                                  "lineHeight": 1.4,
+                                  "textAlign": "center",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "l0RB6",
+                              "name": "Sign-In Actions",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 16,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "H5F9J8",
+                                  "name": "Error Banner",
+                                  "width": "fill_container",
+                                  "fill": "$--color-error",
+                                  "cornerRadius": "$--radius-m",
+                                  "gap": 12,
+                                  "padding": 16,
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "K5JBD",
+                                      "name": "Error Icon",
+                                      "width": 24,
+                                      "height": 24,
+                                      "icon": "circle-alert",
+                                      "library": "lucide",
+                                      "fill": "$--color-error-foreground"
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "OgHcp",
+                                      "name": "Error Text",
+                                      "width": "fill_container",
+                                      "layout": "vertical",
+                                      "gap": 4,
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "jVIIE",
+                                          "name": "Error Title",
+                                          "fill": "$--color-error-foreground",
+                                          "textGrowth": "fixed-width",
+                                          "width": "fill_container",
+                                          "content": "No pudimos ingresar con Google",
+                                          "fontFamily": "$--font-primary",
+                                          "fontSize": 16,
+                                          "fontWeight": "800"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "Li7I1",
+                                          "name": "Error Message",
+                                          "fill": "$--color-error-foreground",
+                                          "textGrowth": "fixed-width",
+                                          "width": "fill_container",
+                                          "content": "Cancelaste el ingreso o algo falló. Probá de nuevo.",
+                                          "lineHeight": 1.4,
+                                          "fontFamily": "$--font-primary",
+                                          "fontSize": 15,
+                                          "fontWeight": "normal"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "id": "tgh7v",
+                                  "type": "ref",
+                                  "ref": "L8amB",
+                                  "name": "Sign-In Button",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "XHoM6": {
+                                      "content": "Intentar de nuevo"
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "k67qg",
+                                  "name": "Privacy Line",
+                                  "fill": "$--muted-foreground",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Usamos tu nombre y tu foto de Google solo para crear tu perfil. Tus listas son privadas.",
+                                  "lineHeight": 1.4,
+                                  "textAlign": "center",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "jTIDy",
+                      "name": "[D-01] Login — Google Sign-In Failed — 1440px",
+                      "clip": true,
+                      "width": 1440,
+                      "height": 900,
+                      "fill": "$--background",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "ffjeB",
+                          "name": "Welcome Panel",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "$--secondary",
+                          "layout": "vertical",
+                          "gap": 24,
+                          "padding": 96,
+                          "justifyContent": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "sc0kV",
+                              "name": "Brand",
+                              "layout": "vertical",
+                              "gap": 12,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "Zp0xH",
+                                  "name": "Brand Circle",
+                                  "width": 96,
+                                  "height": 96,
+                                  "fill": "$--accent",
+                                  "cornerRadius": "$--radius-pill",
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "o1cWo",
+                                      "name": "Brand Icon",
+                                      "width": 44,
+                                      "height": 44,
+                                      "icon": "shopping-basket",
+                                      "library": "lucide",
+                                      "fill": "$--accent-foreground"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "sk4N5",
+                                  "name": "Wordmark",
+                                  "fill": "$--foreground",
+                                  "content": "Dedun",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 28,
+                                  "fontWeight": "800"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "sjzrW",
+                              "name": "Intro Width",
+                              "width": 440,
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "msqUy",
+                                  "name": "Intro",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 8,
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "RrIzj",
+                                      "name": "Title",
+                                      "fill": "$--foreground",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Armá tu lista de compras",
+                                      "fontFamily": "$--font-primary",
+                                      "fontSize": 22,
+                                      "fontWeight": "800"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "ZPeDx",
+                                      "name": "Subtitle",
+                                      "fill": "$--muted-foreground",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Compará precios entre Dino y Carrefour y elegí lo más barato.",
+                                      "lineHeight": 1.4,
+                                      "fontFamily": "$--font-primary",
+                                      "fontSize": 16,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "z6Z2M",
+                          "name": "Sign-In Side",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "PTLp4",
+                              "name": "Sign-In Card",
+                              "width": 440,
+                              "fill": "$--card",
+                              "cornerRadius": "$--radius-l",
+                              "stroke": "$--border",
+                              "strokeWidth": 1,
+                              "strokeAlignment": "inner",
+                              "effect": {
+                                "type": "shadow",
+                                "shadowType": "outer",
+                                "color": "#3B2A2014",
+                                "offset": {
+                                  "x": 0,
+                                  "y": 4
+                                },
+                                "blur": 16
+                              },
+                              "layout": "vertical",
+                              "gap": 24,
+                              "padding": 40,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "p2xJ72",
+                                  "name": "Card Title",
+                                  "fill": "$--foreground",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Ingresá a Dedun",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 22,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "OrUQ2",
+                                  "name": "Sign-In Actions",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 16,
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "Awf4v",
+                                      "name": "Error Banner",
+                                      "width": "fill_container",
+                                      "fill": "$--color-error",
+                                      "cornerRadius": "$--radius-m",
+                                      "gap": 12,
+                                      "padding": 16,
+                                      "children": [
+                                        {
+                                          "type": "icon",
+                                          "id": "L9wnYt",
+                                          "name": "Error Icon",
+                                          "width": 24,
+                                          "height": 24,
+                                          "icon": "circle-alert",
+                                          "library": "lucide",
+                                          "fill": "$--color-error-foreground"
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "E7EYKD",
+                                          "name": "Error Text",
+                                          "width": "fill_container",
+                                          "layout": "vertical",
+                                          "gap": 4,
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "id": "eQIQ9",
+                                              "name": "Error Title",
+                                              "fill": "$--color-error-foreground",
+                                              "textGrowth": "fixed-width",
+                                              "width": "fill_container",
+                                              "content": "No pudimos ingresar con Google",
+                                              "fontFamily": "$--font-primary",
+                                              "fontSize": 16,
+                                              "fontWeight": "800"
+                                            },
+                                            {
+                                              "type": "text",
+                                              "id": "fE2Jy",
+                                              "name": "Error Message",
+                                              "fill": "$--color-error-foreground",
+                                              "textGrowth": "fixed-width",
+                                              "width": "fill_container",
+                                              "content": "Cancelaste el ingreso o algo falló. Probá de nuevo.",
+                                              "lineHeight": 1.4,
+                                              "fontFamily": "$--font-primary",
+                                              "fontSize": 15,
+                                              "fontWeight": "normal"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "id": "bYdf8",
+                                      "type": "ref",
+                                      "ref": "L8amB",
+                                      "name": "Sign-In Button",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "XHoM6": {
+                                          "content": "Intentar de nuevo"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "EIoep",
+                                      "name": "Privacy Line",
+                                      "fill": "$--muted-foreground",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Usamos tu nombre y tu foto de Google solo para crear tu perfil. Tus listas son privadas.",
+                                      "lineHeight": 1.4,
+                                      "textAlign": "center",
+                                      "fontFamily": "$--font-primary",
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "type": "frame",
@@ -26,7 +1808,1908 @@
           "width": 2852,
           "height": 6523.5,
           "fill": "$--muted-foreground",
-          "layout": "none"
+          "layout": "none",
+          "children": [
+            {
+              "type": "frame",
+              "id": "GgFER",
+              "x": 96,
+              "y": 96,
+              "name": "[DS-01]",
+              "fill": "$--white",
+              "layout": "vertical",
+              "gap": 48,
+              "padding": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "pgDYb",
+                  "name": "Row — Colors",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "roDaY",
+                      "name": "[DS-01] Colors — Light and Dark",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "pPC0X",
+                          "name": "Colors Light",
+                          "theme": {
+                            "Mode": "Light"
+                          },
+                          "width": 420,
+                          "fill": "$--background",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "padding": 24,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "SpYJc",
+                              "name": "Mode Title",
+                              "fill": "$--foreground",
+                              "content": "Claro",
+                              "fontFamily": "$--font-primary",
+                              "fontSize": 20,
+                              "fontWeight": "800"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "gZgk0",
+                              "name": "Swatch Fondo",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "$--background",
+                              "cornerRadius": "$--radius-s",
+                              "stroke": "$--border",
+                              "strokeWidth": 1,
+                              "strokeAlignment": "inner",
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "heCOX",
+                                  "name": "Swatch Label",
+                                  "fill": "$--foreground",
+                                  "content": "Fondo",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 16,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "DUAre",
+                                  "name": "Swatch Hex",
+                                  "fill": "$--foreground",
+                                  "content": "#FBF5EA",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 14
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Y2Plg",
+                              "name": "Swatch Tarjeta",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "$--card",
+                              "cornerRadius": "$--radius-s",
+                              "stroke": "$--border",
+                              "strokeWidth": 1,
+                              "strokeAlignment": "inner",
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "FP2uV",
+                                  "name": "Swatch Label",
+                                  "fill": "$--card-foreground",
+                                  "content": "Tarjeta",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 16,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "JAXnm",
+                                  "name": "Swatch Hex",
+                                  "fill": "$--card-foreground",
+                                  "content": "#FFFDF8",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 14
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "GD5wO",
+                              "name": "Swatch Acción principal",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "$--primary",
+                              "cornerRadius": "$--radius-s",
+                              "stroke": "$--border",
+                              "strokeWidth": 1,
+                              "strokeAlignment": "inner",
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Hrplv",
+                                  "name": "Swatch Label",
+                                  "fill": "$--primary-foreground",
+                                  "content": "Acción principal",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 16,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "akC9G",
+                                  "name": "Swatch Hex",
+                                  "fill": "$--primary-foreground",
+                                  "content": "#B8472B",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 14
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "i17t3L",
+                              "name": "Swatch Acción suave",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "$--secondary",
+                              "cornerRadius": "$--radius-s",
+                              "stroke": "$--border",
+                              "strokeWidth": 1,
+                              "strokeAlignment": "inner",
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "M7xFS7",
+                                  "name": "Swatch Label",
+                                  "fill": "$--secondary-foreground",
+                                  "content": "Acción suave",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 16,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "mTRFa",
+                                  "name": "Swatch Hex",
+                                  "fill": "$--secondary-foreground",
+                                  "content": "#F1E4CF",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 14
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "q71dP",
+                              "name": "Swatch Destacado",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "$--accent",
+                              "cornerRadius": "$--radius-s",
+                              "stroke": "$--border",
+                              "strokeWidth": 1,
+                              "strokeAlignment": "inner",
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "WVixr",
+                                  "name": "Swatch Label",
+                                  "fill": "$--accent-foreground",
+                                  "content": "Destacado",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 16,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "li9QW",
+                                  "name": "Swatch Hex",
+                                  "fill": "$--accent-foreground",
+                                  "content": "#F7DFA0",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 14
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "mT9bg",
+                              "name": "Swatch Ahorro",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "$--color-success",
+                              "cornerRadius": "$--radius-s",
+                              "stroke": "$--border",
+                              "strokeWidth": 1,
+                              "strokeAlignment": "inner",
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "i1AGy",
+                                  "name": "Swatch Label",
+                                  "fill": "$--color-success-foreground",
+                                  "content": "Ahorro",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 16,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "l1rumd",
+                                  "name": "Swatch Hex",
+                                  "fill": "$--color-success-foreground",
+                                  "content": "#E1EBDA",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 14
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "PysgW",
+                              "name": "Swatch Aviso",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "$--color-warning",
+                              "cornerRadius": "$--radius-s",
+                              "stroke": "$--border",
+                              "strokeWidth": 1,
+                              "strokeAlignment": "inner",
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "PWWbr",
+                                  "name": "Swatch Label",
+                                  "fill": "$--color-warning-foreground",
+                                  "content": "Aviso",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 16,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "jLaZj",
+                                  "name": "Swatch Hex",
+                                  "fill": "$--color-warning-foreground",
+                                  "content": "#F9E7B5",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 14
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "G370h1",
+                              "name": "Swatch Error",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "$--color-error",
+                              "cornerRadius": "$--radius-s",
+                              "stroke": "$--border",
+                              "strokeWidth": 1,
+                              "strokeAlignment": "inner",
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Fjvxr",
+                                  "name": "Swatch Label",
+                                  "fill": "$--color-error-foreground",
+                                  "content": "Error",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 16,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Ceyuy",
+                                  "name": "Swatch Hex",
+                                  "fill": "$--color-error-foreground",
+                                  "content": "#F6DCDC",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 14
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "y3Otj8",
+                              "name": "Swatch Info",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "$--color-info",
+                              "cornerRadius": "$--radius-s",
+                              "stroke": "$--border",
+                              "strokeWidth": 1,
+                              "strokeAlignment": "inner",
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "FEnwJ",
+                                  "name": "Swatch Label",
+                                  "fill": "$--color-info-foreground",
+                                  "content": "Info",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 16,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "P0YmcA",
+                                  "name": "Swatch Hex",
+                                  "fill": "$--color-info-foreground",
+                                  "content": "#E1E8F0",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 14
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "f9Khy",
+                          "name": "Colors Dark",
+                          "theme": {
+                            "Mode": "Dark"
+                          },
+                          "width": 420,
+                          "fill": "$--background",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "padding": 24,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "WwOri",
+                              "name": "Mode Title",
+                              "fill": "$--foreground",
+                              "content": "Oscuro",
+                              "fontFamily": "$--font-primary",
+                              "fontSize": 20,
+                              "fontWeight": "800"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "qkGzl",
+                              "name": "Swatch Fondo",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "$--background",
+                              "cornerRadius": "$--radius-s",
+                              "stroke": "$--border",
+                              "strokeWidth": 1,
+                              "strokeAlignment": "inner",
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "lLnQp",
+                                  "name": "Swatch Label",
+                                  "fill": "$--foreground",
+                                  "content": "Fondo",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 16,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "ovBzW",
+                                  "name": "Swatch Hex",
+                                  "fill": "$--foreground",
+                                  "content": "#1E1713",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 14
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "mR3BB",
+                              "name": "Swatch Tarjeta",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "$--card",
+                              "cornerRadius": "$--radius-s",
+                              "stroke": "$--border",
+                              "strokeWidth": 1,
+                              "strokeAlignment": "inner",
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "pPChx",
+                                  "name": "Swatch Label",
+                                  "fill": "$--card-foreground",
+                                  "content": "Tarjeta",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 16,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "C1Si4X",
+                                  "name": "Swatch Hex",
+                                  "fill": "$--card-foreground",
+                                  "content": "#2A211B",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 14
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "fo0kb",
+                              "name": "Swatch Acción principal",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "$--primary",
+                              "cornerRadius": "$--radius-s",
+                              "stroke": "$--border",
+                              "strokeWidth": 1,
+                              "strokeAlignment": "inner",
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "t84BW",
+                                  "name": "Swatch Label",
+                                  "fill": "$--primary-foreground",
+                                  "content": "Acción principal",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 16,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "KR7P2",
+                                  "name": "Swatch Hex",
+                                  "fill": "$--primary-foreground",
+                                  "content": "#E07A57",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 14
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "i0VXFr",
+                              "name": "Swatch Acción suave",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "$--secondary",
+                              "cornerRadius": "$--radius-s",
+                              "stroke": "$--border",
+                              "strokeWidth": 1,
+                              "strokeAlignment": "inner",
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "A4j4GJ",
+                                  "name": "Swatch Label",
+                                  "fill": "$--secondary-foreground",
+                                  "content": "Acción suave",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 16,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "vJ7F6",
+                                  "name": "Swatch Hex",
+                                  "fill": "$--secondary-foreground",
+                                  "content": "#3A2E26",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 14
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "zk3r8",
+                              "name": "Swatch Destacado",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "$--accent",
+                              "cornerRadius": "$--radius-s",
+                              "stroke": "$--border",
+                              "strokeWidth": 1,
+                              "strokeAlignment": "inner",
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "OnXI6",
+                                  "name": "Swatch Label",
+                                  "fill": "$--accent-foreground",
+                                  "content": "Destacado",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 16,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "B9Mna6",
+                                  "name": "Swatch Hex",
+                                  "fill": "$--accent-foreground",
+                                  "content": "#5A4520",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 14
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "qGv7j",
+                              "name": "Swatch Ahorro",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "$--color-success",
+                              "cornerRadius": "$--radius-s",
+                              "stroke": "$--border",
+                              "strokeWidth": 1,
+                              "strokeAlignment": "inner",
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "jF6AM",
+                                  "name": "Swatch Label",
+                                  "fill": "$--color-success-foreground",
+                                  "content": "Ahorro",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 16,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "d0Pkl",
+                                  "name": "Swatch Hex",
+                                  "fill": "$--color-success-foreground",
+                                  "content": "#243024",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 14
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "BuNxd",
+                              "name": "Swatch Aviso",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "$--color-warning",
+                              "cornerRadius": "$--radius-s",
+                              "stroke": "$--border",
+                              "strokeWidth": 1,
+                              "strokeAlignment": "inner",
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "jYQT5",
+                                  "name": "Swatch Label",
+                                  "fill": "$--color-warning-foreground",
+                                  "content": "Aviso",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 16,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "MG3Vh",
+                                  "name": "Swatch Hex",
+                                  "fill": "$--color-warning-foreground",
+                                  "content": "#3A2E12",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 14
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Fakjf",
+                              "name": "Swatch Error",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "$--color-error",
+                              "cornerRadius": "$--radius-s",
+                              "stroke": "$--border",
+                              "strokeWidth": 1,
+                              "strokeAlignment": "inner",
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "mJttt",
+                                  "name": "Swatch Label",
+                                  "fill": "$--color-error-foreground",
+                                  "content": "Error",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 16,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "L7XFY6",
+                                  "name": "Swatch Hex",
+                                  "fill": "$--color-error-foreground",
+                                  "content": "#3D1E22",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 14
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "b1QkB",
+                              "name": "Swatch Info",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "$--color-info",
+                              "cornerRadius": "$--radius-s",
+                              "stroke": "$--border",
+                              "strokeWidth": 1,
+                              "strokeAlignment": "inner",
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "w8FN3",
+                                  "name": "Swatch Label",
+                                  "fill": "$--color-info-foreground",
+                                  "content": "Info",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 16,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "fUG4r",
+                                  "name": "Swatch Hex",
+                                  "fill": "$--color-info-foreground",
+                                  "content": "#1F2A38",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 14
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "g63WMk",
+                  "name": "Row — Buttons",
+                  "gap": 32,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "L8amB",
+                      "name": "[DS-01] Button — Primary",
+                      "reusable": true,
+                      "height": 52,
+                      "fill": "$--primary",
+                      "cornerRadius": "$--radius-pill",
+                      "padding": [
+                        0,
+                        28
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "XHoM6",
+                          "name": "Label",
+                          "fill": "$--primary-foreground",
+                          "content": "Poner precio a la lista",
+                          "fontFamily": "$--font-primary",
+                          "fontSize": 17,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "L0VMXH",
+                      "name": "[DS-01] Button — Secondary",
+                      "reusable": true,
+                      "height": 52,
+                      "fill": "$--secondary",
+                      "cornerRadius": "$--radius-pill",
+                      "padding": [
+                        0,
+                        28
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Rm2mf",
+                          "name": "Label",
+                          "fill": "$--secondary-foreground",
+                          "content": "Agregar producto",
+                          "fontFamily": "$--font-primary",
+                          "fontSize": 17,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Z0Rza",
+                      "name": "[DS-01] Button — Text Link",
+                      "reusable": true,
+                      "height": 48,
+                      "cornerRadius": "$--radius-pill",
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Dk4YU",
+                          "name": "Label",
+                          "fill": "$--primary",
+                          "content": "Ver historial",
+                          "fontFamily": "$--font-primary",
+                          "fontSize": 17,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "F5JGVH",
+                      "name": "[DS-01] Button — Disabled",
+                      "reusable": true,
+                      "height": 52,
+                      "fill": "$--muted",
+                      "cornerRadius": "$--radius-pill",
+                      "stroke": "$--border",
+                      "strokeWidth": 1.5,
+                      "padding": [
+                        0,
+                        28
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "guog4",
+                          "name": "Label",
+                          "fill": "$--muted-foreground",
+                          "content": "Marcar como comprada",
+                          "fontFamily": "$--font-primary",
+                          "fontSize": 17,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "YyHVQ",
+                  "name": "Row — Fields",
+                  "gap": 32,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "KqT6I",
+                      "name": "[DS-01] Field — Default",
+                      "reusable": true,
+                      "width": 320,
+                      "fill": "$--background",
+                      "cornerRadius": "$--radius-m",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": 16,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "QoOgy",
+                          "name": "Label",
+                          "fill": "$--foreground",
+                          "content": "Producto",
+                          "fontFamily": "$--font-primary",
+                          "fontSize": 15,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "TErm9",
+                          "name": "Input",
+                          "width": "fill_container",
+                          "height": 52,
+                          "fill": "$--card",
+                          "cornerRadius": "$--radius-m",
+                          "stroke": "$--input",
+                          "strokeWidth": 1.5,
+                          "strokeAlignment": "inner",
+                          "gap": 10,
+                          "padding": [
+                            0,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "YRsvN",
+                              "name": "Value",
+                              "fill": "$--muted-foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Ej: leche entera 1 L",
+                              "fontFamily": "$--font-primary",
+                              "fontSize": 17,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "o1Anky",
+                          "name": "Helper",
+                          "fill": "$--muted-foreground",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Escribí el nombre como lo ves en el súper.",
+                          "fontFamily": "$--font-primary",
+                          "fontSize": 14
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "G8oOP",
+                      "name": "[DS-01] Field — Focused",
+                      "reusable": true,
+                      "width": 320,
+                      "fill": "$--background",
+                      "cornerRadius": "$--radius-m",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": 16,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "NH88q",
+                          "name": "Label",
+                          "fill": "$--foreground",
+                          "content": "Producto",
+                          "fontFamily": "$--font-primary",
+                          "fontSize": 15,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "wFsdn",
+                          "name": "Input",
+                          "width": "fill_container",
+                          "height": 52,
+                          "fill": "$--card",
+                          "cornerRadius": "$--radius-m",
+                          "stroke": "$--ring",
+                          "strokeWidth": 3,
+                          "strokeAlignment": "inner",
+                          "gap": 10,
+                          "padding": [
+                            0,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "lKAIl",
+                              "name": "Value",
+                              "fill": "$--foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Leche entera",
+                              "fontFamily": "$--font-primary",
+                              "fontSize": 17,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "A6rn8",
+                          "name": "Helper",
+                          "fill": "$--muted-foreground",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Escribí el nombre como lo ves en el súper.",
+                          "fontFamily": "$--font-primary",
+                          "fontSize": 14
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "x0YlYx",
+                      "name": "[DS-01] Field — Error",
+                      "reusable": true,
+                      "width": 320,
+                      "fill": "$--background",
+                      "cornerRadius": "$--radius-m",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": 16,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Zs8OK",
+                          "name": "Label",
+                          "fill": "$--foreground",
+                          "content": "Producto",
+                          "fontFamily": "$--font-primary",
+                          "fontSize": 15,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "s8do84",
+                          "name": "Input",
+                          "width": "fill_container",
+                          "height": 52,
+                          "fill": "$--card",
+                          "cornerRadius": "$--radius-m",
+                          "stroke": "$--destructive",
+                          "strokeWidth": 2,
+                          "strokeAlignment": "inner",
+                          "gap": 10,
+                          "padding": [
+                            0,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "G3zE5S",
+                              "name": "State Icon",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "circle-alert",
+                              "library": "lucide",
+                              "fill": "$--destructive"
+                            },
+                            {
+                              "type": "text",
+                              "id": "sJfpQ",
+                              "name": "Value",
+                              "fill": "$--muted-foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "fontFamily": "$--font-primary",
+                              "fontSize": 17,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "Rkp4b",
+                          "name": "Helper",
+                          "fill": "$--destructive",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Escribí el nombre del producto para seguir.",
+                          "fontFamily": "$--font-primary",
+                          "fontSize": 14,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "CrgqV",
+                  "name": "Row — Table and Cards",
+                  "gap": 32,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "HEaWu",
+                      "name": "[DS-01] Table — Shopping List",
+                      "reusable": true,
+                      "clip": true,
+                      "width": 320,
+                      "fill": "$--card",
+                      "cornerRadius": "$--radius-m",
+                      "stroke": "$--border",
+                      "strokeWidth": 1,
+                      "strokeAlignment": "inner",
+                      "layout": "vertical",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "JgjXE",
+                          "name": "Header Row",
+                          "width": "fill_container",
+                          "height": 44,
+                          "fill": "$--secondary",
+                          "gap": 8,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "q0Tn1R",
+                              "name": "Name",
+                              "fill": "$--foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Producto",
+                              "fontFamily": "$--font-primary",
+                              "fontSize": 14,
+                              "fontWeight": "800"
+                            },
+                            {
+                              "type": "text",
+                              "id": "k5LvW",
+                              "name": "Quantity",
+                              "fill": "$--foreground",
+                              "textGrowth": "fixed-width",
+                              "width": 44,
+                              "content": "Cant.",
+                              "textAlign": "center",
+                              "fontFamily": "$--font-primary",
+                              "fontSize": 14,
+                              "fontWeight": "800"
+                            },
+                            {
+                              "type": "text",
+                              "id": "PoNLl",
+                              "name": "Price",
+                              "fill": "$--foreground",
+                              "textGrowth": "fixed-width",
+                              "width": 100,
+                              "content": "Precio",
+                              "textAlign": "right",
+                              "fontFamily": "$--font-primary",
+                              "fontSize": 14,
+                              "fontWeight": "800"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "R36bYF",
+                          "name": "Category Row",
+                          "width": "fill_container",
+                          "height": 36,
+                          "fill": "$--muted",
+                          "stroke": "$--border",
+                          "strokeWidth": {
+                            "bottom": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "x6FNfY",
+                              "name": "Category",
+                              "fill": "$--muted-foreground",
+                              "content": "Almacén",
+                              "fontFamily": "$--font-primary",
+                              "fontSize": 14,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "P6ab3",
+                          "name": "Row 1",
+                          "width": "fill_container",
+                          "height": 56,
+                          "stroke": "$--border",
+                          "strokeWidth": {
+                            "bottom": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "gap": 8,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "yku4P",
+                              "name": "Name",
+                              "fill": "$--foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Leche entera 1 L",
+                              "fontFamily": "$--font-primary",
+                              "fontSize": 16
+                            },
+                            {
+                              "type": "text",
+                              "id": "Ja7gW",
+                              "name": "Quantity",
+                              "fill": "$--foreground",
+                              "textGrowth": "fixed-width",
+                              "width": 44,
+                              "content": "2",
+                              "textAlign": "center",
+                              "fontFamily": "$--font-primary",
+                              "fontSize": 16
+                            },
+                            {
+                              "type": "text",
+                              "id": "Bwzbr",
+                              "name": "Price",
+                              "fill": "$--foreground",
+                              "textGrowth": "fixed-width",
+                              "width": 100,
+                              "content": "$ 2.480,00",
+                              "textAlign": "right",
+                              "fontFamily": "$--font-primary",
+                              "fontSize": 16
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Ks6JM",
+                          "name": "Row 2",
+                          "width": "fill_container",
+                          "height": 56,
+                          "stroke": "$--border",
+                          "strokeWidth": {
+                            "bottom": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "gap": 8,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "X60Uww",
+                              "name": "Name",
+                              "fill": "$--foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Fideos tirabuzón 500 g",
+                              "fontFamily": "$--font-primary",
+                              "fontSize": 16
+                            },
+                            {
+                              "type": "text",
+                              "id": "xcr0z",
+                              "name": "Quantity",
+                              "fill": "$--foreground",
+                              "textGrowth": "fixed-width",
+                              "width": 44,
+                              "content": "1",
+                              "textAlign": "center",
+                              "fontFamily": "$--font-primary",
+                              "fontSize": 16
+                            },
+                            {
+                              "type": "text",
+                              "id": "crOD4",
+                              "name": "Price",
+                              "fill": "$--foreground",
+                              "textGrowth": "fixed-width",
+                              "width": 100,
+                              "content": "$ 1.350,00",
+                              "textAlign": "right",
+                              "fontFamily": "$--font-primary",
+                              "fontSize": 16
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ecelM",
+                          "name": "Row 3",
+                          "width": "fill_container",
+                          "height": 56,
+                          "gap": 8,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "L2YKt",
+                              "name": "Name",
+                              "fill": "$--foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Yerba mate 1 kg",
+                              "fontFamily": "$--font-primary",
+                              "fontSize": 16
+                            },
+                            {
+                              "type": "text",
+                              "id": "vqLrS",
+                              "name": "Quantity",
+                              "fill": "$--foreground",
+                              "textGrowth": "fixed-width",
+                              "width": 44,
+                              "content": "1",
+                              "textAlign": "center",
+                              "fontFamily": "$--font-primary",
+                              "fontSize": 16
+                            },
+                            {
+                              "type": "text",
+                              "id": "uvu2O",
+                              "name": "Price",
+                              "fill": "$--foreground",
+                              "textGrowth": "fixed-width",
+                              "width": 100,
+                              "content": "$ 6.990,00",
+                              "textAlign": "right",
+                              "fontFamily": "$--font-primary",
+                              "fontSize": 16
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "sArQY",
+                          "name": "Total Row",
+                          "width": "fill_container",
+                          "height": 56,
+                          "fill": "$--secondary",
+                          "gap": 8,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "DOonE",
+                              "name": "Name",
+                              "fill": "$--foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Total",
+                              "fontFamily": "$--font-primary",
+                              "fontSize": 17,
+                              "fontWeight": "800"
+                            },
+                            {
+                              "type": "text",
+                              "id": "z3mdry",
+                              "name": "Quantity",
+                              "fill": "$--foreground",
+                              "textGrowth": "fixed-width",
+                              "width": 44,
+                              "textAlign": "center",
+                              "fontFamily": "$--font-primary",
+                              "fontSize": 17,
+                              "fontWeight": "800"
+                            },
+                            {
+                              "type": "text",
+                              "id": "F5Brj",
+                              "name": "Price",
+                              "fill": "$--foreground",
+                              "textGrowth": "fixed-width",
+                              "width": 100,
+                              "content": "$ 10.820,00",
+                              "textAlign": "right",
+                              "fontFamily": "$--font-primary",
+                              "fontSize": 17,
+                              "fontWeight": "800"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "bWlpg",
+                      "name": "[DS-01] Card — Default",
+                      "reusable": true,
+                      "width": 320,
+                      "fill": "$--card",
+                      "cornerRadius": "$--radius-l",
+                      "stroke": "$--border",
+                      "strokeWidth": 1,
+                      "strokeAlignment": "inner",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#3B2A2014",
+                        "offset": {
+                          "x": 0,
+                          "y": 4
+                        },
+                        "blur": 16
+                      },
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": 20,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "BQ2XK",
+                          "name": "Title",
+                          "fill": "$--foreground",
+                          "content": "Lista de la semana",
+                          "fontFamily": "$--font-primary",
+                          "fontSize": 20,
+                          "fontWeight": "800"
+                        },
+                        {
+                          "type": "text",
+                          "id": "T4903Y",
+                          "name": "Body",
+                          "fill": "$--muted-foreground",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "12 productos · Dino y Carrefour, Córdoba",
+                          "fontFamily": "$--font-primary",
+                          "fontSize": 16
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "fJBOS",
+                      "name": "[DS-01] Card — Product",
+                      "reusable": true,
+                      "width": 320,
+                      "fill": "$--card",
+                      "cornerRadius": "$--radius-l",
+                      "stroke": "$--border",
+                      "strokeWidth": 1,
+                      "strokeAlignment": "inner",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#3B2A2014",
+                        "offset": {
+                          "x": 0,
+                          "y": 4
+                        },
+                        "blur": 16
+                      },
+                      "layout": "vertical",
+                      "gap": 12,
+                      "padding": 20,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "r3tcaM",
+                          "name": "Store Row",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "yaLrZ",
+                              "name": "Store Tag",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "R8iNs",
+                                  "name": "Store Logo",
+                                  "width": 32,
+                                  "height": 32,
+                                  "fill": "$--accent",
+                                  "cornerRadius": "$--radius-pill",
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "GuPf6",
+                                      "name": "Store Initial",
+                                      "fill": "$--accent-foreground",
+                                      "content": "D",
+                                      "fontFamily": "$--font-primary",
+                                      "fontSize": 16,
+                                      "fontWeight": "800"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "soEhV",
+                                  "name": "Store Name",
+                                  "fill": "$--foreground",
+                                  "content": "Dino",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 16,
+                                  "fontWeight": "700"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "l51GqB",
+                              "name": "Cheapest Badge",
+                              "height": 28,
+                              "fill": "$--accent",
+                              "cornerRadius": "$--radius-pill",
+                              "gap": 6,
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "QeMPl",
+                                  "name": "Badge Icon",
+                                  "width": 16,
+                                  "height": 16,
+                                  "icon": "badge-check",
+                                  "library": "lucide",
+                                  "fill": "$--accent-foreground"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "PyCOS",
+                                  "name": "Badge Label",
+                                  "fill": "$--accent-foreground",
+                                  "content": "Más barato",
+                                  "fontFamily": "$--font-primary",
+                                  "fontSize": 14,
+                                  "fontWeight": "800"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "VhK31",
+                          "name": "Product Name",
+                          "fill": "$--foreground",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Leche entera La Serenísima 1 L",
+                          "fontFamily": "$--font-primary",
+                          "fontSize": 18,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "eZUaI",
+                          "name": "Price Row",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "d2Wci0",
+                              "name": "Price",
+                              "fill": "$--foreground",
+                              "content": "$ 2.480,00",
+                              "fontFamily": "$--font-primary",
+                              "fontSize": 28,
+                              "fontWeight": "800"
+                            },
+                            {
+                              "type": "text",
+                              "id": "CHoFQ",
+                              "name": "Unit Price",
+                              "fill": "$--muted-foreground",
+                              "content": "$ 2.480,00 por litro",
+                              "fontFamily": "$--font-primary",
+                              "fontSize": 15
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "hWQ51",
+                          "name": "Price Change",
+                          "height": 32,
+                          "fill": "$--color-success",
+                          "cornerRadius": "$--radius-pill",
+                          "gap": 6,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "VI4ID",
+                              "name": "Change Arrow",
+                              "width": 16,
+                              "height": 16,
+                              "icon": "arrow-down",
+                              "library": "lucide",
+                              "fill": "$--color-success-foreground"
+                            },
+                            {
+                              "type": "text",
+                              "id": "r9kNA",
+                              "name": "Change Label",
+                              "fill": "$--color-success-foreground",
+                              "content": "Bajó 4 % este mes",
+                              "fontFamily": "$--font-primary",
+                              "fontSize": 14,
+                              "fontWeight": "800"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "E9zxX5",
+                  "name": "Row — Empty States",
+                  "gap": 32,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "NGrFF",
+                      "name": "[DS-01] Empty State — With Action",
+                      "reusable": true,
+                      "width": 320,
+                      "fill": "$--background",
+                      "cornerRadius": "$--radius-l",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "padding": 32,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "f2FIGF",
+                          "name": "Illustration",
+                          "width": 96,
+                          "height": 96,
+                          "fill": "$--accent",
+                          "cornerRadius": "$--radius-pill",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "PxIG4",
+                              "name": "Empty Icon",
+                              "width": 44,
+                              "height": 44,
+                              "icon": "shopping-basket",
+                              "library": "lucide",
+                              "fill": "$--accent-foreground"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "llhTQ",
+                          "name": "Title",
+                          "fill": "$--foreground",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Todavía no hay listas",
+                          "textAlign": "center",
+                          "fontFamily": "$--font-primary",
+                          "fontSize": 22,
+                          "fontWeight": "800"
+                        },
+                        {
+                          "type": "text",
+                          "id": "cX17c",
+                          "name": "Message",
+                          "fill": "$--muted-foreground",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Tu historial de compras va a aparecer acá.",
+                          "lineHeight": 1.4,
+                          "textAlign": "center",
+                          "fontFamily": "$--font-primary",
+                          "fontSize": 16
+                        },
+                        {
+                          "id": "B9WyW",
+                          "type": "ref",
+                          "ref": "L8amB",
+                          "name": "Action",
+                          "descendants": {
+                            "XHoM6": {
+                              "content": "Crear una lista"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "t2gLOA",
+                      "name": "[DS-01] Empty State — Without Action",
+                      "reusable": true,
+                      "width": 320,
+                      "fill": "$--background",
+                      "cornerRadius": "$--radius-l",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "padding": 32,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "Z9ymO",
+                          "name": "Illustration",
+                          "width": 96,
+                          "height": 96,
+                          "fill": "$--accent",
+                          "cornerRadius": "$--radius-pill",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "r15WSl",
+                              "name": "Empty Icon",
+                              "width": 44,
+                              "height": 44,
+                              "icon": "chart-column",
+                              "library": "lucide",
+                              "fill": "$--accent-foreground"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "cVOOU",
+                          "name": "Title",
+                          "fill": "$--foreground",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Todavía no hay información suficiente",
+                          "textAlign": "center",
+                          "fontFamily": "$--font-primary",
+                          "fontSize": 22,
+                          "fontWeight": "800"
+                        },
+                        {
+                          "type": "text",
+                          "id": "L0vnDE",
+                          "name": "Message",
+                          "fill": "$--muted-foreground",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Todavía no hay información suficiente para comparar precios. Volvé el mes que viene.",
+                          "lineHeight": 1.4,
+                          "textAlign": "center",
+                          "fontFamily": "$--font-primary",
+                          "fontSize": 16
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ia1b2",
+                  "name": "Row — Dark Preview",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Fmayu",
+                      "name": "[DS-01] Components — Dark Preview",
+                      "theme": {
+                        "Mode": "Dark"
+                      },
+                      "fill": "$--background",
+                      "gap": 24,
+                      "padding": 24,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "mrXUP",
+                          "name": "Dark Column Actions",
+                          "layout": "vertical",
+                          "gap": 16,
+                          "children": [
+                            {
+                              "id": "M1xTkw",
+                              "type": "ref",
+                              "ref": "L8amB"
+                            },
+                            {
+                              "id": "bB0mz",
+                              "type": "ref",
+                              "ref": "L0VMXH"
+                            },
+                            {
+                              "id": "AsKHl",
+                              "type": "ref",
+                              "ref": "Z0Rza"
+                            },
+                            {
+                              "id": "kQlwu",
+                              "type": "ref",
+                              "ref": "F5JGVH"
+                            },
+                            {
+                              "id": "HOUWu",
+                              "type": "ref",
+                              "ref": "KqT6I"
+                            },
+                            {
+                              "id": "xFXs2",
+                              "type": "ref",
+                              "ref": "x0YlYx"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "K2L5I",
+                          "type": "ref",
+                          "ref": "fJBOS"
+                        },
+                        {
+                          "id": "pBcG9",
+                          "type": "ref",
+                          "ref": "HEaWu"
+                        },
+                        {
+                          "id": "LvwMB",
+                          "type": "ref",
+                          "ref": "NGrFF"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     }
@@ -154,10 +3837,13 @@
       "type": "color",
       "value": [
         {
-          "value": "#F2F3F0"
+          "value": "#FBF5EA",
+          "theme": {
+            "Mode": "Light"
+          }
         },
         {
-          "value": "#111111",
+          "value": "#1E1713",
           "theme": {
             "Mode": "Dark"
           }
@@ -168,10 +3854,13 @@
       "type": "color",
       "value": [
         {
-          "value": "#111111"
+          "value": "#3B2A20",
+          "theme": {
+            "Mode": "Light"
+          }
         },
         {
-          "value": "#FFFFFF",
+          "value": "#F4EADB",
           "theme": {
             "Mode": "Dark"
           }
@@ -182,10 +3871,13 @@
       "type": "color",
       "value": [
         {
-          "value": "#FFFFFF"
+          "value": "#FFFDF8",
+          "theme": {
+            "Mode": "Light"
+          }
         },
         {
-          "value": "#1A1A1A",
+          "value": "#2A211B",
           "theme": {
             "Mode": "Dark"
           }
@@ -196,10 +3888,13 @@
       "type": "color",
       "value": [
         {
-          "value": "#111111"
+          "value": "#3B2A20",
+          "theme": {
+            "Mode": "Light"
+          }
         },
         {
-          "value": "#FFFFFF",
+          "value": "#F4EADB",
           "theme": {
             "Mode": "Dark"
           }
@@ -210,10 +3905,13 @@
       "type": "color",
       "value": [
         {
-          "value": "#FFFFFF"
+          "value": "#FFFDF8",
+          "theme": {
+            "Mode": "Light"
+          }
         },
         {
-          "value": "#1A1A1A",
+          "value": "#2A211B",
           "theme": {
             "Mode": "Dark"
           }
@@ -224,10 +3922,13 @@
       "type": "color",
       "value": [
         {
-          "value": "#111111"
+          "value": "#3B2A20",
+          "theme": {
+            "Mode": "Light"
+          }
         },
         {
-          "value": "#FFFFFF",
+          "value": "#F4EADB",
           "theme": {
             "Mode": "Dark"
           }
@@ -238,10 +3939,13 @@
       "type": "color",
       "value": [
         {
-          "value": "#FF8400"
+          "value": "#B8472B",
+          "theme": {
+            "Mode": "Light"
+          }
         },
         {
-          "value": "#FF8400",
+          "value": "#E07A57",
           "theme": {
             "Mode": "Dark"
           }
@@ -252,10 +3956,13 @@
       "type": "color",
       "value": [
         {
-          "value": "#111111"
+          "value": "#FFFFFF",
+          "theme": {
+            "Mode": "Light"
+          }
         },
         {
-          "value": "#111111",
+          "value": "#1E1713",
           "theme": {
             "Mode": "Dark"
           }
@@ -266,10 +3973,13 @@
       "type": "color",
       "value": [
         {
-          "value": "#E7E8E5"
+          "value": "#F1E4CF",
+          "theme": {
+            "Mode": "Light"
+          }
         },
         {
-          "value": "#2E2E2E",
+          "value": "#3A2E26",
           "theme": {
             "Mode": "Dark"
           }
@@ -280,10 +3990,13 @@
       "type": "color",
       "value": [
         {
-          "value": "#111111"
+          "value": "#3B2A20",
+          "theme": {
+            "Mode": "Light"
+          }
         },
         {
-          "value": "#FFFFFF",
+          "value": "#F4EADB",
           "theme": {
             "Mode": "Dark"
           }
@@ -294,10 +4007,13 @@
       "type": "color",
       "value": [
         {
-          "value": "#F2F3F0"
+          "value": "#F4EBDB",
+          "theme": {
+            "Mode": "Light"
+          }
         },
         {
-          "value": "#2E2E2E",
+          "value": "#2A211B",
           "theme": {
             "Mode": "Dark"
           }
@@ -308,10 +4024,13 @@
       "type": "color",
       "value": [
         {
-          "value": "#666666"
+          "value": "#6E5B4D",
+          "theme": {
+            "Mode": "Light"
+          }
         },
         {
-          "value": "#B8B9B6",
+          "value": "#C7B6A2",
           "theme": {
             "Mode": "Dark"
           }
@@ -322,10 +4041,13 @@
       "type": "color",
       "value": [
         {
-          "value": "#F2F3F0"
+          "value": "#F7DFA0",
+          "theme": {
+            "Mode": "Light"
+          }
         },
         {
-          "value": "#111111",
+          "value": "#5A4520",
           "theme": {
             "Mode": "Dark"
           }
@@ -336,10 +4058,13 @@
       "type": "color",
       "value": [
         {
-          "value": "#111111"
+          "value": "#3B2A20",
+          "theme": {
+            "Mode": "Light"
+          }
         },
         {
-          "value": "#F2F3F0",
+          "value": "#F7DFA0",
           "theme": {
             "Mode": "Dark"
           }
@@ -350,10 +4075,13 @@
       "type": "color",
       "value": [
         {
-          "value": "#D93C15"
+          "value": "#A12B3A",
+          "theme": {
+            "Mode": "Light"
+          }
         },
         {
-          "value": "#FF5C33",
+          "value": "#F08A93",
           "theme": {
             "Mode": "Dark"
           }
@@ -364,10 +4092,13 @@
       "type": "color",
       "value": [
         {
-          "value": "#CBCCC9"
+          "value": "#E6D9C5",
+          "theme": {
+            "Mode": "Light"
+          }
         },
         {
-          "value": "#2E2E2E",
+          "value": "#4A3C32",
           "theme": {
             "Mode": "Dark"
           }
@@ -378,10 +4109,13 @@
       "type": "color",
       "value": [
         {
-          "value": "#CBCCC9"
+          "value": "#8F7A66",
+          "theme": {
+            "Mode": "Light"
+          }
         },
         {
-          "value": "#2E2E2E",
+          "value": "#9C8774",
           "theme": {
             "Mode": "Dark"
           }
@@ -392,10 +4126,13 @@
       "type": "color",
       "value": [
         {
-          "value": "#666666"
+          "value": "#B8472B",
+          "theme": {
+            "Mode": "Light"
+          }
         },
         {
-          "value": "#666666",
+          "value": "#E07A57",
           "theme": {
             "Mode": "Dark"
           }
@@ -412,11 +4149,11 @@
     },
     "--font-primary": {
       "type": "string",
-      "value": "JetBrains Mono"
+      "value": "Nunito"
     },
     "--font-secondary": {
       "type": "string",
-      "value": "Geist"
+      "value": "Nunito"
     },
     "--radius-none": {
       "type": "number",
@@ -430,10 +4167,13 @@
       "type": "color",
       "value": [
         {
-          "value": "#DFE6E1"
+          "value": "#E1EBDA",
+          "theme": {
+            "Mode": "Light"
+          }
         },
         {
-          "value": "#222924",
+          "value": "#243024",
           "theme": {
             "Mode": "Dark"
           }
@@ -444,10 +4184,13 @@
       "type": "color",
       "value": [
         {
-          "value": "#004D1A"
+          "value": "#2F5A36",
+          "theme": {
+            "Mode": "Light"
+          }
         },
         {
-          "value": "#B6FFCE",
+          "value": "#B9DDB4",
           "theme": {
             "Mode": "Dark"
           }
@@ -458,10 +4201,13 @@
       "type": "color",
       "value": [
         {
-          "value": "#E9E3D8"
+          "value": "#F9E7B5",
+          "theme": {
+            "Mode": "Light"
+          }
         },
         {
-          "value": "#291C0F",
+          "value": "#3A2E12",
           "theme": {
             "Mode": "Dark"
           }
@@ -472,10 +4218,13 @@
       "type": "color",
       "value": [
         {
-          "value": "#804200"
+          "value": "#6B4A00",
+          "theme": {
+            "Mode": "Light"
+          }
         },
         {
-          "value": "#FF8400",
+          "value": "#F5CF73",
           "theme": {
             "Mode": "Dark"
           }
@@ -486,10 +4235,13 @@
       "type": "color",
       "value": [
         {
-          "value": "#E5DCDA"
+          "value": "#F6DCDC",
+          "theme": {
+            "Mode": "Light"
+          }
         },
         {
-          "value": "#24100B",
+          "value": "#3D1E22",
           "theme": {
             "Mode": "Dark"
           }
@@ -500,10 +4252,13 @@
       "type": "color",
       "value": [
         {
-          "value": "#8C1C00"
+          "value": "#8A1F2D",
+          "theme": {
+            "Mode": "Light"
+          }
         },
         {
-          "value": "#FF5C33",
+          "value": "#F5A9B0",
           "theme": {
             "Mode": "Dark"
           }
@@ -514,10 +4269,13 @@
       "type": "color",
       "value": [
         {
-          "value": "#DFDFE6"
+          "value": "#E1E8F0",
+          "theme": {
+            "Mode": "Light"
+          }
         },
         {
-          "value": "#222229",
+          "value": "#1F2A38",
           "theme": {
             "Mode": "Dark"
           }
@@ -528,10 +4286,13 @@
       "type": "color",
       "value": [
         {
-          "value": "#000066"
+          "value": "#234466",
+          "theme": {
+            "Mode": "Light"
+          }
         },
         {
-          "value": "#B2B2FF",
+          "value": "#A9C5E8",
           "theme": {
             "Mode": "Dark"
           }
@@ -633,6 +4394,18 @@
     "motion-duration-transition": {
       "type": "number",
       "value": 350
+    },
+    "--radius-s": {
+      "type": "number",
+      "value": 12
+    },
+    "--radius-l": {
+      "type": "number",
+      "value": 24
+    },
+    "--target-min": {
+      "type": "number",
+      "value": 48
     }
   },
   "fileToken": "550f189c-9b9a-4d77-bd2e-fe8bc47a61e8"
