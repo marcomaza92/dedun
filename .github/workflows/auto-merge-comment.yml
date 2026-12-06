@@ -1,0 +1,152 @@
+name: Auto-merge on comment command
+
+on:
+  issue_comment:
+    types: [created]
+
+jobs:
+  merge-on-command:
+    # Only PR comments (issues have pull_request == null); exact match on /merge or /ship.
+    if: >
+      github.event.issue.pull_request != null &&
+      contains(fromJson('["/merge", "/ship"]'), github.event.comment.body)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Verify commenter has merge permission
+        env:
+          ACTOR: ${{ github.event.comment.user.login }}
+        run: |
+          set -euo pipefail
+          # Retry with backoff and distinguish "GitHub API call itself
+          # failed/degraded" from "call succeeded, permission is genuinely
+          # not admin/write" — the old version piped both cases through
+          # `2>/dev/null || echo "none"`, so a transient 5xx from GitHub's
+          # own API (confirmed happening during a real Actions/API outage,
+          # 2026-07-20) got silently misreported as "lacks merge
+          # permission" instead of "GitHub API was down, try again."
+          perm=""
+          for i in 1 2 3 4 5; do
+            if resp=$(gh api "repos/${GH_REPO}/collaborators/$ACTOR/permission" 2>&1); then
+              perm=$(echo "$resp" | jq -r '.permission // empty')
+              [ -n "$perm" ] && break
+            fi
+            echo "Attempt $i/5: could not read permission for '$ACTOR' (possibly a transient GitHub API error) — retrying in $((i * 5))s..."
+            echo "$resp"
+            sleep $((i * 5))
+          done
+          if [ -z "$perm" ]; then
+            echo "::error::Could not verify permission for '$ACTOR' after 5 attempts — GitHub's API/Actions may be degraded (check https://www.githubstatus.com). Not merging; re-post the command once it recovers."
+            exit 1
+          fi
+          echo "User '$ACTOR' has repo permission: $perm"
+          case "$perm" in
+            admin|write) echo "Authorized." ;;
+            *)
+              echo "::error::User '$ACTOR' lacks merge permission (got: '$perm'); ignoring command."
+              exit 1
+              ;;
+          esac
+
+      - name: Acknowledge command on the PR
+        env:
+          PR: ${{ github.event.issue.number }}
+          ACTOR: ${{ github.event.comment.user.login }}
+          CMD: ${{ github.event.comment.body }}
+        run: |
+          gh pr comment "$PR" --body "🚀 \`$CMD\` from @$ACTOR — merging now."
+
+      - name: Merge (rebase; delete branch unless it's a long-lived one)
+        env:
+          PR: ${{ github.event.issue.number }}
+        run: |
+          set -euo pipefail
+          # staging is a persistent branch promoted into main via its own
+          # PRs (head == staging) — deleting it on merge broke every such
+          # promotion (confirmed 2026-07-17, recreated from main twice).
+          # main is included defensively; it should never be a PR head.
+          head_ref=$(gh pr view "$PR" --json headRefName --jq '.headRefName')
+          if [ "$head_ref" = "staging" ] || [ "$head_ref" = "main" ]; then
+            echo "Head branch '$head_ref' is long-lived — merging without --delete-branch."
+            gh pr merge "$PR" --rebase
+          else
+            gh pr merge "$PR" --rebase --delete-branch
+          fi
+
+      # Merges above use secrets.GITHUB_TOKEN, and GitHub Actions does not
+      # let GITHUB_TOKEN-authored events trigger other workflows — so a
+      # separate `pull_request: closed` workflow (linear-close-on-merge.yml,
+      # removed 2026-07-17) silently never ran once /merge and /ship became
+      # the standard path. Closing Linear tickets happens right here instead,
+      # in the same job, so no cross-workflow trigger is needed.
+      #
+      # Restricted to base=main (2026-07-26, confirmed live on YOR-192 and
+      # YOR-206): a regular "chore: wire BUG-XX into fe_issues" PR targeting
+      # staging carries the target ticket's ID in its title for traceability,
+      # not because merging it completes that ticket's actual work — but the
+      # naive [DED-XX]-anywhere-in-title/body scan below closed it anyway,
+      # confirmed to have prematurely marked a real unpatched security bug
+      # (BUG-12/YOR-206) as Done. Release/promotion PRs to main are the one
+      # context where bundling every referenced ticket's close together is
+      # actually correct (that's what "every [DED-XX] tag" below was added
+      # for) — gate-watcher's own propagate_merged_prs() already closes a
+      # ticket correctly when ITS OWN tracked PR merges to staging, since it
+      # verifies the real linked ticket via spawn state, not a text scan.
+      - name: Close referenced Linear issues
+        env:
+          PR: ${{ github.event.issue.number }}
+          LINEAR_API_KEY: ${{ secrets.LINEAR_API_KEY }}
+          DONE_STATE_ID: "275e82b5-a41d-492f-89e6-8f3fa6fd635f"
+        run: |
+          set -euo pipefail
+
+          base_ref=$(gh pr view "$PR" --json baseRefName --jq '.baseRefName')
+          if [ "$base_ref" != "main" ]; then
+            echo "Base branch is '$base_ref', not main — skipping bulk Linear close. gate-watcher's propagate_merged_prs() handles the actual ticket for this PR."
+            exit 0
+          fi
+
+          title=$(gh pr view "$PR" --json title --jq '.title')
+          body=$(gh pr view "$PR" --json body --jq '.body')
+
+          # Every [DED-XX] tag in the title or body — promotion PRs bundle
+          # several tickets and previously only the title's ticket closed.
+          # `|| true` on the whole pipeline is required: under pipefail (set
+          # above), grep exits 1 when it finds zero matches — a plain PR with
+          # no [DED-XX] tag at all — and set -e then kills the script on this
+          # assignment before it ever reaches the "no tags" check below.
+          # Confirmed live 2026-07-26/27 on PR #203 and #206 (both untagged
+          # titles): the job's Linear-close step failed outright even though
+          # "nothing to close" was the entirely correct, intended outcome.
+          issue_ids=$(printf '%s\n%s\n' "$title" "$body" | grep -oP '(?<=\[)DED-\d+(?=\])' | sort -u || true)
+
+          if [ -z "$issue_ids" ]; then
+            echo "No DED-XX tags found on PR #$PR — nothing to close."
+            exit 0
+          fi
+
+          for issue_id in $issue_ids; do
+            issue_uuid=$(curl -fsSL -X POST https://api.linear.app/graphql \
+              -H "Authorization: $LINEAR_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d "{\"query\": \"query { issue(id: \\\"$issue_id\\\") { id title } }\"}" \
+              | jq -r '.data.issue.id')
+
+            if [ -z "$issue_uuid" ] || [ "$issue_uuid" = "null" ]; then
+              echo "::warning::Could not resolve UUID for $issue_id — skipping."
+              continue
+            fi
+
+            curl -fsSL -X POST https://api.linear.app/graphql \
+              -H "Authorization: $LINEAR_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d "{\"query\": \"mutation { issueUpdate(id: \\\"$issue_uuid\\\", input: { stateId: \\\"$DONE_STATE_ID\\\" }) { success } }\"}" \
+              | jq '.data.issueUpdate'
+
+            echo "Linear issue $issue_id moved to Done."
+          done
