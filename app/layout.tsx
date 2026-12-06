@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
+import { Nunito } from "next/font/google";
 import "./globals.css";
 
-const montserratSans = Montserrat({
-  variable: "--font-montserrat-sans",
+const nunitoSans = Nunito({
+  variable: "--font-nunito",
   subsets: ["latin"],
 });
 
@@ -18,8 +18,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
-      <body className={`${montserratSans.variable}`}>{children}</body>
+    <html lang="es" className={nunitoSans.variable}>
+      <body>{children}</body>
     </html>
   );
 }
