@@ -37,7 +37,7 @@ const toSession = (value: unknown): GrocerySession | null => {
   if (!Array.isArray(value.people) || !Array.isArray(value.rows)) return null;
   return {
     id: toText(value.id) || crypto.randomUUID(),
-    name: toText(value.name) || "Imported session",
+    name: toText(value.name) || "Sesión importada",
     savedAt: toText(value.savedAt) || new Date().toISOString(),
     people: value.people.map(toPerson).filter((person) => person !== null),
     rows: value.rows.map(toRow).filter((row) => row !== null),

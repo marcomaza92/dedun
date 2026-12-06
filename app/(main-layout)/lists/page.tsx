@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import GroceryCalculator from "./_components/GroceryCalculator";
 
 export const metadata: Metadata = {
-  title: "Lists | Dedun",
-  description: "Grocery calculator with per-person distribution",
+  title: "Listas | Dedun",
+  description: "Calculadora de compras con reparto por persona",
 };
 
 export default function Lists() {

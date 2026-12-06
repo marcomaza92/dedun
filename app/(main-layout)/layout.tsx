@@ -7,22 +7,22 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
       <header className={styles.header}>
         <ul>
           <li>
-            <Link href="/">Home</Link>
+            <Link href="/">Inicio</Link>
           </li>
           <li>
-            <Link href="/lists">Lists</Link>
+            <Link href="/lists">Listas</Link>
           </li>
           <li>
-            <Link href="/dashboard">Dashboard</Link>
+            <Link href="/dashboard">Panel</Link>
           </li>
           <li>
-            <Link href="/about">About</Link>
+            <Link href="/about">Acerca de</Link>
           </li>
         </ul>
       </header>
       <main>{children}</main>
       <footer>
-        <p>Made with love by Marco Maza</p>
+        <p>Hecho con amor por Marco Maza</p>
       </footer>
     </>
   );

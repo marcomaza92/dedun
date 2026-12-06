@@ -4,9 +4,9 @@ export default function Home() {
   return (
     <section className={styles.page}>
       <h1>
-        Dedun is <strong>your</strong> shopping assistant
+        Dedun es tu <strong>asistente</strong> de compras
       </h1>
-      <p>Embrace it</p>
+      <p>Animate</p>
     </section>
   );
 }

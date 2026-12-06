@@ -9,7 +9,7 @@ const montserratSans = Montserrat({
 
 export const metadata: Metadata = {
   title: "Dedun",
-  description: "Your Shopping Assistant",
+  description: "Tu asistente de compras",
 };
 
 export default function RootLayout({
@@ -18,7 +18,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="es">
       <body className={`${montserratSans.variable}`}>{children}</body>
     </html>
   );

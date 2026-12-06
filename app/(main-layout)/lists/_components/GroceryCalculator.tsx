@@ -86,21 +86,21 @@ const GroceryCalculator = () => {
     if (result.kind === "session") {
       const { people, rows } = result.session;
       setList({ people, rows });
-      setNotice(`Loaded “${result.session.name}”`);
+      setNotice(`Se cargó “${result.session.name}”`);
     } else if (result.kind === "archive") {
       setNotice(
-        `Archive imported: ${result.added} added, ${result.skipped} skipped`,
+        `Archivo importado: agregadas ${result.added}, omitidas ${result.skipped}`,
       );
     } else {
-      setNotice("That file is not a valid session or archive");
+      setNotice("Ese archivo no es una sesión ni un archivo válido");
     }
   };
 
   return (
     <section className={styles.page}>
       <div className={styles.heading}>
-        <h1>Grocery Calculator</h1>
-        <p>CSV import · distribution by person</p>
+        <h1>Calculadora de compras</h1>
+        <p>Importación CSV · reparto por persona</p>
       </div>
       <SessionArchive
         sessions={sessions}
@@ -125,7 +125,7 @@ const GroceryCalculator = () => {
         onSaveSession={(name) => saveSession({ name, people, rows })}
       />
       <p className={styles.hint}>
-        CSV format — name, category, quantity, unit price
+        Formato CSV — columnas: name, category, quantity, unit price
       </p>
       <p className={styles.notice} role="status">
         {notice}
