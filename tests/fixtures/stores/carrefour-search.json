@@ -1,0 +1,155 @@
+[
+ {
+  "productId": "544974",
+  "productName": "Yerba mate Amanda tradicional 1 kg.",
+  "brand": "Amanda",
+  "categories": [
+   "/Desayuno y merienda/Yerba/",
+   "/Desayuno y merienda/"
+  ],
+  "link": "https://www.carrefour.com.ar/yerba-mate-amanda-tradicional-1-kg/p",
+  "linkText": "yerba-mate-amanda-tradicional-1-kg",
+  "items": [
+   {
+    "itemId": "3381",
+    "name": "Yerba mate Amanda tradicional 1 kg.",
+    "nameComplete": "Yerba mate Amanda tradicional 1 kg.",
+    "ean": "7792710000175",
+    "measurementUnit": "un",
+    "unitMultiplier": 1.0,
+    "images": [
+     {
+      "imageUrl": "https://carrefourar.vteximg.com.br/arquivos/ids/943329/7792710000175_01.jpg?v=639265659638670000"
+     }
+    ],
+    "sellers": [
+     {
+      "sellerId": "1",
+      "sellerName": "CARREFOUR",
+      "sellerDefault": true,
+      "commertialOffer": {
+       "Price": 4000.0,
+       "ListPrice": 4000.0,
+       "AvailableQuantity": 99999
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "productId": "697155",
+  "productName": "Yerba mate Natura 500 g.",
+  "brand": "Natura",
+  "categories": [
+   "/Desayuno y merienda/Yerba/",
+   "/Desayuno y merienda/"
+  ],
+  "link": "https://www.carrefour.com.ar/yerba-mate-natura-500-g-697155-697155/p",
+  "linkText": "yerba-mate-natura-500-g-697155-697155",
+  "items": [
+   {
+    "itemId": "92296",
+    "name": "Yerba mate Natura 500 g.",
+    "nameComplete": "Yerba mate Natura 500 g.",
+    "ean": "7792198006621",
+    "measurementUnit": "un",
+    "unitMultiplier": 1.0,
+    "images": [
+     {
+      "imageUrl": "https://carrefourar.vteximg.com.br/arquivos/ids/898292/7792198006621_02.jpg?v=639185961366330000"
+     }
+    ],
+    "sellers": [
+     {
+      "sellerId": "1",
+      "sellerName": "CARREFOUR",
+      "sellerDefault": true,
+      "commertialOffer": {
+       "Price": 1829.0,
+       "ListPrice": 1829.0,
+       "AvailableQuantity": 100
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "productId": "719074",
+  "productName": "Banana selección x kg.",
+  "brand": "Genérico",
+  "categories": [
+   "/Frutas y verduras/Frutas/",
+   "/Frutas y verduras/"
+  ],
+  "link": "https://www.carrefour.com.ar/banana-seleccion-x-kg-719074/p",
+  "linkText": "banana-seleccion-x-kg-719074",
+  "items": [
+   {
+    "itemId": "185818",
+    "name": "Banana selección x kg.",
+    "nameComplete": "Banana selección x kg.",
+    "ean": "2508844000005",
+    "measurementUnit": "kg",
+    "unitMultiplier": 0.5,
+    "images": [
+     {
+      "imageUrl": "https://carrefourar.vteximg.com.br/arquivos/ids/886228/2509836000003_02.jpg?v=639160879797070000"
+     }
+    ],
+    "sellers": [
+     {
+      "sellerId": "1",
+      "sellerName": "CARREFOUR",
+      "sellerDefault": true,
+      "commertialOffer": {
+       "Price": 3599.0,
+       "ListPrice": 3599.0,
+       "AvailableQuantity": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "productId": "717791",
+  "productName": "Molde pan lactal con tapa dc",
+  "brand": "Genérico",
+  "categories": [
+   "/Hogar/Cocina y comedor/Ollas, sartenes y fuentes/",
+   "/Hogar/Cocina y comedor/",
+   "/Hogar/"
+  ],
+  "link": "https://www.carrefour.com.ar/molde-pan-lactal-con-tapa-dc-717791/p",
+  "linkText": "molde-pan-lactal-con-tapa-dc-717791",
+  "items": [
+   {
+    "itemId": "139403",
+    "name": "Molde pan lactal con tapa dc",
+    "nameComplete": "Molde pan lactal con tapa dc",
+    "ean": "7793291011970",
+    "measurementUnit": "un",
+    "unitMultiplier": 1.0,
+    "images": [
+     {
+      "imageUrl": "https://carrefourar.vteximg.com.br/arquivos/ids/315095/7793291011970_01.jpg?v=638175086272830000"
+     }
+    ],
+    "sellers": [
+     {
+      "sellerId": "1",
+      "sellerName": "CARREFOUR",
+      "sellerDefault": true,
+      "commertialOffer": {
+       "Price": 41990.0,
+       "ListPrice": 41990.0,
+       "AvailableQuantity": 10
+      }
+     }
+    ]
+   }
+  ]
+ }
+]
