@@ -23,6 +23,7 @@ Expected peak: 2 users × 2 lists × 200 items.
 | Measures | Users can define their own (maple, package, …) |
 | Lists | Editable any number of times; full history per user |
 | AI | Not needed for the first releases. GitHub Copilot Pro if added later |
+| Language | Interface in Spanish (Argentina, voseo) for now. Code, commits and docs stay in English. Internationalisation comes later |
 
 ## 3. Findings so far
 
@@ -170,13 +171,13 @@ One shared `EmptyState` component: a short title, one friendly sentence and, whe
 
 | View | Shown when | Message | Action |
 |---|---|---|---|
-| List history | No lists | "No lists yet. Your shopping history will show up here." | Create a list |
-| Favorites | No product chosen in 2 lists and none pinned | "No favorites yet. Products you pick often will land here." | Go to lists |
-| Suggested list | No purchases | "There isn't enough information to suggest a list yet. Mark a list as purchased to get started." | Go to lists |
-| Dashboard, top five price change | No product has prices in both months | "Not enough information to compare prices yet. Check back next month." | none |
-| Dashboard, most expensive | No purchases | "There isn't enough information to show this yet." | Go to lists |
-| Dashboard, cheaper next time | No priced purchases, or no cheaper option found | "No savings tips yet. Price a list and mark it as purchased." / "Nothing cheaper found this time." | Go to lists |
-| Popular brands, cheapest options | No candidates | "We couldn't find enough options for this item." | Search with other words |
+| List history | No lists | "Todavía no hay listas. Tu historial de compras va a aparecer acá." | Crear una lista |
+| Favorites | No product chosen in 2 lists and none pinned | "Todavía no hay favoritos. Los productos que elijas seguido van a aparecer acá." | Ir a mis listas |
+| Suggested list | No purchases | "Todavía no hay información suficiente para sugerirte una lista. Marcá una lista como comprada para empezar." | Ir a mis listas |
+| Dashboard, top five price change | No product has prices in both months | "Todavía no hay información suficiente para comparar precios. Volvé el mes que viene." | ninguna |
+| Dashboard, most expensive | No purchases | "Todavía no hay información suficiente para mostrar esto." | Ir a mis listas |
+| Dashboard, cheaper next time | No priced purchases, or no cheaper option found | "Todavía no hay consejos de ahorro. Poné precio a una lista y marcala como comprada." / "No encontramos nada más barato esta vez." | Ir a mis listas |
+| Popular brands, cheapest options | No candidates | "No encontramos suficientes opciones para este producto." | Buscar con otras palabras |
 
 Loading and errors are separate states: a failed request never shows as "not enough information". The suggested list falls back to favorites and the latest list once at least one purchase exists.
 
@@ -220,7 +221,8 @@ Mobile-first, simple and friendly, a cozy warm palette, one clear primary action
 
 ## 18. Open questions
 
+(Sign-in method without password reset: see `AUTH-OPTIONS.md`.)
+
 | Question | Default |
 |---|---|
 | Which email provider? | Resend, as in Yorokobu; needs a verified sending domain |
-| Interface language: Spanish (voseo) or English? | Not decided; the messages in this plan are drafted in English |
