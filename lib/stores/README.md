@@ -15,7 +15,7 @@ for (const outcome of outcomes) {
 
 - `search(userId, query)` costs 1 of the user's limit; `lookupBarcodes(userId, codes)` costs 1 per barcode.
 - One store failing does not hide the other: each store has its own outcome.
-- Limit: 600 per user per hour (`DEFAULT_USER_LIMIT`), at most 4 requests in flight per store. The count is shared across serverless instances through the `take_store_searches` function (migration `20261206130000_store_search_quota.sql`). Until it is applied, or if it fails, each instance limits on its own.
+- Limit: 600 per user per hour (`DEFAULT_USER_LIMIT`), at most 4 requests in flight per store. The count is shared across serverless instances through the `take_store_searches` function (migration `20261206131000_store_search_quota.sql`). Until it is applied, or if it fails, each instance limits on its own.
 
 ## What each store does
 
