@@ -1,0 +1,309 @@
+{
+ "states": {
+  "In Review": "21ecb102-01d6-436b-ad84-7b9db5774cfc",
+  "In Progress": "b7d54db0-3dd0-4725-973f-85c82f9618fc",
+  "Canceled": "a479a1b9-7509-44b7-bcc5-06350b63e6ec",
+  "Duplicate": "93c93196-7b09-4737-9d17-de8e39b73e97",
+  "Todo": "41083cef-d33a-4960-8ba1-ce806dff65c2",
+  "Done": "275e82b5-a41d-492f-89e6-8f3fa6fd635f",
+  "Backlog": "09fe6fb8-d488-4c36-881a-0dc380312ab5"
+ },
+ "labels": {
+  "Test": "b47d66ac-60b1-4e62-a364-16bc9addaf80",
+  "Architecture": "90416721-9354-434f-8b22-1ae2c0458074",
+  "Dev": "962ea2d7-eb8b-43c9-bba6-2ddb981f04c7",
+  "Design": "55138ba4-1f13-477f-8509-cb557bd1ff8c",
+  "Chore": "5f85c102-6787-4811-aaad-8373399c8984",
+  "Bug": "7d3a592f-7209-4f9b-802e-22fb8301a6ed",
+  "Feature": "5f05fb8d-8b64-4ae4-9206-6bc424ade592",
+  "Improvement": "16e4603d-3eb3-4cd8-a4b3-249097d34117"
+ },
+ "project": {
+  "id": "32b43818-69be-4254-9050-cd353fa92f15",
+  "name": "Dedun",
+  "url": "https://linear.app/dedun/project/dedun-f0e564f809f3"
+ },
+ "docs": {
+  "roadmap": {
+   "id": "f64e5dda-4cdb-4fea-921c-a59b2a0bd5a2",
+   "url": "https://linear.app/dedun/document/roadmap-53abca24b262"
+  },
+  "annoy": {
+   "id": "e745acd6-033d-4c92-a326-391972724186",
+   "url": "https://linear.app/dedun/document/annoy-log-5e17c1dfa856"
+  },
+  "pa": {
+   "id": "48a0e8ef-6dfa-46bb-aaf8-84040d75ef62",
+   "url": "https://linear.app/dedun/document/pa-dedun-37b6c0c5ea9f"
+  },
+  "pts": {
+   "id": "59141293-64c7-486b-a067-86b9dc4bd387",
+   "url": "https://linear.app/dedun/document/pts-shopping-assistant-a60875787e6a"
+  }
+ },
+ "issues": {
+  "G-01": {
+   "id": "35fa2c06-868a-41a7-8a60-c1c85e490398",
+   "identifier": "DED-5"
+  },
+  "G-02": {
+   "id": "2c109ecf-6bc7-4841-9221-ee76e40b92bf",
+   "identifier": "DED-6"
+  },
+  "G-03": {
+   "id": "a3fba45d-8032-4d6f-823b-e5f2e7c494a0",
+   "identifier": "DED-7"
+  },
+  "G-04": {
+   "id": "d2705308-eca9-4d07-8a80-94ae5a606898",
+   "identifier": "DED-8"
+  },
+  "I-01": {
+   "id": "f8f93a55-344d-423b-96b9-853697ba5e34",
+   "identifier": "DED-9"
+  },
+  "I-02": {
+   "id": "b9d6257d-9fad-4fd6-a6d4-553063ef0b20",
+   "identifier": "DED-10"
+  },
+  "I-03": {
+   "id": "1ec3bf68-c7ce-435a-abbd-61dded3d1e43",
+   "identifier": "DED-11"
+  },
+  "I-04": {
+   "id": "8b573ad5-d5bc-47b8-b033-2423474ecec1",
+   "identifier": "DED-12"
+  },
+  "I-05": {
+   "id": "c6cb4007-826d-4762-9b90-86348c98ce09",
+   "identifier": "DED-13"
+  },
+  "I-06": {
+   "id": "d7fccc7b-0376-4be9-935f-58897f362392",
+   "identifier": "DED-14"
+  },
+  "Q-01": {
+   "id": "1d2c78d6-3522-4b2d-bfa6-9b8a2ef6c4f9",
+   "identifier": "DED-15"
+  },
+  "DS-01": {
+   "id": "b26e3852-c65f-4f79-a81c-231ceb519269",
+   "identifier": "DED-16"
+  },
+  "D-01": {
+   "id": "90a75db6-3f42-4ee4-9dbe-8ba204af39df",
+   "identifier": "DED-17"
+  },
+  "D-02": {
+   "id": "a5276361-b1f7-407b-b441-e97aa613b551",
+   "identifier": "DED-18"
+  },
+  "D-03": {
+   "id": "fa94ec93-922f-4fac-b62c-2ebf98898e19",
+   "identifier": "DED-19"
+  },
+  "D-04": {
+   "id": "546f49fd-2be8-43a9-b5e8-accbd252acd2",
+   "identifier": "DED-20"
+  },
+  "D-05": {
+   "id": "64e915ae-b25e-4995-9159-199b6ffb6d8b",
+   "identifier": "DED-21"
+  },
+  "D-06": {
+   "id": "212d8fed-790d-41a3-b09e-439013ac0ee7",
+   "identifier": "DED-22"
+  },
+  "D-07": {
+   "id": "98ba91a5-33f3-48db-86c4-c9fc08013eca",
+   "identifier": "DED-23"
+  },
+  "DEV-01": {
+   "id": "e7cdc59c-cb75-4f62-b7c7-ffc0f2b78573",
+   "identifier": "DED-24"
+  },
+  "DEV-02": {
+   "id": "2f38234e-29c7-485f-8132-d865e87bdaa4",
+   "identifier": "DED-25"
+  },
+  "DEV-03": {
+   "id": "89b70a1d-bb1c-427d-b7de-bc6f4b0d5727",
+   "identifier": "DED-26"
+  },
+  "DEV-04": {
+   "id": "d9c6ebff-b8bf-4769-8fb0-3fb259dbae2a",
+   "identifier": "DED-27"
+  },
+  "DEV-05": {
+   "id": "917a5e7a-ba57-4005-ab45-7fe0e0e5e2f4",
+   "identifier": "DED-28"
+  },
+  "DEV-06": {
+   "id": "56882cd7-9797-4a4f-bf04-fd4e54869fce",
+   "identifier": "DED-29"
+  },
+  "DEV-07": {
+   "id": "4e6c1482-3d45-40d8-b6c5-8eeb4efd1950",
+   "identifier": "DED-30"
+  },
+  "I-07": {
+   "id": "609e4686-1026-42eb-b513-037133851128",
+   "identifier": "DED-31"
+  },
+  "DEV-08": {
+   "id": "a2fa89c2-5d7b-44e8-86cd-a3bc99a379e5",
+   "identifier": "DED-32"
+  },
+  "DEV-09": {
+   "id": "e4931093-8809-4663-adfe-617ab7d31b5e",
+   "identifier": "DED-33"
+  },
+  "DEV-10": {
+   "id": "f6ad26a1-5e7a-445f-8b12-18cfea35820a",
+   "identifier": "DED-34"
+  },
+  "DEV-11": {
+   "id": "20993d1e-abba-4f1f-8b09-8df1a1b48b88",
+   "identifier": "DED-35"
+  },
+  "DEV-12": {
+   "id": "33b59f1f-a158-41e2-8db0-233b667e4487",
+   "identifier": "DED-36"
+  },
+  "DEV-13": {
+   "id": "6df824ba-84c5-4b4a-925c-17cc0cb8a0e4",
+   "identifier": "DED-37"
+  },
+  "Q-02": {
+   "id": "4353e7a4-bfae-4627-aa86-49c6fe435349",
+   "identifier": "DED-38"
+  },
+  "Q-03": {
+   "id": "10fae485-6b7b-42c4-8af9-cf508b547fb3",
+   "identifier": "DED-39"
+  },
+  "Q-04": {
+   "id": "0d6425c4-2e97-44f4-a6a9-e8179b158082",
+   "identifier": "DED-40"
+  },
+  "Q-05": {
+   "id": "8a71500c-a365-4b42-a81b-e2bd05a600f8",
+   "identifier": "DED-41"
+  },
+  "Q-06": {
+   "id": "41f3d2a7-8650-4f2d-b078-fbd51072bf98",
+   "identifier": "DED-42"
+  },
+  "Q-07": {
+   "id": "9446dfbd-972c-4a53-b0fa-51986742a651",
+   "identifier": "DED-43"
+  },
+  "Q-08": {
+   "id": "20ccdf11-b9bb-4436-847e-a07827f35a2f",
+   "identifier": "DED-44"
+  },
+  "Q-09": {
+   "id": "0a00fa13-f69c-4af1-90fd-52bfbe41fafa",
+   "identifier": "DED-45"
+  },
+  "DEV-14": {
+   "id": "6988f673-578a-4c69-8bd7-e8d17b0fedb0",
+   "identifier": "DED-46"
+  },
+  "DEV-15": {
+   "id": "e5d3cb86-52e8-403e-864f-b8417f92bd57",
+   "identifier": "DED-47"
+  },
+  "DEV-16": {
+   "id": "df7f1584-0f97-4188-befe-18e043a99eea",
+   "identifier": "DED-48"
+  },
+  "I-08": {
+   "id": "462653b5-a625-4069-9d42-ebe6774769ac",
+   "identifier": "DED-49",
+   "url": "https://linear.app/dedun/issue/DED-49/i-06-record-google-only-sign-in-and-spanish-interface-in-the-plan"
+  },
+  "I-09": {
+   "id": "120abe41-0a7c-4388-a6d9-6a9a447cb84f",
+   "identifier": "DED-50"
+  }
+ },
+ "relations": [
+  "D-01>DEV-01",
+  "D-02>DEV-02",
+  "D-03>DEV-03",
+  "D-03>DEV-04",
+  "D-04>DEV-09",
+  "D-05>DEV-11",
+  "D-06>DEV-12",
+  "D-07>DEV-13",
+  "DEV-01>DEV-02",
+  "DEV-01>DEV-03",
+  "DEV-01>DEV-04",
+  "DEV-01>Q-02",
+  "DEV-02>Q-03",
+  "DEV-03>DEV-05",
+  "DEV-03>DEV-06",
+  "DEV-03>DEV-07",
+  "DEV-03>Q-04",
+  "DEV-04>DEV-11",
+  "DEV-04>DEV-12",
+  "DEV-04>DEV-13",
+  "DEV-04>Q-04",
+  "DEV-05>DEV-12",
+  "DEV-05>DEV-13",
+  "DEV-05>Q-04",
+  "DEV-06>DEV-08",
+  "DEV-06>Q-05",
+  "DEV-07>DEV-08",
+  "DEV-07>I-07",
+  "DEV-07>Q-05",
+  "DEV-08>DEV-09",
+  "DEV-08>Q-05",
+  "DEV-09>DEV-10",
+  "DEV-09>Q-05",
+  "DEV-10>DEV-11",
+  "DEV-10>DEV-15",
+  "DEV-10>Q-05",
+  "DEV-11>DEV-12",
+  "DEV-11>DEV-13",
+  "DEV-11>Q-06",
+  "DEV-12>Q-07",
+  "DEV-13>Q-08",
+  "DS-01>D-01",
+  "DS-01>D-02",
+  "DS-01>D-03",
+  "DS-01>D-04",
+  "DS-01>D-05",
+  "DS-01>D-06",
+  "DS-01>D-07",
+  "G-02>I-03",
+  "G-02>I-04",
+  "G-03>DS-01",
+  "G-04>Q-01",
+  "I-02>I-03",
+  "I-03>I-04",
+  "I-03>Q-01",
+  "I-04>I-05",
+  "I-05>DEV-01",
+  "I-05>I-06",
+  "I-06>DEV-03",
+  "I-07>DEV-12",
+  "Q-01>DEV-01",
+  "Q-01>Q-02",
+  "Q-01>Q-03",
+  "Q-01>Q-04",
+  "Q-01>Q-05",
+  "Q-01>Q-06",
+  "Q-01>Q-07",
+  "Q-01>Q-08",
+  "Q-02>Q-09",
+  "Q-03>Q-09",
+  "Q-04>Q-09",
+  "Q-05>Q-09",
+  "Q-06>Q-09",
+  "Q-07>Q-09",
+  "Q-08>Q-09",
+  "Q-09>DEV-14"
+ ]
+}
