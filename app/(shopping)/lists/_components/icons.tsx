@@ -104,6 +104,17 @@ export const ListPlus = (p: Props) => (
     <path d="M11 12H3M16 6H3M16 18H3M18 9v6M21 12h-6" />
   </Icon>
 );
+export const Calendar = (p: Props) => (
+  <Icon {...p}>
+    <rect x="3" y="4" width="18" height="18" rx="2" />
+    <path d="M16 2v4M8 2v4M3 10h18" />
+  </Icon>
+);
+export const Warning = (p: Props) => (
+  <Icon {...p}>
+    <path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3ZM12 9v4M12 17h.01" />
+  </Icon>
+);
 export const Phone = (p: Props) => (
   <Icon {...p}>
     <rect x="5" y="2" width="14" height="20" rx="2" />
