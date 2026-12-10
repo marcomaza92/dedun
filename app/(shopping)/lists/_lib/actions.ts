@@ -10,14 +10,19 @@ import {
   parseItemFields,
   PERSON_NAME_MAX,
 } from "./fields";
+import { today } from "./format";
 import type {
   History,
+  ImportResult,
   ItemFields,
   ListDetail,
   RemoveItemResult,
   RenameResult,
   SaveItemResult,
+  PurchaseImport,
+  Store,
 } from "./model";
+import { isPurchaseDate, isStore, parsePurchaseImport } from "./purchase";
 import * as repository from "./repository";
 
 // Server actions can be called with anything, so every argument is checked.
@@ -73,6 +78,28 @@ export async function renameList(
 export async function deleteList(listId: string): Promise<boolean> {
   if (!isId(listId)) return false;
   return run(false, (db) => repository.deleteList(db, listId));
+}
+
+export async function recordPurchase(
+  listId: string,
+  date: string,
+  store: Store | null,
+): Promise<boolean> {
+  if (!isId(listId) || !isPurchaseDate(date, today()) || !isStore(store)) return false;
+  return run(false, (db) => repository.recordPurchase(db, listId, date, store));
+}
+
+/** One session per call, which keeps each request small and safe to retry. */
+export async function importPurchase(session: PurchaseImport): Promise<ImportResult> {
+  const parsed = parsePurchaseImport(session, today());
+  if (!parsed) return "failed";
+  return run<ImportResult>("failed", (db) => repository.importPurchase(db, parsed));
+}
+
+export async function fetchImportedKeys(): Promise<string[]> {
+  const db = await signedInClient();
+  if (!db) throw new Error("Not signed in");
+  return repository.loadImportedKeys(db);
 }
 
 export async function addItem(listId: string, fields: ItemFields): Promise<SaveItemResult> {

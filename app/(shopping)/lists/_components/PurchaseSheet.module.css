@@ -1,0 +1,67 @@
+.total {
+  font-size: 28px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.warning {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-s);
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.warning svg {
+  flex: none;
+}
+
+.stores {
+  border: 0;
+}
+
+.stores legend {
+  margin-bottom: 4px;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 52px;
+  border: 1.5px solid var(--input);
+  border-radius: var(--radius-m);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.option:has(:checked) {
+  border: 2.5px solid var(--primary);
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.option:has(:focus-visible) {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.radio {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}

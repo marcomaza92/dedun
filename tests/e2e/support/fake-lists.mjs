@@ -18,6 +18,7 @@ export const emptyTables = () => ({
   lists: [],
   list_items: [],
   allocations: [],
+  item_matches: [],
   people: [],
   measures: [...MEASURES],
   purchases: [],
@@ -47,15 +48,14 @@ function embed(tables, table, row) {
   if (table === "lists") {
     return { ...row, list_items: of("list_items", "list_id").map((i) => embed(tables, "list_items", i)) };
   }
-  if (table === "list_items") return { ...row, allocations: of("allocations", "item_id") };
-  if (table === "purchases") {
-    const list = tables.lists.find((l) => l.id === row.source_list_id);
+  if (table === "list_items") {
     return {
       ...row,
-      lists: list ? { name: list.name } : null,
-      purchase_lines: of("purchase_lines", "purchase_id"),
+      allocations: of("allocations", "item_id"),
+      item_matches: of("item_matches", "item_id"),
     };
   }
+  if (table === "purchases") return { ...row, purchase_lines: of("purchase_lines", "purchase_id") };
   return row;
 }
 
@@ -143,4 +143,29 @@ export async function listTable(req, res, url, table, user, { send, readJson }) 
     return send(res, 200, gone);
   }
   return send(res, 405, { message: "not supported" });
+}
+
+/** The `create_purchase` database function. */
+export async function createPurchase(req, res, user, { send, readJson }) {
+  const body = await readJson(req);
+  if (user.fail.listsWrite) return send(res, 500, { message: "forced write failure" });
+  const { tables } = user;
+  const key = body.p_import_key;
+  if (key && tables.purchases.some((purchase) => purchase.import_key === key)) {
+    return send(res, 409, { code: "23505", message: "duplicate key" });
+  }
+  const id = randomUUID();
+  tables.purchases.push({
+    id,
+    name: body.p_name,
+    purchased_at: body.p_purchased_at,
+    store: body.p_store,
+    source_list_id: body.p_source_list_id,
+    import_key: key,
+    created_at: now(),
+  });
+  tables.purchase_lines.push(
+    ...body.p_lines.map((line) => ({ id: randomUUID(), purchase_id: id, ...line })),
+  );
+  return send(res, 200, id);
 }

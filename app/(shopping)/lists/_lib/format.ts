@@ -20,8 +20,10 @@ export const plural = (count: number, one: string, many: string) =>
   `${count} ${count === 1 ? one : many}`;
 
 /** `YYYY-MM-DD` of an instant, in Córdoba. */
-const localDay = (instant: Date) =>
+export const localDay = (instant: Date) =>
   new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE }).format(instant);
+
+export const today = () => localDay(new Date());
 
 /** "12 nov" for a `YYYY-MM-DD` date. */
 export function shortDate(day: string): string {

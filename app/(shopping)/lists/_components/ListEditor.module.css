@@ -1,7 +1,7 @@
 .layout {
   display: flex;
   flex-direction: column;
-  padding: 4px 16px 100px;
+  padding: 4px 16px 152px;
 }
 
 .content {
@@ -26,6 +26,13 @@
   background: var(--background);
 }
 
+/* On a phone the second action reads as a link under the primary one. */
+.bottomBar .purchase {
+  min-height: var(--target-min);
+  background: none;
+  color: var(--primary);
+}
+
 @media (min-width: 700px) {
   .layout {
     padding: 12px 32px 120px;
@@ -36,8 +43,17 @@
   }
 
   .bottomBar {
+    flex-direction: row-reverse;
+    justify-content: center;
     align-items: center;
+    gap: 16px;
     padding: 16px;
+  }
+
+  .bottomBar .purchase {
+    min-height: 52px;
+    background: var(--secondary);
+    color: var(--secondary-foreground);
   }
 
   .bottomBar button {

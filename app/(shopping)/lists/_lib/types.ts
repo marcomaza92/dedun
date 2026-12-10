@@ -13,9 +13,3 @@ export type GroceryList = {
   people: Person[];
   rows: GroceryRow[];
 };
-
-export type GrocerySession = GroceryList & {
-  id: string;
-  name: string;
-  savedAt: string;
-};
