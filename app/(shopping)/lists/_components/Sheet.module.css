@@ -1,0 +1,35 @@
+.sheet {
+  width: 100%;
+  max-width: 100%;
+  max-height: calc(100dvh - 40px);
+  margin: auto 0 0;
+  padding: 16px;
+  overflow-y: auto;
+  border: 0;
+  border-radius: var(--radius-l) var(--radius-l) 0 0;
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.sheet::backdrop {
+  background: rgb(59 42 32 / 60%);
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 700px) {
+  .sheet {
+    max-width: 560px;
+    margin: auto;
+    padding: 32px;
+    border-radius: var(--radius-l);
+  }
+}
