@@ -50,6 +50,7 @@ function fromOutcome(outcome: StoreOutcome): StoreResult {
       products: outcome.result.products,
       ranking: outcome.result.ranking,
       fetchedAt: outcome.result.fetchedAt,
+      ...(outcome.result.saved && { saved: true }),
     };
   }
   return {

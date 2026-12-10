@@ -1,5 +1,6 @@
 import { STORE_IDS } from "@/lib/stores/types";
 import { formatMoney, formatUnitPrice, plural } from "../../../_lib/format";
+import { dinoPriceAge } from "../../../_lib/pricing-copy";
 import type { Option } from "../_lib/options";
 import StoreName, { STORE_NAMES } from "./StoreName";
 import styles from "./OptionCard.module.css";
@@ -9,11 +10,14 @@ type Props = {
   option: Option;
   cheapest: boolean;
   selected: boolean;
+  /** When the price was saved, for a store that could not be asked just now. */
+  savedAt?: string;
   onSelect: () => void;
 };
 
-export default function OptionCard({ option, cheapest, selected, onSelect }: Props) {
+export default function OptionCard({ option, cheapest, selected, savedAt, onSelect }: Props) {
   const { product, unitPrice, timesBought, otherSize } = option;
+  const age = savedAt ? dinoPriceAge(savedAt) : null;
   const other = STORE_IDS.find((store) => store !== product.store)!;
 
   return (
@@ -23,7 +27,7 @@ export default function OptionCard({ option, cheapest, selected, onSelect }: Pro
       </span>
       <span className={styles.body}>
         <span className={styles.name}>{product.name}</span>
-        {(cheapest || timesBought > 0 || otherSize) && (
+        {(cheapest || timesBought > 0 || otherSize || age) && (
           <span className={styles.badges}>
             {cheapest && (
               <span className={`${styles.badge} ${styles.cheapest}`}>
@@ -38,6 +42,11 @@ export default function OptionCard({ option, cheapest, selected, onSelect }: Pro
             {otherSize && (
               <span className={`${styles.badge} ${styles.size}`}>
                 <Ruler size={16} /> Otro tamaño: {otherSize}
+              </span>
+            )}
+            {age && (
+              <span className={`${styles.badge} ${age.old ? styles.old : styles.age}`}>
+                <History size={16} /> {age.label}
               </span>
             )}
           </span>

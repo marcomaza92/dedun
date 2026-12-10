@@ -1,5 +1,11 @@
 import Link from "next/link";
-import { incompleteMessage, pausedMessage, progressLabel } from "../_lib/pricing-copy";
+import {
+  dinoPriceAge,
+  incompleteMessage,
+  pausedMessage,
+  progressLabel,
+  unsyncedMessage,
+} from "../_lib/pricing-copy";
 import type { PricingView } from "../_lib/usePricing";
 import styles from "./PricingPanel.module.css";
 
@@ -16,6 +22,8 @@ export default function PricingPanel({
 }) {
   const { status, progress, reason, saved } = pricing;
   if (status === "idle") return null;
+  // Only Dino prices are ever saved ones. With several, this is the oldest.
+  const age = progress.savedAt ? dinoPriceAge(progress.savedAt) : null;
 
   return (
     <div className={styles.panel}>
@@ -35,6 +43,10 @@ export default function PricingPanel({
             ? "Listo: ya sabemos cuál comprar de cada uno."
             : "Listo: ya buscamos todo. Ahora elegí cuál comprar de cada uno.")}
       </p>
+      {age && <p className={age.old ? styles.old : styles.status}>{age.label}</p>}
+      {status !== "running" && !!progress.unsynced && (
+        <p className={styles.status}>{unsyncedMessage(progress.unsynced)}</p>
+      )}
       {/* When complete, the main button leads there instead. */}
       {(status === "incomplete" || status === "paused") && progress.done > 0 && (
         <Link href={chooseHref} className={styles.choose}>

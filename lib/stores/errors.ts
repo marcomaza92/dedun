@@ -8,6 +8,9 @@ import type { StoreId } from "./types";
  * - `region`: prices could not be confirmed for Córdoba Capital.
  * - `limit`: the per-user search limit was reached.
  * - `invalid-input`: the caller sent something we will not put in a URL.
+ * - `not-synced`: the store refuses the app, and `pnpm sync:prices` has not
+ *   saved an answer for this yet. Not a failure: shown as "we do not have this
+ *   price yet".
  *
  * Callers turn every kind except `invalid-input` into the "price unavailable"
  * state (PTS section 16); a failed request is never an empty result.
@@ -18,7 +21,8 @@ export type StoreErrorKind =
   | "bad-response"
   | "region"
   | "limit"
-  | "invalid-input";
+  | "invalid-input"
+  | "not-synced";
 
 export class StoreError extends Error {
   readonly kind: StoreErrorKind;

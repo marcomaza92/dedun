@@ -39,6 +39,16 @@
   font-size: 14px;
 }
 
+.old {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-warning);
+  color: var(--color-warning-foreground);
+  font-size: 14px;
+  font-weight: 800;
+}
+
 .choose {
   display: inline-flex;
   align-items: center;

@@ -77,9 +77,15 @@
   color: var(--color-info-foreground);
 }
 
-.size {
+.size,
+.old {
   background: var(--color-warning);
   color: var(--color-warning-foreground);
+}
+
+.age {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
 }
 
 /* On a narrow card the price drops under the store instead of covering it. */
