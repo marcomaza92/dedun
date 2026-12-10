@@ -478,9 +478,7 @@ test.describe("cheaper next time", () => {
     await expect(tips(page).getByRole("listitem")).toHaveCount(0);
   });
 
-  // DED-55: splitting the shop compares the two prices as if they were alike.
-  // Turn on when the bug is fixed.
-  test.fixme("does not count a saving between a price per kilo and a price per pack", async ({
+  test("does not count a saving between a price per kilo and a price per pack", async ({
     page,
     request,
     baseURL,
