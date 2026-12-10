@@ -68,6 +68,7 @@ type PurchaseRow = {
     category: string | null;
     quantity: number;
     unit_price: number | null;
+    measure_id: string | null;
   }[];
 };
 
@@ -76,7 +77,7 @@ export async function loadPurchases(db: SupabaseClient): Promise<Purchase[]> {
     db
       .from("purchases")
       .select(
-        "store, purchased_at, created_at, purchase_lines(product_id, name, category, quantity, unit_price)",
+        "store, purchased_at, created_at, purchase_lines(product_id, name, category, quantity, unit_price, measure_id)",
       )
       .order("purchased_at", { ascending: false })
       .order("id")
@@ -92,6 +93,7 @@ export async function loadPurchases(db: SupabaseClient): Promise<Purchase[]> {
       category: line.category,
       quantity: Number(line.quantity),
       unitPrice: line.unit_price === null ? null : Number(line.unit_price),
+      measureId: line.measure_id,
     })),
   }));
 }

@@ -193,6 +193,26 @@ test("with one purchase it offers to start from it", async ({ page, request, bas
   await expect.poll(async () => (await user.read("list_items")).length).toBe(2);
 });
 
+/** The built-in "Maple" of the stand-in. */
+const MAPLE = "00000000-0000-4000-8000-000000000002";
+
+test("starting from the last purchase keeps its measures", async ({ page, request, baseURL }) => {
+  const user = await signIn(page, request, baseURL!);
+  const purchase = await user.insert("purchases", { name: "Compra", purchased_at: daysAgo(3) });
+  await user.insert("purchase_lines", {
+    purchase_id: purchase,
+    name: "Huevos",
+    quantity: 2,
+    measure_id: MAPLE,
+  });
+  await page.goto("/suggested");
+  await page.getByRole("button", { name: "Crear lista con 1 producto" }).click();
+
+  await expect(page).toHaveURL(/\/lists\/[0-9a-f-]{36}$/);
+  const items = await user.read<{ name: string; measure_id: string | null }>("list_items");
+  expect(items.map((item) => [item.name, item.measure_id])).toEqual([["Huevos", MAPLE]]);
+});
+
 test("a failed load is not shown as missing information", async ({ page, request, baseURL }) => {
   const user = await signIn(page, request, baseURL!);
   await monthlyHistory(user);

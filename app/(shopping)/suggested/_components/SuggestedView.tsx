@@ -93,7 +93,7 @@ export default function SuggestedView({ initial, name }: Props) {
     );
   }
 
-  const { month, candidates, rules } = data;
+  const { month, candidates, rules, measureNames } = data;
 
   if (editing) {
     return (
@@ -154,7 +154,7 @@ export default function SuggestedView({ initial, name }: Props) {
     name: candidate.name,
     category: candidate.category,
     quantity: chosen[candidate.key] ?? quantities(candidate, rules, month).suggested,
-    measureId: null,
+    measureId: candidate.measureId,
   }));
 
   return (
@@ -190,6 +190,7 @@ export default function SuggestedView({ initial, name }: Props) {
                   <li key={candidate.key}>
                     <SuggestionCard
                       candidate={candidate}
+                      measure={candidate.measureId ? measureNames[candidate.measureId] : undefined}
                       rules={rules}
                       month={month}
                       chosen={chosen[candidate.key]}
