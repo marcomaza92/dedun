@@ -13,7 +13,9 @@ export type Candidate = {
   everyDays: number;
   /** `YYYY-MM-DD`, always within the suggested month. */
   dueOn: string;
-  /** Median quantity of the last three purchases. May have decimals. */
+  /** The measure it was bought in the last time. */
+  measureId: string | null;
+  /** Median quantity of the last three purchases in that measure. May have decimals. */
   usual: number;
 };
 
@@ -41,6 +43,8 @@ export type Suggested =
       /** The suggested month, 1 to 12. */
       month: number;
       candidates: Candidate[];
+      /** Measure id → name, to say what a candidate's quantity counts. */
+      measureNames: Record<string, string>;
       /** The user's own season factors; the rest are defaults. */
       rules: SeasonRule[];
       /** Whether any product was bought on two different days. */

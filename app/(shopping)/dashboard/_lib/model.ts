@@ -30,6 +30,8 @@ export type PurchaseLine = {
   name: string;
   category: string | null;
   quantity: number;
+  /** What one unit of `quantity` is. `null` when none was recorded. */
+  measureId: string | null;
   /** `null` when bought without a known price: left out of every figure. */
   unitPrice: number | null;
 };
