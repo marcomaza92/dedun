@@ -1,5 +1,4 @@
 import Link from "next/link";
-import SignOutButton from "./_components/SignOutButton";
 import styles from "./layout.module.css";
 
 const MainLayout = ({ children }: { children: React.ReactNode }) => {
@@ -20,7 +19,9 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
             <Link href="/about">Acerca de</Link>
           </li>
         </ul>
-        <SignOutButton />
+        <Link href="/profile" className={styles.profile}>
+          Perfil
+        </Link>
       </header>
       <main>{children}</main>
       <footer>

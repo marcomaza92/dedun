@@ -5,3 +5,11 @@
   align-items: center;
   justify-content: space-between;
 }
+
+.profile {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  padding: 0 16px;
+  text-decoration: underline;
+}
