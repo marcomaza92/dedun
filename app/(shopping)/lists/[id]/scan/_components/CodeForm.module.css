@@ -1,0 +1,21 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+@media (min-width: 700px) {
+  .form {
+    padding: 31px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    background: var(--card);
+    box-shadow: var(--shadow-card);
+  }
+}

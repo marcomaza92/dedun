@@ -5,6 +5,16 @@
 import { matches } from "./fake-lists.mjs";
 
 const rows = new Map();
+/** `scanned_barcodes`: barcodes waiting for a Dino price. */
+const scanned = new Map();
+
+export async function scannedBarcodes(req, res, url, { send, readJson }) {
+  if (req.method === "POST") {
+    for (const row of [await readJson(req)].flat()) scanned.set(row.barcode, row);
+    return send(res, 201, []);
+  }
+  return send(res, 200, [...scanned.values()].filter((row) => matches(row, url.searchParams)));
+}
 
 export async function syncedLookups(req, res, url, { send, readJson }) {
   if (req.method === "POST") {

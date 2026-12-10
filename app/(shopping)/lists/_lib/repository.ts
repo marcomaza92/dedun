@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { recordActivity } from "@/lib/activity/record";
 import { aliasName } from "@/lib/pricing/query";
+import { loadCart, withCart } from "./cart";
 import type {
   History,
   ImportResult,
@@ -130,7 +131,7 @@ export async function loadHistory(db: SupabaseClient): Promise<History> {
 
 /** `null` when there is no such list, or it belongs to someone else. */
 export async function loadList(db: SupabaseClient, listId: string): Promise<ListDetail | null> {
-  const [list, people, measures] = await Promise.all([
+  const [list, people, measures, cart] = await Promise.all([
     db
       .from("lists")
       .select(`id, name, version, list_items(${ITEM_COLUMNS})`)
@@ -138,6 +139,7 @@ export async function loadList(db: SupabaseClient, listId: string): Promise<List
       .maybeSingle(),
     db.from("people").select("id, name").order("created_at"),
     db.from("measures").select("id, name").order("created_at"),
+    loadCart(db, listId),
   ]);
   if (list.error) throw new Error(list.error.message);
   if (people.error) throw new Error(people.error.message);
@@ -159,6 +161,7 @@ export async function loadList(db: SupabaseClient, listId: string): Promise<List
     },
     people: people.data,
     measures: measures.data,
+    cart,
   };
 }
 
@@ -244,8 +247,9 @@ async function createPurchase(db: SupabaseClient, purchase: NewPurchase): Promis
 }
 
 /**
- * Copies the list, with the prices it has right now, into a purchase. The list
- * is left as it is and can keep changing.
+ * Copies the list, with the prices it has right now, into a purchase. What was
+ * scanned into the cart is saved as it was in the cart. The list is left as it
+ * is and can keep changing; the database empties the cart.
  */
 export async function recordPurchase(
   db: SupabaseClient,
@@ -253,18 +257,22 @@ export async function recordPurchase(
   date: string,
   store: Store | null,
 ): Promise<boolean> {
-  const { data, error } = await db
-    .from("lists")
-    .select(
-      "name, list_items(name, category, quantity, unit_price, measure_id, item_matches(store, product_id))",
-    )
-    .eq("id", listId)
-    .maybeSingle();
+  const [{ data, error }, cart] = await Promise.all([
+    db
+      .from("lists")
+      .select(
+        "name, list_items(id, name, category, quantity, unit_price, measure_id, item_matches(store, product_id))",
+      )
+      .eq("id", listId)
+      .maybeSingle(),
+    loadCart(db, listId),
+  ]);
   if (error || !data) return false;
 
   const list = data as unknown as {
     name: string;
     list_items: {
+      id: string;
       name: string;
       category: string | null;
       quantity: number;
@@ -273,16 +281,29 @@ export async function recordPurchase(
       item_matches: { store: Store; product_id: string }[];
     }[];
   };
-  if (list.list_items.length === 0) return false;
 
-  const lines = list.list_items.map((item) => ({
-    name: item.name,
-    category: item.category ?? "",
-    quantity: Number(item.quantity),
-    unitPrice: item.unit_price === null ? null : Number(item.unit_price),
-    measureId: item.measure_id,
-    productId: item.item_matches.find((match) => match.store === store)?.product_id ?? null,
+  const scanned = await productsByBarcode(
+    db,
+    cart.flatMap((line) => (line.barcode ? [line.barcode] : [])),
+  );
+  const items = list.list_items.map((row) => ({
+    ...row,
+    quantity: Number(row.quantity),
+    unitPrice: row.unit_price === null ? null : Number(row.unit_price),
   }));
+  const lines = withCart(items, cart).map(({ item, line, name, quantity, unitPrice }) => ({
+    name,
+    category: item?.category ?? "",
+    quantity,
+    unitPrice,
+    measureId: item?.measure_id ?? null,
+    // The product actually scanned says more than the one chosen beforehand.
+    productId:
+      (line?.barcode ? scanned.get(line.barcode) : undefined) ??
+      item?.item_matches.find((match) => match.store === store)?.product_id ??
+      null,
+  }));
+  if (lines.length === 0) return false;
   const result = await createPurchase(db, {
     name: list.name,
     date,
@@ -300,6 +321,17 @@ export async function recordPurchase(
     `${date}T12:00:00-03:00`,
   );
   return true;
+}
+
+/** Barcode → catalog product. Barcodes the catalog does not know are left out. */
+async function productsByBarcode(
+  db: SupabaseClient,
+  barcodes: string[],
+): Promise<Map<string, string>> {
+  if (barcodes.length === 0) return new Map();
+  const { data, error } = await db.from("products").select("id, barcode").in("barcode", barcodes);
+  if (error) throw new Error(error.message);
+  return new Map((data as { id: string; barcode: string }[]).map((row) => [row.barcode, row.id]));
 }
 
 export function importPurchase(db: SupabaseClient, session: PurchaseImport): Promise<ImportResult> {

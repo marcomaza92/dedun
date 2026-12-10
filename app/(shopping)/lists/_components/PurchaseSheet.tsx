@@ -12,16 +12,24 @@ import Sheet from "./Sheet";
 import { AlertCircle, CheckCircle, Warning } from "./icons";
 
 type Props = {
-  items: Item[];
+  /** The list as it will be saved, cart included. */
+  items: Pick<Item, "quantity" | "unitPrice">[];
+  /** Where the cart was scanned, if it was. */
+  defaultStore?: Store;
   /** Resolves to false when nothing was saved. */
   onConfirm: (date: string, store: Store | null) => Promise<boolean>;
   onClose: () => void;
 };
 
-export default function PurchaseSheet({ items, onConfirm, onClose }: Props) {
+export default function PurchaseSheet({
+  items,
+  defaultStore = "dino",
+  onConfirm,
+  onClose,
+}: Props) {
   const [now] = useState(today);
   const [date, setDate] = useState(now);
-  const [store, setStore] = useState<Store | null>("dino");
+  const [store, setStore] = useState<Store | null>(defaultStore);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
 

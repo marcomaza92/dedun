@@ -1,0 +1,58 @@
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px 10px 16px;
+  border-radius: var(--radius-m);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.banner:has(button) {
+  padding-block: 8px;
+}
+
+.banner svg {
+  flex: none;
+}
+
+.banner p {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.banner button {
+  flex: none;
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.success {
+  background: var(--color-success);
+  color: var(--color-success-foreground);
+}
+
+.info {
+  background: var(--color-info);
+  color: var(--color-info-foreground);
+}
+
+.warning {
+  background: var(--color-warning);
+  color: var(--color-warning-foreground);
+}
+
+.error {
+  background: var(--color-error);
+  color: var(--color-error-foreground);
+}

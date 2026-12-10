@@ -36,6 +36,7 @@ export const emptyTables = () => ({
   favorites: [],
   product_events: [],
   season_rules: [],
+  cart_lines: [],
 });
 
 export const LIST_TABLES = Object.keys(emptyTables());
@@ -108,6 +109,7 @@ function remove(tables, table, doomed) {
   if (ids.size === 0) return;
   if (table === "lists") {
     cascade("list_items", "list_id");
+    cascade("cart_lines", "list_id");
     // `on delete set null`: a purchase outlives the list it came from.
     for (const purchase of tables.purchases) {
       if (ids.has(purchase.source_list_id)) purchase.source_list_id = null;
@@ -116,6 +118,7 @@ function remove(tables, table, doomed) {
   if (table === "list_items") {
     cascade("allocations", "item_id");
     cascade("item_matches", "item_id");
+    cascade("cart_lines", "item_id");
   }
   if (table === "people") cascade("allocations", "person_id");
 }
@@ -195,6 +198,8 @@ export async function createPurchase(req, res, user, { send, readJson }) {
     import_key: key,
     created_at: now(),
   });
+  // The trigger on `purchases`: recording a list empties its cart.
+  tables.cart_lines = tables.cart_lines.filter((line) => line.list_id !== body.p_source_list_id);
   tables.purchase_lines.push(
     ...body.p_lines.map((line) => ({
       id: randomUUID(),

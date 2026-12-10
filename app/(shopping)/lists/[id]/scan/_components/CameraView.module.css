@@ -1,0 +1,68 @@
+/* A viewfinder is dark in both themes, so it uses the dark theme's values. */
+.camera {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  overflow: hidden;
+  border-radius: var(--radius-l);
+  background: #1e1713;
+  color: #f4eadb;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.aim {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 16px;
+}
+
+.frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 360px);
+  aspect-ratio: 12 / 7;
+  max-width: calc(100% - 24px);
+  border: 4px solid #e07a57;
+  border-radius: var(--radius-m);
+}
+
+.bars {
+  display: flex;
+  gap: 12px;
+  height: 46%;
+}
+
+.bars i {
+  width: 8px;
+  border-radius: var(--radius-pill);
+  background: #c7b6a2;
+}
+
+.hint {
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: #2a211b;
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (min-width: 700px) {
+  .camera {
+    min-height: 480px;
+  }
+}

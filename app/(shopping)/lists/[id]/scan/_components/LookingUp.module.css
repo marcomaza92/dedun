@@ -1,0 +1,70 @@
+.area {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  padding: 16px;
+  border-radius: var(--radius-l);
+  background: #1e1713;
+  color: #f4eadb;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 360px);
+  padding: 28px 24px;
+  border-radius: var(--radius-l);
+  background: #2a211b;
+  text-align: center;
+}
+
+.spinner {
+  display: inline-flex;
+  color: #e07a57;
+  animation: spin 1s linear infinite;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.code {
+  color: #c7b6a2;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.bar {
+  width: 180px;
+  max-width: 100%;
+  height: 14px;
+  border-radius: var(--radius-pill);
+  background: #3a2e26;
+}
+
+.short {
+  width: 120px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+
+@media (min-width: 700px) {
+  .area {
+    min-height: 480px;
+  }
+}
