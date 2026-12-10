@@ -9,8 +9,8 @@ import { createDinoAdapter } from "@/lib/stores/dino";
 import type { StoreProduct } from "@/lib/stores/types";
 
 const UA = { "user-agent": "Mozilla/5.0 (compatible; PriceCheck/1.0)" };
-const QUERIES = ["leche", "yerba", "harina", "aceite", "arroz", "fideos", "azúcar", "café"];
-const SAMPLE_SIZE = 16;
+const QUERIES = ["leche", "yerba", "harina", "aceite", "arroz", "fideos", "azúcar", "café", "galletitas", "jabón"];
+const SAMPLE_SIZE = 20;
 
 /** Two products per query, so the sample is spread over categories. */
 async function sample(
@@ -55,7 +55,7 @@ describe("carrefour against the website", () => {
       async (q) => (await adapter.search(q, { limit: 6 })).products,
       (p) => p.inStock === true && !p.soldByWeight,
     );
-    expect(products.length).toBeGreaterThanOrEqual(12);
+    expect(products.length).toBe(SAMPLE_SIZE);
 
     const rows = await inBatches(products, 4, async (product) => {
       const page = await (await fetch(product.url, { headers: { ...UA, cookie: `vtex_segment=${segmentToken}` } })).text();
@@ -103,7 +103,7 @@ describe("dino against the website", () => {
 
   it("returns the price the website shows", async () => {
     const products = await sample(async (q) => (await adapter.search(q, { limit: 6 })).products, (p) => p.barcode !== null);
-    expect(products.length).toBeGreaterThanOrEqual(12);
+    expect(products.length).toBe(SAMPLE_SIZE);
 
     const rows = await inBatches(products, 4, async (product) => {
       // The website's own search page for the barcode lists one product.

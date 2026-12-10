@@ -20,6 +20,25 @@ export function stock(products) {
   }
 }
 
+/** `store:word`: searches containing the word fail in that store. */
+const outages = new Set();
+
+/** Breaks or restores one store, only for searches containing `word`. */
+export function setOutage({ store, word, down }) {
+  if (down) outages.add(`${store}:${word.toLowerCase()}`);
+  else outages.delete(`${store}:${word.toLowerCase()}`);
+}
+
+/** Whether this store request should fail. `path` as in `storeResponse`. */
+export function isDown(url, path) {
+  const store = path.split("/")[2] === "www.dinoonline.com.ar" ? "dino" : "carrefour";
+  const text = (url.searchParams.get("Ntt") ?? url.searchParams.get("ft") ?? "").toLowerCase();
+  return [...outages].some((outage) => {
+    const [broken, word] = outage.split(":");
+    return broken === store && text.includes(word);
+  });
+}
+
 const onSale = (store) => [...shelves.values()].filter((product) => product.store === store);
 
 const named = (product, text) => {

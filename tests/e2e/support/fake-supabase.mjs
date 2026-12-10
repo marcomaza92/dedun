@@ -15,7 +15,7 @@ import { randomUUID } from "node:crypto";
 import { createServer } from "node:http";
 import { ageSnapshots, CATALOG_TABLES, catalogTable, SERVICE_KEY } from "./fake-catalog.mjs";
 import { createPurchase, emptyTables, LIST_TABLES, listTable, matches } from "./fake-lists.mjs";
-import { stock, storeResponse } from "./fake-stores.mjs";
+import { isDown, setOutage, stock, storeResponse } from "./fake-stores.mjs";
 
 const port = Number(process.argv[2]);
 /** user id → everything known about that user */
@@ -159,7 +159,14 @@ createServer(async (req, res) => {
     const path = decodeURIComponent(url.pathname);
 
     if (path === "/health") return send(res, 200, { ok: true });
-    if (path.startsWith("/__stores/")) return send(res, 200, storeResponse(url, path));
+    if (path.startsWith("/__stores/")) {
+      if (isDown(url, path)) return send(res, 503, { message: "forced store outage" });
+      return send(res, 200, storeResponse(url, path));
+    }
+    if (path === "/__fake/outages") {
+      setOutage(await readJson(req));
+      return send(res, 200, {});
+    }
     if (path === "/__fake/stores") {
       stock(await readJson(req));
       return send(res, 200, {});
