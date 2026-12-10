@@ -1,4 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
+import { FAKE_SUPABASE_PORT, FAKE_SUPABASE_URL } from "./tests/e2e/support/fake-supabase-url";
 
 const vercelUrl = process.env.VERCEL_URL;
 const port = process.env.PORT ?? "3000";
@@ -19,13 +20,26 @@ export default defineConfig({
     trace: "on-first-retry",
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
-  // Only start a local server when no remote target is given.
+  // Only start local servers when no remote target is given.
   webServer: vercelUrl
     ? undefined
-    : {
-        command: `pnpm build && pnpm start --port ${port}`,
-        url: baseURL,
-        reuseExistingServer: !process.env.CI,
-        timeout: 180_000,
-      },
+    : [
+        {
+          command: `node tests/e2e/support/fake-supabase.mjs ${FAKE_SUPABASE_PORT}`,
+          url: `${FAKE_SUPABASE_URL}/health`,
+          reuseExistingServer: !process.env.CI,
+        },
+        {
+          command: `pnpm build && pnpm start --port ${port}`,
+          url: baseURL,
+          reuseExistingServer: !process.env.CI,
+          timeout: 180_000,
+          // A local run never reaches the real project. NEXT_PUBLIC_* values
+          // are fixed at build time, so they are set for the build too.
+          env: {
+            NEXT_PUBLIC_SUPABASE_URL: FAKE_SUPABASE_URL,
+            NEXT_PUBLIC_SUPABASE_ANON_KEY: "fake-anon-key",
+          },
+        },
+      ],
 });
