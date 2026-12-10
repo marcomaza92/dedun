@@ -66,3 +66,14 @@ export const Pause = (p: Props) => (
     <path d="M9 5v14M15 5v14" />
   </Icon>
 );
+export const AlertCircle = (p: Props) => (
+  <Icon {...p}>
+    <circle cx="12" cy="12" r="10" />
+    <path d="M12 8v4M12 16h.01" />
+  </Icon>
+);
+export const PiggyBank = (p: Props) => (
+  <Icon {...p}>
+    <path d="M19 5c-1.5 0-2.8 1.4-3 2-3.500-1.5-11-.3-11 5 0 1.800 0 3 2 4.500V20h4v-2h3v2h4v-4c1-.5 1.700-1 2-2h2v-4h-2c0-1-.5-1.500-1-2V5ZM2 9v1c0 1.100.9 2 2 2h1M16 11h.01" />
+  </Icon>
+);

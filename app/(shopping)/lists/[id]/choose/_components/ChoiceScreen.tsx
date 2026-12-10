@@ -2,7 +2,7 @@
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import EmptyState from "@/app/_components/EmptyState";
 import { priceListBatch } from "@/lib/pricing/actions";
 import { normalizeQuery } from "@/lib/pricing/query";
@@ -18,16 +18,10 @@ import { plural, quantityLabel } from "../../../_lib/format";
 import { pausedMessage, progressLabel } from "../../../_lib/pricing-copy";
 import { usePricing } from "../../../_lib/usePricing";
 import * as actions from "../_lib/actions";
-import {
-  isChosen,
-  loadChoices,
-  needsChoice,
-  saveChoices,
-  storeTotals,
-  type Choices,
-} from "../_lib/choices";
-import type { ChoiceData, ChoiceItem, MatchResult } from "../_lib/model";
+import { compareStores, needsChoice } from "../_lib/choices";
+import type { ChoiceData, ChoiceItem, MatchResult, RememberResult } from "../_lib/model";
 import { buildOptions, suggestions, type Option } from "../_lib/options";
+import { refreshRemembered } from "../_lib/refresh";
 import ChoiceProgress from "./ChoiceProgress";
 import styles from "./ChoiceScreen.module.css";
 import OptionLists from "./OptionLists";
@@ -36,6 +30,7 @@ import SkeletonLists from "./SkeletonLists";
 import StateMessage from "./StateMessage";
 import { STORE_NAMES } from "./StoreName";
 import { TotalsPanel, TotalsStrip } from "./StoreTotals";
+import TotalsComparison from "./TotalsComparison";
 import { Pause, SearchX, WifiOff } from "./icons";
 
 /** A search with other words, for one product. */
@@ -55,8 +50,13 @@ export default function ChoiceScreen({ listId, initial }: { listId: string; init
   const pricingItems = useMemo(() => items.map(({ id, name }) => ({ id, name })), [items]);
   const pricing = usePricing(listId, pricingItems);
 
-  const [choices, setChoices] = useState<Choices>({});
-  /** Skipped products the user asked to see again. */
+  /** Until remembered products are applied, nothing is asked. */
+  const [refreshing, setRefreshing] = useState(initial.items.length > 0);
+  /** Chosen products still being looked up in the other store. */
+  const [checking, setChecking] = useState(0);
+  /** The user asked for the totals with products still to choose. */
+  const [comparing, setComparing] = useState(false);
+  /** Products the user asked to see again. */
   const [revisit, setRevisit] = useState<ReadonlySet<string>>(new Set());
   const [searches, setSearches] = useState<Record<string, Search>>({});
   /** Products the store search was already started for, so pausing sticks. */
@@ -66,18 +66,24 @@ export default function ChoiceScreen({ listId, initial }: { listId: string; init
   const [saving, setSaving] = useState(false);
   const [problem, setProblem] = useState("");
 
-  useEffect(() => setChoices(loadChoices(listId)), [listId]);
-  const updateChoices = useCallback(
-    (update: (current: Choices) => Choices) =>
-      setChoices((current) => {
-        const next = update(current);
-        saveChoices(listId, next);
-        return next;
-      }),
-    [listId],
-  );
+  const refreshed = useRef(false);
+  useEffect(() => {
+    if (refreshed.current || initial.items.length === 0) return;
+    refreshed.current = true;
+    void (async () => {
+      const complete = await refreshRemembered(
+        listId,
+        initial.items.map((other) => other.id),
+      );
+      await queryClient.invalidateQueries({ queryKey });
+      if (!complete) {
+        setProblem("No pudimos actualizar algunos precios. Volvé a entrar en un rato.");
+      }
+      setRefreshing(false);
+    })();
+  }, [initial, listId, queryClient, queryKey]);
 
-  const item = items.find((other) => needsChoice(other, choices) || revisit.has(other.id));
+  const item = items.find((other) => needsChoice(other) || revisit.has(other.id));
   const search = item ? searches[item.id] : undefined;
   const stored = item ? pricing.results.get(item.id) : undefined;
   const found = search
@@ -91,10 +97,10 @@ export default function ChoiceScreen({ listId, initial }: { listId: string; init
   // Look in the stores as soon as a product has nothing to show.
   const unpriced = item && !found && !search ? item.id : null;
   useEffect(() => {
-    if (!unpriced || !loaded || running || started.has(unpriced)) return;
+    if (!unpriced || refreshing || !loaded || running || started.has(unpriced)) return;
     setStarted((current) => new Set(current).add(unpriced));
     start();
-  }, [unpriced, loaded, running, started, start]);
+  }, [unpriced, refreshing, loaded, running, started, start]);
 
   const options = useMemo(() => {
     if (!item || !found) return null;
@@ -114,9 +120,10 @@ export default function ChoiceScreen({ listId, initial }: { listId: string; init
   if (!data) return <ListNotFound />;
 
   const listHref = `/lists/${listId}`;
-  const chosen = items.filter((other) => isChosen(other, choices)).length;
+  const comparison = compareStores(items);
+  const chosen = comparison.chosen.length;
   const skipped = items.filter((other) => other.matchStatus === "skipped");
-  const totals = storeTotals(items, choices);
+  const totals = comparison.stores;
   const failedStores = found
     ? STORE_IDS.filter((store) => found.stores[store]?.status !== "ok")
     : [];
@@ -183,51 +190,43 @@ export default function ChoiceScreen({ listId, initial }: { listId: string; init
   };
 
   const choose = async (target: ChoiceItem, option: Option) => {
-    const { store, barcode } = option.product;
+    const { store, storeProductId, barcode } = option.product;
+    const query = found?.query ?? normalizeQuery(target.name);
     const price = toCents(option.product.price);
-    const version = await write(() => actions.chooseProduct(target.id, target.version, price));
-    if (version === null) return;
 
+    // What this search already says about both stores, shown while we check.
     const prices = { [store]: price };
-    const elsewhere = STORE_IDS.filter((other) => other !== store);
-    for (const other of elsewhere) {
+    for (const other of STORE_IDS) {
       const result = found?.stores[other];
       const same =
-        barcode && result?.status === "ok"
+        other !== store && barcode && result?.status === "ok"
           ? result.products.find((p) => p.barcode === barcode && p.inStock !== false)
           : undefined;
       if (same) prices[other] = toCents(same.price);
     }
-    updateChoices((current) => ({
-      ...current,
-      [target.id]: { query: normalizeQuery(target.name), store, prices },
-    }));
-    put(target.id, { matchStatus: "matched", unitPrice: price, version });
+
+    const version = await write(() => actions.chooseProduct(target.id, target.version, price));
+    if (version === null) return;
+    put(target.id, { matchStatus: "matched", unitPrice: price, version, prices, outdated: false });
     moveOn(target.id);
 
-    // The other store's search did not include it: ask for that barcode.
-    for (const other of elsewhere) {
-      if (!barcode || prices[other] !== undefined) continue;
-      actions
-        .findInStore(barcode, other)
-        .then((result) => {
-          if (result.status !== "found") return;
-          updateChoices((current) => {
-            const choice = current[target.id];
-            if (!choice) return current;
-            const added = { ...choice.prices, [other]: toCents(result.price) };
-            return { ...current, [target.id]: { ...choice, prices: added } };
-          });
-        })
-        // The total says the product is missing there, which is all we know.
-        .catch(() => {});
+    setChecking((count) => count + 1);
+    const result = await actions
+      .rememberChoice(target.id, { store, storeProductId, barcode, query })
+      .catch((): RememberResult => ({ status: "failed" }));
+    setChecking((count) => count - 1);
+    if (result.status === "remembered") put(target.id, { prices: result.prices });
+    else {
+      setProblem(
+        `Guardamos el precio de “${target.name}”, pero no pudimos recordar el producto para comparar tiendas.`,
+      );
     }
   };
 
   const skip = async (target: ChoiceItem) => {
     const version = await write(() => actions.skipProduct(target.id, target.version));
     if (version === null) return;
-    put(target.id, { matchStatus: "skipped", version });
+    put(target.id, { matchStatus: "skipped", version, prices: {} });
     moveOn(target.id);
   };
 
@@ -259,9 +258,19 @@ export default function ChoiceScreen({ listId, initial }: { listId: string; init
       return next;
     });
 
+  const summaryView = !refreshing && items.length > 0 && (!item || comparing);
   const header = (
     <header className={screen.header}>
-      {view === "write" ? (
+      {summaryView && item ? (
+        <button
+          type="button"
+          className={`${screen.iconButton} ${screen.back}`}
+          aria-label="Seguir eligiendo"
+          onClick={() => setComparing(false)}
+        >
+          <ArrowLeft />
+        </button>
+      ) : view === "write" ? (
         <button
           type="button"
           className={`${screen.iconButton} ${screen.back}`}
@@ -280,9 +289,13 @@ export default function ChoiceScreen({ listId, initial }: { listId: string; init
         </Link>
       )}
       <h1 className={`${screen.title} ${styles.title}`}>
-        {view === "write" ? "Buscar con otras palabras" : "Elegí un producto"}
+        {summaryView
+          ? "Totales por tienda"
+          : view === "write"
+            ? "Buscar con otras palabras"
+            : "Elegí un producto"}
       </h1>
-      {item && view === "pick" && (
+      {item && !summaryView && !refreshing && view === "pick" && (
         <Button variant="link" disabled={saving} onClick={() => skip(item)}>
           Omitir
         </Button>
@@ -296,49 +309,91 @@ export default function ChoiceScreen({ listId, initial }: { listId: string; init
     </Link>
   );
 
-  if (!item) {
+  const errorBanner = problem && <ErrorBanner title="Algo salió mal">{problem}</ErrorBanner>;
+
+  if (items.length === 0) {
     return (
       <div className={screen.screen}>
         {header}
         <main className={styles.single}>
-          {items.length === 0 ? (
-            <div className={styles.middle}>
-              <EmptyState
-                icon={<Basket />}
-                title="Tu lista está vacía"
-                description="Anotá lo que necesitás comprar y después elegí cada producto."
-                action={{ label: "Volver a la lista", href: listHref }}
-              />
-            </div>
-          ) : (
+          <div className={styles.middle}>
+            <EmptyState
+              icon={<Basket />}
+              title="Tu lista está vacía"
+              description="Anotá lo que necesitás comprar y después elegí cada producto."
+              action={{ label: "Volver a la lista", href: listHref }}
+            />
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  if (refreshing) {
+    return (
+      <div className={screen.screen} aria-busy="true">
+        {header}
+        <main className={styles.single}>
+          <p className={styles.searching} role="status">
+            Buscando los productos que ya conocemos…
+          </p>
+          <SkeletonLists />
+        </main>
+      </div>
+    );
+  }
+
+  if (summaryView || !item) {
+    /** Goes through these again, one at a time. */
+    const review = (again: ChoiceItem[]) => {
+      setRevisit(new Set(again.map((other) => other.id)));
+      setComparing(false);
+      window.scrollTo(0, 0);
+    };
+    return (
+      <div className={screen.screen}>
+        {header}
+        <main className={styles.wide}>
+          {errorBanner}
+          <h2 className={styles.done}>
+            <CheckCircle />
+            {chosen === items.length
+              ? items.length === 1
+                ? "Elegiste el producto"
+                : `Elegiste los ${items.length} productos`
+              : `Elegiste ${chosen} de ${plural(items.length, "producto", "productos")}`}
+          </h2>
+          {checking > 0 ? (
+            <p className={styles.searching} role="status">
+              Comparando precios en Dino y Carrefour…
+            </p>
+          ) : chosen > 0 ? (
             <>
-              <div className={styles.middle}>
-                <h2 className={styles.done}>
-                  <CheckCircle />
-                  {chosen === items.length
-                    ? items.length === 1
-                      ? "Elegiste el producto"
-                      : `Elegiste los ${items.length} productos`
-                    : `Elegiste ${chosen} de ${plural(items.length, "producto", "productos")}`}
-                </h2>
-                <div className={styles.panel}>
-                  <TotalsPanel totals={totals} chosen={chosen} count={items.length} />
-                </div>
-                <p className={styles.note}>Son estimados, con los precios de Córdoba.</p>
-              </div>
-              <div className={styles.actions}>
-                {listLink}
-                {skipped.length > 0 && (
-                  <Button
-                    variant="link"
-                    onClick={() => setRevisit(new Set(skipped.map((other) => other.id)))}
-                  >
-                    Revisar los omitidos
-                  </Button>
-                )}
-              </div>
+              <TotalsComparison comparison={comparison} />
+              <p className={styles.note}>
+                {comparison.chosen.some((other) => other.outdated)
+                  ? "Son estimados, con los últimos precios que vimos en Córdoba."
+                  : "Son estimados, con los precios de hoy en Córdoba."}
+              </p>
             </>
+          ) : (
+            <p className={styles.note}>
+              Elegí al menos un producto para comparar lo que sale en cada tienda.
+            </p>
           )}
+          <div className={styles.actions}>
+            {listLink}
+            {skipped.length > 0 && (
+              <Button variant="link" onClick={() => review(skipped)}>
+                Revisar los omitidos
+              </Button>
+            )}
+            {chosen > 0 && (
+              <Button variant="link" onClick={() => review(comparison.chosen)}>
+                Revisar mis elecciones
+              </Button>
+            )}
+          </div>
         </main>
       </div>
     );
@@ -352,7 +407,6 @@ export default function ChoiceScreen({ listId, initial }: { listId: string; init
       </p>
     </div>
   );
-  const errorBanner = problem && <ErrorBanner title="Algo salió mal">{problem}</ErrorBanner>;
 
   if (view === "write") {
     return (
@@ -527,6 +581,9 @@ export default function ChoiceScreen({ listId, initial }: { listId: string; init
             <>
               {use}
               {writeButton("secondary")}
+              <Button variant="link" onClick={() => setComparing(true)}>
+                Ver totales por tienda
+              </Button>
             </>
           )}
         </aside>
@@ -537,7 +594,7 @@ export default function ChoiceScreen({ listId, initial }: { listId: string; init
           ) : (
             <>
               <div className={styles.barRow}>
-                <TotalsStrip totals={totals} />
+                <TotalsStrip totals={totals} onOpen={() => setComparing(true)} />
                 {use}
               </div>
               {writeButton("link", styles.tabletOnly)}
