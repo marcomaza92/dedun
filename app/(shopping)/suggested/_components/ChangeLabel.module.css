@@ -1,0 +1,12 @@
+.change {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted-foreground);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.change svg {
+  flex: none;
+}

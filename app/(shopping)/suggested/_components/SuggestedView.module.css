@@ -1,0 +1,105 @@
+.page,
+.start {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin: 0 auto;
+  /* Room for the fixed button. */
+  padding: 4px 16px 100px;
+}
+
+.layout {
+  display: grid;
+  grid-template-areas:
+    "season"
+    "list";
+  gap: 12px;
+}
+
+.list {
+  grid-area: list;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.heading {
+  color: var(--muted-foreground);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.grid {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+}
+
+.allRemoved {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 24px 0;
+  color: var(--muted-foreground);
+}
+
+.start {
+  gap: 16px;
+}
+
+.empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+@media (min-width: 700px) {
+  .page {
+    max-width: 1184px;
+    padding: 8px 32px 120px;
+  }
+
+  .layout {
+    gap: 16px;
+  }
+
+  .list {
+    gap: 16px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .start {
+    max-width: 672px;
+    padding: 8px 16px 120px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-areas: "list season";
+    align-items: start;
+    column-gap: 32px;
+  }
+
+  .list {
+    padding-top: 6px;
+  }
+
+  .start {
+    max-width: 912px;
+  }
+}

@@ -35,6 +35,7 @@ export const emptyTables = () => ({
   purchase_lines: [],
   favorites: [],
   product_events: [],
+  season_rules: [],
 });
 
 export const LIST_TABLES = Object.keys(emptyTables());
