@@ -1,0 +1,37 @@
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.label {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--muted-foreground);
+}
+
+.address {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.help {
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--muted-foreground);
+}
