@@ -33,6 +33,8 @@ export const emptyTables = () => ({
   measures: [...MEASURES],
   purchases: [],
   purchase_lines: [],
+  favorites: [],
+  product_events: [],
 });
 
 export const LIST_TABLES = Object.keys(emptyTables());

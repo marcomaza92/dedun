@@ -1,0 +1,99 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  color: var(--card-foreground);
+}
+
+/* Never cut (DESIGN.md). */
+.name {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 23px;
+  overflow-wrap: anywhere;
+}
+
+.priceRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+}
+
+.price {
+  font-size: 22px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.store {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.detail {
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 19px;
+}
+
+.actions {
+  display: grid;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.two {
+  grid-template-columns: 1fr 1fr;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--target-min);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pin {
+  border-color: var(--input);
+  color: var(--foreground);
+}
+
+.pinned {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.hide {
+  color: var(--muted-foreground);
+}
+
+.show {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+@media (min-width: 700px) {
+  .card {
+    padding: 19px;
+  }
+}
