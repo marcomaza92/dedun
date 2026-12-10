@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --background: #fbf5ea;
   --foreground: #3b2a20;
   --card: #fffdf8;
@@ -29,8 +30,13 @@
   --font-secondary: var(--font-primary);
 }
 
+/*
+ * Dark theme: follows the device unless the profile picked one
+ * (`<html data-theme>`). The two blocks below must stay identical.
+ */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --background: #1e1713;
     --foreground: #f4eadb;
     --card: #2a211b;
@@ -53,10 +59,34 @@
   }
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #1e1713;
+  --foreground: #f4eadb;
+  --card: #2a211b;
+  --card-foreground: #f4eadb;
+  --primary: #e07a57;
+  --primary-foreground: #1e1713;
+  --secondary: #3a2e26;
+  --secondary-foreground: #f4eadb;
+  --muted: #2a211b;
+  --muted-foreground: #c7b6a2;
+  --accent: #5a4520;
+  --accent-foreground: #f7dfa0;
+  --destructive: #f08a93;
+  --border: #4a3c32;
+  --input: #9c8774;
+  --ring: #e07a57;
+  --color-error: #3d1e22;
+  --color-error-foreground: #f5a9b0;
+  --shadow-card: none;
+}
+
 html,
 body {
   max-width: 100vw;
-  overflow-x: hidden;
+  /* `hidden` would turn body into a scroll container and break `sticky`. */
+  overflow-x: clip;
 }
 
 body {
@@ -76,12 +106,6 @@ body {
 a {
   color: inherit;
   text-decoration: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
 }
 
 :focus-visible {

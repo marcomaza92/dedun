@@ -1,0 +1,137 @@
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Phone: wrappers dissolve so sign-out and the action bar can be ordered last. */
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 16px 0;
+}
+
+.cards,
+.details {
+  display: contents;
+}
+
+.heading,
+.wideOnly {
+  display: none;
+}
+
+.signOut {
+  order: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.actions {
+  order: 2;
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: auto -16px 0;
+  padding: 12px 16px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--background);
+}
+
+@media (min-width: 640px) {
+  .body {
+    align-items: center;
+    gap: 16px;
+    padding: 32px;
+  }
+
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    max-width: 560px;
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    background: var(--card);
+    color: var(--card-foreground);
+    box-shadow: var(--shadow-card);
+  }
+
+  .details {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .signOut {
+    order: 0;
+  }
+
+  .actions {
+    order: 0;
+    position: static;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .body {
+    padding-top: 48px;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: 360px 560px;
+    align-items: start;
+    width: auto;
+    max-width: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .identity,
+  .details {
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    background: var(--card);
+    color: var(--card-foreground);
+    box-shadow: var(--shadow-card);
+  }
+
+  .heading {
+    display: block;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .wideOnly {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .divider {
+    border: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .narrowOnly,
+  .signOut {
+    display: none;
+  }
+}

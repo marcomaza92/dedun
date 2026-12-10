@@ -1,0 +1,37 @@
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+  color: var(--muted-foreground);
+}
+
+/* Empty but still in the accessibility tree; takes no room in the flex column. */
+.quiet {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.wideOnly {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .status {
+    justify-content: flex-start;
+  }
+
+  .narrowOnly {
+    display: none;
+  }
+
+  .wideOnly {
+    display: inline-flex;
+  }
+}
