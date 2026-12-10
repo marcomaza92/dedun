@@ -1,0 +1,84 @@
+.page {
+  /* Full width even with nothing but placeholders inside. */
+  align-self: center;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--muted-foreground);
+}
+
+.status svg {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status svg {
+    animation: none;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.bar {
+  display: block;
+  border-radius: var(--radius-s);
+  background: var(--secondary);
+}
+
+.name {
+  width: 180px;
+  height: 18px;
+}
+
+.price {
+  width: 110px;
+  height: 22px;
+}
+
+.detail {
+  width: 150px;
+  height: 14px;
+}
+
+.button {
+  height: 48px;
+  border-radius: var(--radius-pill);
+}
+
+/* One card per row: two are enough to fill a phone. */
+@media (max-width: 699px) {
+  .card:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+@media (min-width: 700px) {
+  .card {
+    padding: 19px;
+  }
+}
+
+@media (min-width: 700px) and (max-width: 1099px) {
+  .card:nth-child(n + 5) {
+    display: none;
+  }
+}
