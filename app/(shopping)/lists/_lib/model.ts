@@ -20,6 +20,8 @@ export type Item = ItemFields & {
   id: string;
   /** Bumped by the database on every update; a save must name the one it read. */
   version: number;
+  /** A store product was chosen, so the price is not for the size in the name. */
+  matched?: boolean;
 };
 
 export type ShoppingList = {

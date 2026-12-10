@@ -21,6 +21,8 @@
   --color-info: #e1e8f0;
   --color-info-foreground: #234466;
   --color-success-foreground: #2f5a36;
+  --color-warning: #f9e7b5;
+  --color-warning-foreground: #6b4a00;
 
   --radius-s: 12px;
   --radius-m: 16px;
@@ -61,6 +63,8 @@
     --color-info: #1f2a38;
     --color-info-foreground: #a9c5e8;
     --color-success-foreground: #b9ddb4;
+    --color-warning: #3a2e12;
+    --color-warning-foreground: #f5cf73;
     --shadow-card: none;
   }
 }
@@ -88,6 +92,8 @@
   --color-info: #1f2a38;
   --color-info-foreground: #a9c5e8;
   --color-success-foreground: #b9ddb4;
+  --color-warning: #3a2e12;
+  --color-warning-foreground: #f5cf73;
   --shadow-card: none;
 }
 

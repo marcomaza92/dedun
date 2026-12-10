@@ -1,4 +1,9 @@
-import { parseSizeFromName, pricePerBaseUnit, type ComparisonUnit } from "@/lib/measures";
+import {
+  parseSizeFromName,
+  pricePerBaseUnit,
+  type ComparisonUnit,
+  type UnitPrice,
+} from "@/lib/measures";
 import type { Item, Person } from "./model";
 
 // Spanish (Argentina) formatting. Dates use Córdoba's clock on the server and
@@ -46,13 +51,26 @@ const PER: Record<ComparisonUnit, string> = {
   m: "por metro",
 };
 
-/** "$ 2.480,00 por litro" when the name says the size, "… c/u" when it does not. */
-export function measurePrice(item: Pick<Item, "name" | "unitPrice">): string | null {
+/** "$ 2.480,00 por litro" */
+export const formatUnitPrice = ({ price, per }: UnitPrice) => `${formatMoney(price)} ${PER[per]}`;
+
+/** "1 paquete", "2 unidades". */
+export function quantityLabel(quantity: number, measure: string | null): string {
+  const name = (measure ?? "Unidad").toLowerCase();
+  const many = name.endsWith("s") ? name : `${name}${name.endsWith("d") ? "es" : "s"}`;
+  return `${formatNumber(quantity)} ${quantity === 1 ? name : many}`;
+}
+
+/**
+ * "$ 2.480,00 por litro" when the name says the size, "… c/u" when it does not,
+ * or when a chosen product (maybe of another size) set the price.
+ */
+export function measurePrice(item: Pick<Item, "name" | "unitPrice" | "matched">): string | null {
   if (item.unitPrice === null) return null;
-  const perUnit = pricePerBaseUnit(item.unitPrice, parseSizeFromName(item.name));
-  return perUnit
-    ? `${formatMoney(perUnit.price)} ${PER[perUnit.per]}`
-    : `${formatMoney(item.unitPrice)} c/u`;
+  const perUnit = item.matched
+    ? null
+    : pricePerBaseUnit(item.unitPrice, parseSizeFromName(item.name));
+  return perUnit ? formatUnitPrice(perUnit) : `${formatMoney(item.unitPrice)} c/u`;
 }
 
 export const subtotal = (item: Pick<Item, "quantity" | "unitPrice">) =>
