@@ -1,0 +1,85 @@
+.banner {
+  grid-area: season;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.banner svg {
+  flex: none;
+}
+
+.banner p {
+  flex: 1;
+}
+
+.edit {
+  flex: none;
+  font-size: 16px;
+}
+
+.panel {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .banner {
+    display: none;
+  }
+
+  .panel {
+    grid-area: season;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    background: var(--card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .explanation {
+    color: var(--muted-foreground);
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  .factors {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .factors > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .factors dt {
+    font-weight: 700;
+  }
+
+  .factors dd {
+    display: flex;
+  }
+}

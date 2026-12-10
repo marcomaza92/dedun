@@ -116,6 +116,15 @@ export default function HistoryView({ initial }: { initial: History }) {
 
       <div className={styles.past}>
         {data.purchases.length > 0 && (
+          <Link href="/suggested" className={styles.card}>
+            <span className={styles.details}>
+              <span className={styles.name}>Lista sugerida</span>
+              <span className={styles.meta}>Lo que te toca comprar el mes que viene</span>
+            </span>
+            <ChevronRight />
+          </Link>
+        )}
+        {data.purchases.length > 0 && (
           <section aria-labelledby="purchases-heading">
             <h2 id="purchases-heading" className={styles.heading}>
               Compradas

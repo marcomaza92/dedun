@@ -1,0 +1,112 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 1184px;
+  margin: 0 auto;
+  padding: 4px 16px 100px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--muted-foreground);
+}
+
+.status svg {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status svg {
+    animation: none;
+  }
+}
+
+.grid {
+  display: grid;
+  gap: 8px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.bar,
+.pill {
+  display: block;
+  background: var(--secondary);
+}
+
+.bar {
+  border-radius: var(--radius-s);
+}
+
+.pill {
+  border-radius: var(--radius-pill);
+}
+
+.name {
+  width: 180px;
+  height: 18px;
+}
+
+.line {
+  height: 14px;
+}
+
+.shortLine {
+  width: 150px;
+  height: 14px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stepper {
+  width: 148px;
+  height: 48px;
+}
+
+.remove {
+  width: 88px;
+  height: 32px;
+}
+
+/* One card per row: three are enough to fill a phone. */
+@media (max-width: 699px) {
+  .card:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+@media (min-width: 700px) {
+  .page {
+    gap: 16px;
+    padding: 8px 32px 120px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
