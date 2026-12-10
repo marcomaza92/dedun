@@ -322,9 +322,7 @@ test.describe("pricing", () => {
     await expect(options(page, "Más baratos")).toHaveCount(1);
   });
 
-  // DED-54: a product added after pricing is reported as a store failure,
-  // although no store was asked. Turn on when the bug is fixed.
-  test.fixme("a product added after pricing is not reported as a store failure", async ({
+  test("a product added after pricing is not reported as a store failure", async ({
     page,
     request,
     baseURL,
@@ -342,7 +340,13 @@ test.describe("pricing", () => {
     await page.reload();
 
     await expect(page.getByText("1 de 2 productos con precio")).toBeVisible();
+    await expect(page.getByText("Todavía no buscamos 1 producto.")).toBeVisible();
     await expect(page.getByText("una tienda no respondió")).toHaveCount(0);
+
+    await hydrated(page);
+    await button(page, "Seguir buscando precios").click();
+
+    await expect(page.getByText("2 de 2 productos con precio")).toBeVisible();
   });
 });
 

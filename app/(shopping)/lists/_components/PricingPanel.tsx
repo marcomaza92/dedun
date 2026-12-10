@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { missingMessage, pausedMessage, progressLabel } from "../_lib/pricing-copy";
+import { incompleteMessage, pausedMessage, progressLabel } from "../_lib/pricing-copy";
 import type { PricingView } from "../_lib/usePricing";
 import styles from "./PricingPanel.module.css";
 
@@ -29,7 +29,7 @@ export default function PricingPanel({
       <p className={styles.status} role="status">
         {status === "running" && "Buscando en Dino y Carrefour…"}
         {status === "paused" && pausedMessage(reason)}
-        {status === "incomplete" && missingMessage(progress.total - progress.done)}
+        {status === "incomplete" && incompleteMessage(progress)}
         {status === "complete" &&
           (allChosen
             ? "Listo: ya sabemos cuál comprar de cada uno."
