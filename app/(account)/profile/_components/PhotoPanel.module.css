@@ -1,0 +1,109 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Narrow screens lead with the error; desktop shows it under the photo. */
+.banner {
+  order: -1;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.camera {
+  width: 44%;
+  height: 44%;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.emptyTitle {
+  margin-bottom: 4px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.hint {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+
+.wideOnly {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .panel {
+    gap: 24px;
+  }
+
+  .avatar {
+    width: 96px;
+    height: 96px;
+    font-size: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .banner {
+    order: 0;
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .avatar {
+    align-self: center;
+    width: 128px;
+    height: 128px;
+    font-size: 44px;
+  }
+
+  .side {
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .narrowOnly {
+    display: none;
+  }
+
+  .wideOnly {
+    display: inline-flex;
+  }
+}

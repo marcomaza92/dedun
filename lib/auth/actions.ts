@@ -1,9 +1,10 @@
 "use server";
 
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { LOGIN_PATH, safeNextPath } from "@/lib/auth/paths";
 import { createClient } from "@/lib/supabase/server";
+import { THEME_COOKIE } from "@/lib/theme";
 
 const LOGIN_ERROR = `${LOGIN_PATH}?error=google`;
 
@@ -40,5 +41,7 @@ export async function signInWithGoogle(formData: FormData): Promise<void> {
 export async function signOut(): Promise<void> {
   const supabase = await createClient();
   await supabase.auth.signOut();
+  // The next person on this device should not inherit the theme.
+  (await cookies()).delete(THEME_COOKIE);
   redirect(LOGIN_PATH);
 }
