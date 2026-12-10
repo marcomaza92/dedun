@@ -1,6 +1,6 @@
 /**
- * An in-memory stand-in for the parts of Supabase the profile page uses: auth,
- * the `profiles` table and the `avatars` bucket. The app's server talks to it,
+ * An in-memory stand-in for the parts of Supabase the app uses: auth, the
+ * `profiles` table, the `avatars` bucket and the list tables (`fake-lists.mjs`). The app's server talks to it,
  * so signed-in flows run without a real account and without touching real data.
  *
  * It does NOT reproduce row-level security. `supabase/tests/rls_accounts.sql`
@@ -11,6 +11,7 @@
  */
 import { randomUUID } from "node:crypto";
 import { createServer } from "node:http";
+import { emptyTables, LIST_TABLES, listTable } from "./fake-lists.mjs";
 
 const port = Number(process.argv[2]);
 /** user id → everything known about that user */
@@ -37,6 +38,7 @@ function createUser({ name = null, email, theme = "system", avatarUrl = null }) 
     signedOut: false,
     profile: { id, name, theme, avatar_url: avatarUrl, avatar_path: null },
     files: new Map(),
+    tables: emptyTables(),
     fail: {},
     holdProfileRead: false,
     waiting: [],
@@ -167,6 +169,12 @@ createServer(async (req, res) => {
       return send(res, 204);
     }
     if (path === "/rest/v1/profiles") return await profiles(req, res, url);
+    const table = path.match(/^\/rest\/v1\/(\w+)$/)?.[1];
+    if (LIST_TABLES.includes(table)) {
+      const user = signedInUser(req);
+      if (!user) return send(res, 401, { message: "JWT invalid" });
+      return await listTable(req, res, url, table, user, { send, readJson });
+    }
     if (path.startsWith("/storage/v1/")) {
       return await storage(req, res, path.slice("/storage/v1/".length));
     }
