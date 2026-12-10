@@ -13,10 +13,16 @@
  */
 import { randomUUID } from "node:crypto";
 import { createServer } from "node:http";
-import { ageSnapshots, CATALOG_TABLES, catalogTable, SERVICE_KEY } from "./fake-catalog.mjs";
+import {
+  ageSnapshots,
+  CATALOG_TABLES,
+  catalogProducts,
+  catalogTable,
+  SERVICE_KEY,
+} from "./fake-catalog.mjs";
 import { createPurchase, emptyTables, LIST_TABLES, listTable, matches } from "./fake-lists.mjs";
 import { outageStatus, setOutage, stock, storeResponse } from "./fake-stores.mjs";
-import { scannedBarcodes, syncedLookups } from "./fake-synced.mjs";
+import { dinoSyncQueue, scannedBarcodes, syncedLookups } from "./fake-synced.mjs";
 
 const port = Number(process.argv[2]);
 /** user id → everything known about that user */
@@ -195,6 +201,13 @@ createServer(async (req, res) => {
       const user = signedInUser(req);
       if (!user) return send(res, 401, { message: "JWT invalid" });
       return await createPurchase(req, res, user, { send, readJson });
+    }
+    if (path === "/rest/v1/rpc/dino_sync_queue") {
+      // Server only, like the real function.
+      if (req.headers.authorization !== `Bearer ${SERVICE_KEY}`) {
+        return send(res, 403, { code: "42501", message: "permission denied" });
+      }
+      return send(res, 200, dinoSyncQueue(await readJson(req), users.values(), catalogProducts()));
     }
     const table = path.match(/^\/rest\/v1\/(\w+)$/)?.[1];
     if (table === "synced_lookups" || table === "scanned_barcodes") {
