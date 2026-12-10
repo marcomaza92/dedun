@@ -55,8 +55,17 @@ export default function ProfileView({ profile }: { profile: Profile }) {
     document.cookie = `${THEME_COOKIE}=${saved.theme}; path=/; max-age=${THEME_COOKIE_MAX_AGE}; samesite=lax`;
   }, [saved.theme]);
 
-  // Leaving without saving drops the preview.
-  useEffect(() => () => applyTheme(savedTheme.current), []);
+  // Leaving without saving drops the preview. Signing out also unmounts this
+  // page, after deleting the theme cookie: then the device decides again.
+  useEffect(
+    () => () => {
+      const signedOut = !document.cookie
+        .split("; ")
+        .some((cookie) => cookie.startsWith(`${THEME_COOKIE}=`));
+      applyTheme(signedOut ? "system" : savedTheme.current);
+    },
+    [],
+  );
 
   useEffect(
     () => () => {
