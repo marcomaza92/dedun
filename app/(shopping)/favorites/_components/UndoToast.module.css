@@ -1,0 +1,49 @@
+.toast {
+  position: fixed;
+  right: 16px;
+  bottom: 85px;
+  left: 16px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 64px;
+  padding: 8px 4px 8px 16px;
+  border-radius: var(--radius-m);
+  background: var(--color-info);
+  color: var(--color-info-foreground);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.toast svg {
+  flex: none;
+}
+
+.message {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.undo {
+  flex: none;
+  min-height: var(--target-min);
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+@media (min-width: 700px) {
+  .toast {
+    bottom: 97px;
+    width: 480px;
+    margin: 0 auto;
+  }
+}
