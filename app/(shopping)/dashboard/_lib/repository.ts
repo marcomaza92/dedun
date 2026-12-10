@@ -71,7 +71,7 @@ type PurchaseRow = {
   }[];
 };
 
-async function loadPurchases(db: SupabaseClient): Promise<Purchase[]> {
+export async function loadPurchases(db: SupabaseClient): Promise<Purchase[]> {
   const rows = await everyRow<PurchaseRow>((from, to) =>
     db
       .from("purchases")
