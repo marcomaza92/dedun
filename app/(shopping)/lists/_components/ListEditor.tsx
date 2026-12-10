@@ -7,6 +7,7 @@ import { useMemo, useRef, useState } from "react";
 import EmptyState from "@/app/_components/EmptyState";
 import { refreshRemembered } from "../[id]/choose/_lib/refresh";
 import * as actions from "../_lib/actions";
+import { withCart } from "../_lib/cart";
 import { itemsToCsv, rowsFromCsv } from "../_lib/csv-items";
 import { downloadFile } from "../_lib/download";
 import { applyMyChanges } from "../_lib/fields";
@@ -32,7 +33,7 @@ import RenameSheet from "./RenameSheet";
 import screen from "./Screen.module.css";
 import Split from "./Split";
 import emptyStyles from "./Empty.module.css";
-import { ArrowLeft, Download, ListPlus, More, Upload, Users } from "./icons";
+import { ArrowLeft, Download, ListPlus, More, ScanBarcode, Upload, Users } from "./icons";
 
 type OpenSheet =
   | { type: "item"; item: Item | null }
@@ -66,7 +67,7 @@ export default function ListEditor({ initial }: { initial: ListDetail }) {
 
   // `null` means the list was deleted somewhere else while this was open.
   if (!data) return <ListNotFound />;
-  const { list, people, measures } = data;
+  const { list, people, measures, cart } = data;
   const searching = pricing.status === "running";
   const close = () => setSheet(null);
 
@@ -217,6 +218,8 @@ export default function ListEditor({ initial }: { initial: ListDetail }) {
     if (saved) {
       close();
       setRecorded(true);
+      // The cart is empty now.
+      void reload();
     }
     return saved;
   };
@@ -263,6 +266,15 @@ export default function ListEditor({ initial }: { initial: ListDetail }) {
         ? "Seguir buscando precios"
         : "Poner precio a la lista"}
     </Button>
+  );
+
+  const scanButton = (
+    <Link
+      href={`/lists/${listId}/scan`}
+      className={`${buttonStyles.button} ${buttonStyles.secondary} ${styles.scan}`}
+    >
+      <ScanBarcode size={20} /> Escanear
+    </Link>
   );
 
   // Not offered mid-search: the prices are about to change.
@@ -384,6 +396,7 @@ export default function ListEditor({ initial }: { initial: ListDetail }) {
             </div>
             {people.length > 0 && <Split items={items} people={people} layout="column" />}
             {priceButton}
+            {scanButton}
             {purchaseButton}
             {!searching && (
               <div className={styles.files}>
@@ -399,6 +412,7 @@ export default function ListEditor({ initial }: { initial: ListDetail }) {
 
           <div className={styles.bottomBar}>
             {priceButton}
+            {scanButton}
             {purchaseButton}
           </div>
         </main>
@@ -450,7 +464,12 @@ export default function ListEditor({ initial }: { initial: ListDetail }) {
         />
       )}
       {sheet?.type === "purchase" && (
-        <PurchaseSheet items={items} onConfirm={recordPurchase} onClose={close} />
+        <PurchaseSheet
+          items={withCart(items, cart)}
+          defaultStore={cart.at(-1)?.store}
+          onConfirm={recordPurchase}
+          onClose={close}
+        />
       )}
       {sheet?.type === "delete" && (
         <DeleteListSheet

@@ -1,0 +1,25 @@
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 592px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.strip,
+.stage {
+  display: block;
+  border-radius: var(--radius-m);
+  background: var(--muted);
+}
+
+.strip {
+  height: 56px;
+}
+
+.stage {
+  height: 360px;
+  border-radius: var(--radius-l);
+}
