@@ -25,8 +25,27 @@ export function pausedMessage(reason: PauseReason | undefined): string {
   }
 }
 
-export function missingMessage(missing: number): string {
-  return missing === 1
+function failedMessage(failed: number): string {
+  return failed === 1
     ? "Falta el precio de 1 producto: una tienda no respondió."
-    : `Faltan los precios de ${missing} productos: una tienda no respondió.`;
+    : `Faltan los precios de ${failed} productos: una tienda no respondió.`;
+}
+
+function notSearchedMessage(pending: number): string {
+  return pending === 1
+    ? "Todavía no buscamos 1 producto."
+    : `Todavía no buscamos ${pending} productos.`;
+}
+
+/**
+ * Why the list is not fully priced. Only products a store failed on are blamed
+ * on a store; ones added or renamed since the last search were never asked.
+ */
+export function incompleteMessage({
+  failed,
+  pending,
+}: Pick<PricingProgress, "failed" | "pending">): string {
+  return [failed > 0 && failedMessage(failed), pending > 0 && notSearchedMessage(pending)]
+    .filter(Boolean)
+    .join(" ");
 }
