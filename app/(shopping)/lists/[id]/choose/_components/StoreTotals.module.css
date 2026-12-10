@@ -64,3 +64,18 @@
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
+
+.stripBox {
+  position: relative;
+  min-height: var(--target-min);
+}
+
+/* Covers the figures, so the whole strip is the target. */
+.open {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: transparent;
+  cursor: pointer;
+}

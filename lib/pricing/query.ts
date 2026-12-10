@@ -6,6 +6,11 @@ export function normalizeQuery(name: string): string {
   return name.trim().replace(/\s+/g, " ");
 }
 
+/** The key a remembered product is saved under (`aliases.normalized_name`). */
+export function aliasName(name: string): string {
+  return normalizeQuery(name).toLowerCase();
+}
+
 /**
  * Stores that still need an answer for this item: all of them when nothing is
  * saved or the text changed, otherwise only those that failed. Empty means done.

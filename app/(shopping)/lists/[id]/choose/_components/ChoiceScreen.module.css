@@ -126,6 +126,12 @@ h1.title {
   padding: 4px 16px 144px;
 }
 
+/* The comparison: up to three links under its button. */
+.wide {
+  composes: single;
+  padding-bottom: 188px;
+}
+
 .middle {
   display: flex;
   flex: 1;
@@ -204,7 +210,7 @@ h1.title {
     gap: 16px;
   }
 
-  .barRow > dl {
+  .barRow > div {
     flex: 3;
   }
 
@@ -264,6 +270,12 @@ h1.title {
   }
 
   .single {
+    padding-bottom: 48px;
+  }
+
+  .single.wide {
+    max-width: 1120px;
+    gap: 16px;
     padding-bottom: 48px;
   }
 

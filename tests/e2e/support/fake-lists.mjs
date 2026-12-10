@@ -28,6 +28,7 @@ export const emptyTables = () => ({
   list_items: [],
   allocations: [],
   item_matches: [],
+  aliases: [],
   people: [],
   measures: [...MEASURES],
   purchases: [],
@@ -69,11 +70,15 @@ function embed(tables, table, row) {
   return row;
 }
 
-function matches(row, params) {
+export function matches(row, params) {
   for (const [column, filter] of params) {
-    if (["select", "order", "columns", "limit"].includes(column)) continue;
+    if (["select", "order", "columns", "limit", "on_conflict"].includes(column)) continue;
+    // Options for embedded rows (`price_snapshots.order`).
+    if (column.includes(".")) continue;
     if (filter.startsWith("eq.")) {
       if (String(row[column]) !== filter.slice(3)) return false;
+    } else if (filter === "is.null") {
+      if (row[column] != null) return false;
     } else if (filter.startsWith("in.(")) {
       const values = filter.slice(4, -1).split(",").map((v) => v.replaceAll('"', ""));
       if (!values.includes(String(row[column]))) return false;
@@ -101,7 +106,10 @@ function remove(tables, table, doomed) {
       if (ids.has(purchase.source_list_id)) purchase.source_list_id = null;
     }
   }
-  if (table === "list_items") cascade("allocations", "item_id");
+  if (table === "list_items") {
+    cascade("allocations", "item_id");
+    cascade("item_matches", "item_id");
+  }
   if (table === "people") cascade("allocations", "person_id");
 }
 

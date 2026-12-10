@@ -7,9 +7,12 @@ import styles from "./PricingPanel.module.css";
 export default function PricingPanel({
   pricing,
   chooseHref,
+  allChosen,
 }: {
   pricing: PricingView;
   chooseHref: string;
+  /** Nothing left to pick: every product was recognised or chosen. */
+  allChosen: boolean;
 }) {
   const { status, progress, reason, saved } = pricing;
   if (status === "idle") return null;
@@ -27,7 +30,10 @@ export default function PricingPanel({
         {status === "running" && "Buscando en Dino y Carrefour…"}
         {status === "paused" && pausedMessage(reason)}
         {status === "incomplete" && missingMessage(progress.total - progress.done)}
-        {status === "complete" && "Listo: ya buscamos todo. Ahora elegí cuál comprar de cada uno."}
+        {status === "complete" &&
+          (allChosen
+            ? "Listo: ya sabemos cuál comprar de cada uno."
+            : "Listo: ya buscamos todo. Ahora elegí cuál comprar de cada uno.")}
       </p>
       {/* When complete, the main button leads there instead. */}
       {(status === "incomplete" || status === "paused") && progress.done > 0 && (

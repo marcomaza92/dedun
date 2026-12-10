@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { aliasName } from "@/lib/pricing/query";
 import type {
   History,
   ImportResult,
@@ -353,9 +354,27 @@ export async function updateItem(
   version: number,
   fields: ItemFields,
 ): Promise<SaveItemResult> {
+  const before = await db
+    .from("list_items")
+    .select("name, measure_id, unit_price")
+    .eq("id", itemId)
+    .eq("version", version)
+    .maybeSingle();
+  if (before.error) return { status: "failed" };
+  // No row means someone else saved first: the update below finds that too.
+  const old = before.data as Pick<ItemRow, "name" | "measure_id" | "unit_price"> | null;
+  // Another name or measure is another product, to be chosen again.
+  const renamed =
+    old !== null &&
+    (aliasName(old.name) !== aliasName(fields.name) || old.measure_id !== fields.measureId);
+  // A price typed by hand says nothing about what either store charges.
+  const repriced =
+    old !== null &&
+    (old.unit_price === null ? null : Number(old.unit_price)) !== fields.unitPrice;
+
   const update = await db
     .from("list_items")
-    .update(toColumns(fields))
+    .update({ ...toColumns(fields), ...(renamed && { match_status: "needs_choice" }) })
     .eq("id", itemId)
     .eq("version", version)
     .select("id, version");
@@ -363,6 +382,11 @@ export async function updateItem(
 
   const saved = update.data[0] as { id: string; version: number } | undefined;
   if (!saved) return { status: "conflict", current: await loadItem(db, itemId) };
+
+  if (renamed || repriced) {
+    const forgotten = await db.from("item_matches").delete().eq("item_id", itemId);
+    if (forgotten.error) return { status: "failed", version: saved.version };
+  }
 
   if (!(await writeSplit(db, itemId, fields.split))) {
     return { status: "failed", version: saved.version };

@@ -1,0 +1,123 @@
+import { STORE_IDS, type StoreId } from "@/lib/stores/types";
+import { formatMoney, plural } from "../../../_lib/format";
+import type { Comparison } from "../_lib/choices";
+import type { ChoiceItem } from "../_lib/model";
+import { STORE_NAMES } from "./StoreName";
+import styles from "./TotalsComparison.module.css";
+import { AlertCircle, BadgeCheck, PiggyBank } from "./icons";
+
+/** Past this many, the combined card counts products instead of naming them. */
+const NAMED = 5;
+
+const lower = (item: ChoiceItem) => item.name.charAt(0).toLowerCase() + item.name.slice(1);
+
+const joined = (words: string[]) =>
+  words.length < 2 ? words.join("") : `${words.slice(0, -1).join(", ")} y ${words.at(-1)}`;
+
+const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
+/** "Leche en Carrefour; yerba y huevos en Dino." */
+function whereToBuy(from: Record<StoreId, ChoiceItem[]>): string {
+  const used = STORE_IDS.filter((store) => from[store].length > 0).sort(
+    (a, b) => from[a].length - from[b].length,
+  );
+  if (used.length === 0) return "";
+  if (used.length === 1) return `Todo en ${STORE_NAMES[used[0]]}.`;
+  const named = used.reduce((count, store) => count + from[store].length, 0) <= NAMED;
+  const parts = used.map(
+    (store) =>
+      `${
+        named ? joined(from[store].map(lower)) : plural(from[store].length, "producto", "productos")
+      } en ${STORE_NAMES[store]}`,
+  );
+  return `${capitalized(named ? parts.join("; ") : joined(parts))}.`;
+}
+
+const missingLabel = (missing: ChoiceItem[]) =>
+  `${missing.length === 1 ? "Falta" : "Faltan"}: ${joined(missing.map(lower))}`;
+
+type CardProps = {
+  id: string;
+  title: string;
+  total: number;
+  cheapest: boolean;
+  description: string;
+  missing: ChoiceItem[];
+  saving?: number;
+};
+
+function Card({ id, title, total, cheapest, description, missing, saving }: CardProps) {
+  return (
+    <section
+      className={`${styles.card} ${cheapest ? styles.best : ""}`}
+      aria-labelledby={`totals-${id}`}
+    >
+      <h3 id={`totals-${id}`} className={styles.title}>
+        {title}
+      </h3>
+      <p className={styles.amount}>{formatMoney(total)}</p>
+      {cheapest && (
+        <p className={`${styles.chip} ${styles.cheapest}`}>
+          <BadgeCheck size={18} />
+          Más barato
+        </p>
+      )}
+      <div className={styles.details}>
+        {description && <p className={styles.description}>{description}</p>}
+        {!!saving && (
+          <p className={`${styles.chip} ${styles.saving}`}>
+            <PiggyBank size={18} />
+            Ahorrás {formatMoney(saving)}
+          </p>
+        )}
+        {missing.length > 0 && (
+          <p className={`${styles.chip} ${styles.missing}`}>
+            <AlertCircle size={18} />
+            {missingLabel(missing)}
+          </p>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/** D-04 "Comparing Store Totals": both stores combined, then each on its own. */
+export default function TotalsComparison({ comparison }: { comparison: Comparison }) {
+  const { chosen, combined, stores, cheapest, saving } = comparison;
+  return (
+    <div className={styles.cards}>
+      <Card
+        id="combined"
+        title="Combinando las dos"
+        total={combined.total}
+        cheapest={cheapest === "combined"}
+        description={whereToBuy(combined.from)}
+        missing={combined.missing}
+        saving={cheapest === "combined" ? saving : 0}
+      />
+      {STORE_IDS.map((store) => {
+        const { total, missing } = stores[store];
+        const has = chosen.length - missing.length;
+        return (
+          <Card
+            key={store}
+            id={store}
+            title={`Todo en ${STORE_NAMES[store]}`}
+            total={total}
+            cheapest={cheapest === store}
+            description={
+              missing.length === 0
+                ? chosen.length === 1
+                  ? "Tiene el producto."
+                  : `Tiene los ${chosen.length} productos.`
+                : has === 0
+                  ? "No suma ningún producto."
+                  : `Suma solo ${plural(has, "producto", "productos")}.`
+            }
+            missing={missing}
+          />
+        );
+      })}
+    </div>
+  );
+}
