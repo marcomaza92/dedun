@@ -16,7 +16,7 @@
 }
 
 .person {
-  border-top-color: var(--accent);
+  border-top-color: var(--calc-accent);
 }
 
 .amount {

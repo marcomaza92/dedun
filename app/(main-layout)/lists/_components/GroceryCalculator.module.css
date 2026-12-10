@@ -4,7 +4,7 @@
   --paper-muted: #f2f4f0;
   --line: #d6dbd2;
   --muted: #6b7066;
-  --accent: limegreen;
+  --calc-accent: limegreen;
 
   background-color: var(--paper);
   color: var(--ink);
