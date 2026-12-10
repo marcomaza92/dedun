@@ -1,0 +1,66 @@
+.title {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.note {
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 28px;
+}
+
+.row dd {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.amount {
+  font-size: 20px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.missing {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+
+.missing:empty {
+  display: none;
+}
+
+.strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-m);
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+.stripLabel {
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+
+.stripAmount {
+  font-size: 17px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}

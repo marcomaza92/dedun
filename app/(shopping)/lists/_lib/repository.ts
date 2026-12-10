@@ -29,12 +29,13 @@ type ItemRow = {
   unit_price: number | null;
   measure_id: string | null;
   version: number;
+  match_status: string;
   created_at: string;
   allocations: { person_id: string; quantity: number }[];
 };
 
 const ITEM_COLUMNS =
-  "id, name, category, quantity, unit_price, measure_id, version, created_at, allocations(person_id, quantity)";
+  "id, name, category, quantity, unit_price, measure_id, version, match_status, created_at, allocations(person_id, quantity)";
 
 const toItem = (row: ItemRow): Item => ({
   id: row.id,
@@ -44,6 +45,7 @@ const toItem = (row: ItemRow): Item => ({
   unitPrice: row.unit_price === null ? null : Number(row.unit_price),
   measureId: row.measure_id,
   version: row.version,
+  matched: row.match_status === "matched",
   split: Object.fromEntries(
     row.allocations
       .filter((share) => Number(share.quantity) > 0)

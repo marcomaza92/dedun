@@ -1,0 +1,36 @@
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 32px;
+  text-align: center;
+}
+
+.circle {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--color-error);
+  color: var(--color-error-foreground);
+}
+
+.circle svg {
+  width: 44px;
+  height: 44px;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 30px;
+  text-wrap: balance;
+}
+
+.description {
+  max-width: 40ch;
+  color: var(--muted-foreground);
+  line-height: 22px;
+}

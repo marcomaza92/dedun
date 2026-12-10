@@ -1,0 +1,34 @@
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  color: var(--muted-foreground);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.bar {
+  width: 100%;
+  height: 8px;
+  appearance: none;
+  overflow: hidden;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-pill);
+  background: var(--card);
+}
+
+.bar::-webkit-progress-bar {
+  background: var(--card);
+}
+
+.bar::-webkit-progress-value {
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+}
+
+.bar::-moz-progress-bar {
+  background: var(--primary);
+}

@@ -56,7 +56,8 @@
     color: var(--secondary-foreground);
   }
 
-  .bottomBar button {
+  .bottomBar button,
+  .bottomBar a {
     min-width: 280px;
   }
 }

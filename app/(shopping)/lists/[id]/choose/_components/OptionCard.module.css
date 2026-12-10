@@ -1,0 +1,143 @@
+.card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  /* The extra pixel of border when selected comes out of the padding. */
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  color: var(--card-foreground);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.card[aria-pressed="true"] {
+  padding: 10px;
+  border: 3px solid var(--primary);
+}
+
+.picture {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-s);
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* Never cut (DESIGN.md); leaves room for the radio. */
+.name {
+  padding-right: 30px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 23px;
+  overflow-wrap: anywhere;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 26px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.cheapest {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.bought {
+  background: var(--color-info);
+  color: var(--color-info-foreground);
+}
+
+.size {
+  background: var(--color-warning);
+  color: var(--color-warning-foreground);
+}
+
+/* On a narrow card the price drops under the store instead of covering it. */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4px 8px;
+  width: 100%;
+}
+
+.prices {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.unitPrice {
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+
+.chosen {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-success-foreground);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.chosen svg {
+  flex: none;
+}
+
+.radio {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--input);
+  border-radius: var(--radius-pill);
+}
+
+.card[aria-pressed="true"] .radio {
+  top: 10px;
+  right: 10px;
+  border-color: var(--primary);
+  color: var(--primary);
+}
