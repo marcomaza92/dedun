@@ -23,6 +23,8 @@ type Props = {
   /** False when one store did not answer, so the copy does not claim both. */
   bothStores: boolean;
   selected: string | null;
+  /** Set when the Dino options come from saved prices. */
+  dinoSavedAt?: string;
   onSelect: (option: Option) => void;
   onSearchAgain: () => void;
 };
@@ -32,6 +34,7 @@ export default function OptionLists({
   options,
   bothStores,
   selected,
+  dinoSavedAt,
   onSelect,
   onSearchAgain,
 }: Props) {
@@ -93,6 +96,7 @@ export default function OptionLists({
                       option={option}
                       cheapest={name === "cheapest" && at === 0}
                       selected={selected === option.key}
+                      savedAt={option.product.store === "dino" ? dinoSavedAt : undefined}
                       onSelect={() => onSelect(option)}
                     />
                   </li>

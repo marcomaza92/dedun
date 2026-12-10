@@ -1,4 +1,5 @@
 import type { PauseReason, PricingProgress } from "@/lib/pricing/types";
+import { localDay } from "./format";
 
 /** Spanish (Argentina, voseo) copy for the pricing states. */
 
@@ -23,6 +24,24 @@ export function pausedMessage(reason: PauseReason | undefined): string {
     default:
       return "Se cortó la conexión. Lo que ya se buscó queda guardado.";
   }
+}
+
+/** A Dino price seen more days ago than this is marked as old. */
+export const OLD_AFTER_DAYS = 7;
+
+/** "Precio de Dino de hace 2 días", counting calendar days in Córdoba. */
+export function dinoPriceAge(seenAt: string, now = new Date()): { label: string; old: boolean } {
+  const day = (instant: Date) => Date.parse(localDay(instant));
+  const days = Math.max(0, Math.round((day(now) - day(new Date(seenAt))) / 86_400_000));
+  const when = days === 0 ? "de hoy" : days === 1 ? "de ayer" : `de hace ${days} días`;
+  const old = days > OLD_AFTER_DAYS;
+  return { label: `Precio de Dino ${when}${old ? " (viejo)" : ""}`, old };
+}
+
+export const NOT_SYNCED_MESSAGE = "Todavía no tenemos el precio de Dino";
+
+export function unsyncedMessage(unsynced: number): string {
+  return `${NOT_SYNCED_MESSAGE} de ${unsynced === 1 ? "1 producto" : `${unsynced} productos`}.`;
 }
 
 function failedMessage(failed: number): string {

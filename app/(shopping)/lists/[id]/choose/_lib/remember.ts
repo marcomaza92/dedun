@@ -15,7 +15,14 @@ import {
   type Match,
   type MatchRow,
 } from "./matches";
-import type { MatchStatus, ProductRef, RefreshResult, RememberResult, StorePrices } from "./model";
+import type {
+  MatchStatus,
+  PriceDates,
+  ProductRef,
+  RefreshResult,
+  RememberResult,
+  StorePrices,
+} from "./model";
 
 // PTS section 7: remember what was chosen, and take it again without asking.
 // Only a remembered product or the exact same barcode is accepted on its own.
@@ -36,12 +43,22 @@ function pick(
   storeProductId?: string,
 ): Sighting | undefined {
   if (outcome?.status !== "ok") return undefined;
-  const { products, fetchedAt } = outcome.result;
+  const { products, fetchedAt, seenAt } = outcome.result;
   const usable = (p: StoreProduct) => p.inStock !== false;
   const product =
     products.find((p) => usable(p) && p.storeProductId === storeProductId) ??
     products.find((p) => usable(p) && p.barcode !== null && barcodes.has(p.barcode));
-  return product && { product, fetchedAt };
+  return product && { product, fetchedAt: seenAt?.[product.storeProductId] ?? fetchedAt };
+}
+
+/**
+ * The store could not be asked and nothing is saved for this yet: not a failure,
+ * and no proof that it stopped selling the product.
+ */
+function notSynced(outcome: StoreOutcome | undefined, barcodes: ReadonlySet<string>): boolean {
+  if (!outcome) return false;
+  if (outcome.status === "error") return outcome.error.kind === "not-synced";
+  return outcome.result.unsyncedBarcodes?.some((code) => barcodes.has(code)) ?? false;
 }
 
 async function searchFor(
@@ -49,12 +66,12 @@ async function searchFor(
   store: StoreId,
   query: string,
   storeProductId: string,
-): Promise<Sighting | undefined> {
+): Promise<{ sighting: Sighting | undefined; outcome: StoreOutcome | undefined }> {
   const [outcome] = await stores.search(userId, query, {
     stores: [store],
     limit: CANDIDATES_PER_STORE,
   });
-  return pick(outcome, new Set(), storeProductId);
+  return { sighting: pick(outcome, new Set(), storeProductId), outcome };
 }
 
 /**
@@ -81,6 +98,7 @@ export async function rememberChoice(
   if (row?.match_status !== "matched") return { status: "failed" };
 
   let found: Sighting[] = [];
+  const unsynced: StoreId[] = [];
   if (ref.barcode) {
     const barcodes = new Set([ref.barcode]);
     const outcomes = await deps.stores.lookupBarcodes(deps.userId, [ref.barcode]);
@@ -90,12 +108,13 @@ export async function rememberChoice(
         barcodes,
         outcome.store === ref.store ? ref.storeProductId : undefined,
       );
+      if (!sighting && notSynced(outcome, barcodes)) unsynced.push(outcome.store);
       return sighting ? [sighting] : [];
     });
   }
   // No barcode, or the store's barcode lookup missed it: repeat the search that showed it.
   if (!found.some((s) => s.product.store === ref.store)) {
-    const sighting = await searchFor(deps, ref.store, ref.query, ref.storeProductId);
+    const { sighting } = await searchFor(deps, ref.store, ref.query, ref.storeProductId);
     if (sighting) found.push(sighting);
   }
   // Without the chosen product itself there is nothing true to remember.
@@ -103,10 +122,12 @@ export async function rememberChoice(
 
   const ids = await saveToCatalog(deps.catalog, found, CORDOBA_CAPITAL.postalCode);
   const prices: StorePrices = {};
-  const matches = found.flatMap(({ product }): Match[] => {
+  const pricedAt: PriceDates = {};
+  const matches = found.flatMap(({ product, fetchedAt }): Match[] => {
     const productId = ids.get(productKey(product.store, product.storeProductId));
     if (!productId) return [];
     prices[product.store] = product.price;
+    pricedAt[product.store] = fetchedAt;
     return [
       { store: product.store, productId, chosenBy: product.store === ref.store ? "user" : "auto" },
     ];
@@ -118,7 +139,12 @@ export async function rememberChoice(
     "selected",
     matches.filter((m) => m.chosenBy === "user").map((m) => m.productId),
   );
-  return { status: "remembered", prices };
+  return {
+    status: "remembered",
+    prices,
+    pricedAt,
+    unsynced: unsynced.filter((store) => prices[store] === undefined),
+  };
 }
 
 type ItemRow = {
@@ -205,6 +231,8 @@ export async function refreshItems(
     const seen: Sighting[] = [];
     /** Stores that could not say whether they still sell it. */
     const silent = new Set<StoreId>();
+    /** The silent ones that only lack a synced price. */
+    const unsynced = new Set<StoreId>();
     for (const store of STORE_IDS) {
       const match = target.known.find((m) => m.store === store);
       const entry = match && entriesOf(match).find((e) => e.store === store);
@@ -212,15 +240,26 @@ export async function refreshItems(
         const outcome = outcomes.find((o) => o.store === store);
         const sighting = pick(outcome, barcodes, entry?.storeProductId);
         if (sighting) seen.push(sighting);
-        else if (outcome?.status !== "ok") silent.add(store);
+        else if (notSynced(outcome, barcodes)) {
+          silent.add(store);
+          unsynced.add(store);
+        } else if (outcome?.status !== "ok") silent.add(store);
       } else if (entry) {
         // No barcode to look up: search the name. Not finding it proves nothing.
-        const sighting = await searchFor(deps, store, target.item.name, entry.storeProductId);
+        const { sighting, outcome } = await searchFor(
+          deps,
+          store,
+          target.item.name,
+          entry.storeProductId,
+        );
         if (sighting) seen.push(sighting);
-        else silent.add(store);
+        else {
+          silent.add(store);
+          if (notSynced(outcome, barcodes)) unsynced.add(store);
+        }
       }
     }
-    results.push({ target, seen, silent });
+    results.push({ target, seen, silent, unsynced });
   }
 
   const ids = await saveToCatalog(
@@ -230,10 +269,10 @@ export async function refreshItems(
   );
 
   let failed = 0;
-  for (const { target, seen, silent } of results) {
+  for (const { target, seen, silent, unsynced } of results) {
     const { item, known, fromMemory } = target;
     if (seen.length === 0 && silent.size > 0) {
-      failed++;
+      if (silent.size > unsynced.size) failed++;
       continue;
     }
     // Remembered, but neither store sells it any more: the user has to choose.
@@ -246,8 +285,11 @@ export async function refreshItems(
       const chosenBy = product.store === picked ? "user" : "auto";
       return [{ store: product.store, productId, chosenBy }];
     });
-    // A store that did not answer keeps what it had.
-    if (!fromMemory) matches.push(...known.filter((m) => silent.has(m.store)));
+    // A store that did not answer keeps what it had. So does one that only lacks
+    // a synced price, remembered products included: its last price is still known.
+    matches.push(
+      ...known.filter((m) => unsynced.has(m.store) || (!fromMemory && silent.has(m.store))),
+    );
 
     // The price of the store the user picked, else the cheaper one. If the
     // picked store did not answer, the old price stands.

@@ -22,6 +22,8 @@ export type StoreResult =
       products: StoreProduct[];
       ranking: Ranking;
       fetchedAt: string;
+      /** The store could not be asked: a price saved earlier, as old as `fetchedAt`. */
+      saved?: true;
     }
   | {
       status: "error";
@@ -75,13 +77,17 @@ export type PauseReason =
   | { kind: "aborted" };
 
 export interface PricingProgress {
-  /** Items with a priced answer from every store. */
+  /** Items every store has answered, "we do not have that price yet" included. */
   done: number;
   /** Items that have an answer from some store but an error from another. */
   failed: number;
   /** Items still waiting for a first answer. */
   pending: number;
   total: number;
+  /** Items among `done` whose Dino price has not been synced yet. */
+  unsynced?: number;
+  /** When the oldest saved (not live) price in use was seen. */
+  savedAt?: string;
   /** Batches finished in this run, and how many this run has. */
   batch: number;
   batches: number;

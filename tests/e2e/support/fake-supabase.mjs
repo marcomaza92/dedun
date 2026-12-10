@@ -15,7 +15,8 @@ import { randomUUID } from "node:crypto";
 import { createServer } from "node:http";
 import { ageSnapshots, CATALOG_TABLES, catalogTable, SERVICE_KEY } from "./fake-catalog.mjs";
 import { createPurchase, emptyTables, LIST_TABLES, listTable, matches } from "./fake-lists.mjs";
-import { isDown, setOutage, stock, storeResponse } from "./fake-stores.mjs";
+import { outageStatus, setOutage, stock, storeResponse } from "./fake-stores.mjs";
+import { syncedLookups } from "./fake-synced.mjs";
 
 const port = Number(process.argv[2]);
 /** user id → everything known about that user */
@@ -160,7 +161,8 @@ createServer(async (req, res) => {
 
     if (path === "/health") return send(res, 200, { ok: true });
     if (path.startsWith("/__stores/")) {
-      if (isDown(url, path)) return send(res, 503, { message: "forced store outage" });
+      const down = outageStatus(url, path);
+      if (down) return send(res, down, { message: "forced store outage" });
       return send(res, 200, storeResponse(url, path));
     }
     if (path === "/__fake/outages") {
@@ -195,6 +197,13 @@ createServer(async (req, res) => {
       return await createPurchase(req, res, user, { send, readJson });
     }
     const table = path.match(/^\/rest\/v1\/(\w+)$/)?.[1];
+    if (table === "synced_lookups") {
+      // Server only, like the real table.
+      if (req.headers.authorization !== `Bearer ${SERVICE_KEY}`) {
+        return send(res, 403, { code: "42501", message: "permission denied" });
+      }
+      return await syncedLookups(req, res, url, { send, readJson });
+    }
     if (CATALOG_TABLES.includes(table)) {
       const isService = req.headers.authorization === `Bearer ${SERVICE_KEY}`;
       if (!isService && !signedInUser(req)) return send(res, 401, { message: "JWT invalid" });
