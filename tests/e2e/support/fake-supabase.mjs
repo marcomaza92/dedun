@@ -11,7 +11,7 @@
  */
 import { randomUUID } from "node:crypto";
 import { createServer } from "node:http";
-import { emptyTables, LIST_TABLES, listTable } from "./fake-lists.mjs";
+import { createPurchase, emptyTables, LIST_TABLES, listTable } from "./fake-lists.mjs";
 
 const port = Number(process.argv[2]);
 /** user id → everything known about that user */
@@ -169,6 +169,11 @@ createServer(async (req, res) => {
       return send(res, 204);
     }
     if (path === "/rest/v1/profiles") return await profiles(req, res, url);
+    if (path === "/rest/v1/rpc/create_purchase") {
+      const user = signedInUser(req);
+      if (!user) return send(res, 401, { message: "JWT invalid" });
+      return await createPurchase(req, res, user, { send, readJson });
+    }
     const table = path.match(/^\/rest\/v1\/(\w+)$/)?.[1];
     if (LIST_TABLES.includes(table)) {
       const user = signedInUser(req);

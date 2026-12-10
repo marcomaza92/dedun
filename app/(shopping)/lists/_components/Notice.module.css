@@ -1,0 +1,20 @@
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--card);
+  color: var(--color-success-foreground);
+  font-weight: 700;
+}
+
+.notice svg {
+  flex: none;
+}
+
+.notice a {
+  color: var(--primary);
+  text-decoration: underline;
+}
