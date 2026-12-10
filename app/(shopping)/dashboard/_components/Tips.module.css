@@ -1,0 +1,75 @@
+.tips {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  list-style: none;
+}
+
+.tip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.highlight {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.title {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+
+.body {
+  color: var(--muted-foreground);
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.highlight .label,
+.highlight .body {
+  color: var(--accent-foreground);
+}
+
+.saving {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding: 2px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-success);
+  color: var(--color-success-foreground);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.saving svg {
+  flex: none;
+}
+
+@media (min-width: 700px) and (max-width: 1099px) {
+  .tips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}

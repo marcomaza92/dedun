@@ -1,0 +1,25 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 28px;
+}
+
+.subtitle {
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@media (min-width: 700px) {
+  .title {
+    font-size: 22px;
+    line-height: 30px;
+  }
+}
