@@ -405,8 +405,6 @@ test.describe("profile: signed in", () => {
     });
 
     test("the login screen does not keep the signed-out user's theme", async ({ page, user }) => {
-      // Known bug. Playwright reports this test once it starts passing: remove the line then.
-      test.fail(true, "DED-52: the profile page re-applies the theme as it unmounts");
       await user({ theme: "dark" });
       await openProfile(page);
       await expect(html(page)).toHaveAttribute("data-theme", "dark");
