@@ -1,5 +1,22 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Sync Dino prices
+
+Dino refuses requests from the servers the app runs on, so its prices are read from your own computer and sent to the live app. It works on any computer with Node 20.12 or newer and pnpm, in four steps:
+
+1. Clone this repository.
+2. Run `pnpm install`.
+3. Create a `.env` file with two values:
+   ```
+   DEDUN_URL=https://dedun-ebon.vercel.app
+   SYNC_TOKEN=the same value as SYNC_TOKEN in Vercel
+   ```
+4. Run `pnpm sync:prices`.
+
+It asks the app what to look up (the product names typed in lists and the barcodes of chosen products), asks Dino about each one, at most one request per second, and sends the answers back. At the end it says how many it looked up, saved, did not find and failed. If Dino refuses three requests in a row, it stops.
+
+No database keys and no running app are needed. Running it again the same day only looks up what is new or failed. One run covers up to 500 lookups (about eight minutes); run it again for the rest.
+
 ## Getting Started
 
 First, run the development server:

@@ -2,11 +2,14 @@ import { describe, expect, it } from "vitest";
 import { DEFAULT_REDIRECT, isPublicPath, safeNextPath } from "@/lib/auth/paths";
 
 describe("isPublicPath", () => {
-  it.each(["/login", "/auth/callback", "/api/cron/price-snapshots"])("allows %s without a session", (path) => {
-    expect(isPublicPath(path)).toBe(true);
-  });
+  it.each(["/login", "/auth/callback", "/api/cron/price-snapshots", "/api/sync/queue", "/api/sync/results"])(
+    "allows %s without a session",
+    (path) => {
+      expect(isPublicPath(path)).toBe(true);
+    },
+  );
 
-  it.each(["/", "/lists", "/lists/42", "/dashboard", "/loginx", "/authors", "/api/stores/health", "/api/cronx"])(
+  it.each(["/", "/lists", "/lists/42", "/dashboard", "/loginx", "/authors", "/api/stores/health", "/api/cronx", "/api/syncx"])(
     "protects %s",
     (path) => {
       expect(isPublicPath(path)).toBe(false);
