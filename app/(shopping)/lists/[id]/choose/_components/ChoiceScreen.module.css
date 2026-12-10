@@ -1,0 +1,275 @@
+/* These titles share a narrow header with "Omitir". */
+h1.title {
+  font-size: 18px;
+}
+
+/* Picking and searching: the lists, plus totals and actions. */
+.layout {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 16px 176px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.name {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 28px;
+  overflow-wrap: anywhere;
+}
+
+.quantity,
+.note {
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+
+.searching {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-m);
+  background: var(--color-info);
+  color: var(--color-info-foreground);
+  font-size: 14px;
+}
+
+.count {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.bar {
+  width: 100%;
+  height: 12px;
+  appearance: none;
+  overflow: hidden;
+  border: 1px solid var(--color-info-foreground);
+  border-radius: var(--radius-pill);
+  background: var(--card);
+}
+
+.bar::-webkit-progress-bar {
+  background: var(--card);
+}
+
+.bar::-webkit-progress-value {
+  border-radius: var(--radius-pill);
+  background: var(--color-info-foreground);
+}
+
+.bar::-moz-progress-bar {
+  background: var(--color-info-foreground);
+}
+
+.partial {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: var(--radius-m);
+  background: var(--color-warning);
+  color: var(--color-warning-foreground);
+  font-size: 14px;
+}
+
+.partial button {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.summary,
+.layout .tabletOnly {
+  display: none;
+}
+
+.bottomBar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--background);
+}
+
+.barRow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Empty, failed and finished: one centred column. */
+.single {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 502px;
+  margin: 0 auto;
+  padding: 4px 16px 144px;
+}
+
+.middle {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.done {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-success-foreground);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.done svg {
+  flex: none;
+}
+
+.panel,
+.summary {
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.panel {
+  display: flex;
+}
+
+.actions {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--background);
+}
+
+.actions > * {
+  width: 100%;
+  max-width: 420px;
+}
+
+@media (min-width: 700px) {
+  h1.title {
+    font-size: 22px;
+  }
+
+  .layout {
+    padding: 8px 24px 176px;
+  }
+
+  .layout .phoneOnly {
+    display: none;
+  }
+
+  .layout .tabletOnly {
+    display: inline-flex;
+    align-self: center;
+  }
+
+  .barRow {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .barRow > dl {
+    flex: 3;
+  }
+
+  .barRow > button {
+    flex: 2;
+  }
+
+  /* The searching state has one button, centred. */
+  .bottomBar > button:only-child {
+    width: 100%;
+    max-width: 420px;
+    align-self: center;
+  }
+}
+
+@media (min-width: 1100px) {
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 880px) 360px;
+    justify-content: center;
+    align-items: start;
+    gap: 32px;
+    padding: 12px 48px 48px;
+  }
+
+  /* The product's name sits over the first list, the progress over the second. */
+  .intro {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 20px;
+  }
+
+  .intro > :only-child {
+    grid-column: 1 / -1;
+  }
+
+  .intro > :nth-child(2) {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .intro > :first-child:not(:only-child) {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .bottomBar,
+  .layout .tabletOnly {
+    display: none;
+  }
+
+  .summary {
+    position: sticky;
+    top: 16px;
+    display: flex;
+  }
+
+  .single {
+    padding-bottom: 48px;
+  }
+
+  .actions {
+    position: static;
+    padding: 0;
+    border: 0;
+  }
+}

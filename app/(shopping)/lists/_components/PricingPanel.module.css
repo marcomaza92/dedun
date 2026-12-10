@@ -38,3 +38,13 @@
 .status {
   font-size: 14px;
 }
+
+.choose {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: var(--target-min);
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}

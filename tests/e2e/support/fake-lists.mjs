@@ -7,13 +7,21 @@
  */
 import { randomUUID } from "node:crypto";
 
-const MEASURES = ["Unidad", "Docena", "Maple", "Paquete", "Botella", "Pack"].map(
-  (name, index) => ({
-    id: `00000000-0000-4000-8000-00000000000${index}`,
-    name,
-    created_at: `2026-01-01T00:00:0${index}Z`,
-  }),
-);
+const MEASURES = [
+  ["Unidad", 1],
+  ["Docena", 12],
+  ["Maple", 30],
+  ["Paquete", null],
+  ["Botella", null],
+  ["Pack", null],
+].map(([name, amount], index) => ({
+  id: `00000000-0000-4000-8000-00000000000${index}`,
+  name,
+  kind: amount ? "fixed" : "container",
+  amount,
+  base_unit: amount ? "unit" : null,
+  created_at: `2026-01-01T00:00:0${index}Z`,
+}));
 
 export const emptyTables = () => ({
   lists: [],
@@ -39,6 +47,7 @@ const DEFAULTS = {
     quantity: 1,
     unit_price: null,
     measure_id: null,
+    match_status: "needs_choice",
     version: 1,
   }),
 };
@@ -62,7 +71,7 @@ function embed(tables, table, row) {
 
 function matches(row, params) {
   for (const [column, filter] of params) {
-    if (["select", "order", "columns"].includes(column)) continue;
+    if (["select", "order", "columns", "limit"].includes(column)) continue;
     if (filter.startsWith("eq.")) {
       if (String(row[column]) !== filter.slice(3)) return false;
     } else if (filter.startsWith("in.(")) {
