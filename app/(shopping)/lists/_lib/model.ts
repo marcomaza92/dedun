@@ -43,9 +43,32 @@ export type ListSummary = {
   editedAt: string;
 };
 
+export type Store = "dino" | "carrefour";
+
+export type NewPurchaseLine = {
+  name: string;
+  /** Empty means no category. */
+  category: string;
+  quantity: number;
+  /** `null` means the price is not known. */
+  unitPrice: number | null;
+};
+
+/** A session of the old calculator, ready to be saved as a purchase. */
+export type PurchaseImport = {
+  /** Identifies the session, so it is imported only once. */
+  key: string;
+  name: string;
+  /** Calendar date, `YYYY-MM-DD`. */
+  date: string;
+  lines: NewPurchaseLine[];
+};
+
+export type ImportResult = "imported" | "duplicate" | "failed";
+
 export type PurchaseSummary = {
   id: string;
-  /** `null` once the list it came from is deleted. */
+  /** `null` for an imported purchase, or once its list is deleted. */
   listId: string | null;
   name: string | null;
   /** Calendar date, `YYYY-MM-DD`. */

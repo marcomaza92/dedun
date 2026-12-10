@@ -10,7 +10,7 @@ import { itemsToCsv, rowsFromCsv } from "../_lib/csv-items";
 import { downloadFile } from "../_lib/download";
 import { applyMyChanges } from "../_lib/fields";
 import { formatMoney, plural, total } from "../_lib/format";
-import type { Item, ItemFields, ListDetail, SaveItemResult } from "../_lib/model";
+import type { Item, ItemFields, ListDetail, SaveItemResult, Store } from "../_lib/model";
 import { usePricing } from "../_lib/usePricing";
 import AddProduct from "./AddProduct";
 import Button from "./Button";
@@ -22,8 +22,10 @@ import ItemsTable from "./ItemsTable";
 import styles from "./ListEditor.module.css";
 import ListMenu from "./ListMenu";
 import ListNotFound from "./ListNotFound";
+import Notice from "./Notice";
 import PeopleSheet from "./PeopleSheet";
 import PricingPanel from "./PricingPanel";
+import PurchaseSheet from "./PurchaseSheet";
 import RenameSheet from "./RenameSheet";
 import screen from "./Screen.module.css";
 import Split from "./Split";
@@ -32,7 +34,7 @@ import { ArrowLeft, Download, ListPlus, More, Upload, Users } from "./icons";
 
 type OpenSheet =
   | { type: "item"; item: Item | null }
-  | { type: "people" | "menu" | "rename" | "delete" };
+  | { type: "people" | "menu" | "rename" | "delete" | "purchase" };
 
 const SAVE_FAILED = "No pudimos guardar. Revisá tu conexión e intentá de nuevo.";
 
@@ -53,6 +55,7 @@ export default function ListEditor({ initial }: { initial: ListDetail }) {
   const [conflict, setConflict] = useState<Conflict | null>(null);
   const [resolving, setResolving] = useState(false);
   const [problem, setProblem] = useState("");
+  const [recorded, setRecorded] = useState(false);
   const csvInput = useRef<HTMLInputElement>(null);
 
   const items = useMemo(() => data?.list.items ?? [], [data]);
@@ -207,6 +210,22 @@ export default function ListEditor({ initial }: { initial: ListDetail }) {
     await reload();
   };
 
+  const recordPurchase = async (date: string, store: Store | null) => {
+    const saved = await actions.recordPurchase(listId, date, store).catch(() => false);
+    if (saved) {
+      close();
+      setRecorded(true);
+    }
+    return saved;
+  };
+
+  /** Asks again first, so the confirmation shows what is stored right now. */
+  const openPurchase = () => {
+    setRecorded(false);
+    void reload();
+    setSheet({ type: "purchase" });
+  };
+
   const exportCsv = () => {
     close();
     downloadFile(itemsToCsv(items, people), `${list.name}.csv`, "text/csv");
@@ -223,6 +242,13 @@ export default function ListEditor({ initial }: { initial: ListDetail }) {
       {pricing.status === "paused" || pricing.status === "incomplete"
         ? "Seguir buscando precios"
         : "Poner precio a la lista"}
+    </Button>
+  );
+
+  // Not offered mid-search: the prices are about to change.
+  const purchaseButton = !searching && (
+    <Button variant="secondary" className={styles.purchase} onClick={openPurchase}>
+      Marcar como comprada
     </Button>
   );
 
@@ -303,6 +329,11 @@ export default function ListEditor({ initial }: { initial: ListDetail }) {
         <main className={styles.layout}>
           <div className={styles.content}>
             {problem && <ErrorBanner title="Algo salió mal">{problem}</ErrorBanner>}
+            {recorded && (
+              <Notice>
+                Guardamos la compra en tu historial. <Link href="/lists">Ver historial</Link>
+              </Notice>
+            )}
             <PricingPanel pricing={pricing} />
             {!searching && <AddProduct onAdd={quickAdd} />}
             <ItemsTable
@@ -333,6 +364,7 @@ export default function ListEditor({ initial }: { initial: ListDetail }) {
             </div>
             {people.length > 0 && <Split items={items} people={people} layout="column" />}
             {priceButton}
+            {purchaseButton}
             {!searching && (
               <div className={styles.files}>
                 <Button variant="link" onClick={pickCsv}>
@@ -345,7 +377,10 @@ export default function ListEditor({ initial }: { initial: ListDetail }) {
             )}
           </aside>
 
-          <div className={styles.bottomBar}>{priceButton}</div>
+          <div className={styles.bottomBar}>
+            {priceButton}
+            {purchaseButton}
+          </div>
         </main>
       )}
 
@@ -393,6 +428,9 @@ export default function ListEditor({ initial }: { initial: ListDetail }) {
           }
           onClose={close}
         />
+      )}
+      {sheet?.type === "purchase" && (
+        <PurchaseSheet items={items} onConfirm={recordPurchase} onClose={close} />
       )}
       {sheet?.type === "delete" && (
         <DeleteListSheet

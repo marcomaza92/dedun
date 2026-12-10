@@ -1,12 +1,16 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type {
   History,
+  ImportResult,
   Item,
   ItemFields,
   ListDetail,
+  NewPurchaseLine,
+  PurchaseImport,
   RemoveItemResult,
   RenameResult,
   SaveItemResult,
+  Store,
 } from "./model";
 
 // Every query runs as the signed-in user, so row-level security decides what
@@ -73,8 +77,9 @@ export async function loadHistory(db: SupabaseClient): Promise<History> {
       .eq("status", "active"),
     db
       .from("purchases")
-      .select("id, source_list_id, purchased_at, lists(name), purchase_lines(quantity, unit_price)")
-      .order("purchased_at", { ascending: false }),
+      .select("id, source_list_id, name, purchased_at, purchase_lines(quantity, unit_price)")
+      .order("purchased_at", { ascending: false })
+      .order("created_at", { ascending: false }),
   ]);
   if (lists.error) throw new Error(lists.error.message);
   if (purchases.error) throw new Error(purchases.error.message);
@@ -89,7 +94,7 @@ export async function loadHistory(db: SupabaseClient): Promise<History> {
     id: string;
     source_list_id: string | null;
     purchased_at: string;
-    lists: { name: string } | null;
+    name: string | null;
     purchase_lines: Line[];
   };
 
@@ -112,7 +117,7 @@ export async function loadHistory(db: SupabaseClient): Promise<History> {
     purchases: (purchases.data as unknown as PurchaseRow[]).map((purchase) => ({
       id: purchase.id,
       listId: purchase.source_list_id,
-      name: purchase.lists?.name ?? null,
+      name: purchase.name,
       purchasedAt: purchase.purchased_at,
       total: sum(purchase.purchase_lines),
     })),
@@ -197,6 +202,106 @@ export async function renameList(
 export async function deleteList(db: SupabaseClient, listId: string): Promise<boolean> {
   const { data, error } = await db.from("lists").delete().eq("id", listId).select("id");
   return !error && data.length > 0;
+}
+
+// ─── Purchases ───────────────────────────────────────────────────────────────
+
+type NewPurchase = {
+  name: string;
+  date: string;
+  store: Store | null;
+  sourceListId: string | null;
+  importKey: string | null;
+  lines: (NewPurchaseLine & { productId: string | null })[];
+};
+
+/** One database call, so a purchase is never saved with some of its lines. */
+async function createPurchase(db: SupabaseClient, purchase: NewPurchase): Promise<ImportResult> {
+  const { error } = await db.rpc("create_purchase", {
+    p_name: purchase.name,
+    p_purchased_at: purchase.date,
+    p_store: purchase.store,
+    p_source_list_id: purchase.sourceListId,
+    p_import_key: purchase.importKey,
+    p_lines: purchase.lines.map((line) => ({
+      product_id: line.productId,
+      name: line.name,
+      category: line.category || null,
+      quantity: line.quantity,
+      unit_price: line.unitPrice,
+    })),
+  });
+  if (!error) return "imported";
+  // The only unique value a caller controls is the import key.
+  if (error.code === "23505") return "duplicate";
+  console.error("could not save the purchase", error.message);
+  return "failed";
+}
+
+/**
+ * Copies the list, with the prices it has right now, into a purchase. The list
+ * is left as it is and can keep changing.
+ */
+export async function recordPurchase(
+  db: SupabaseClient,
+  listId: string,
+  date: string,
+  store: Store | null,
+): Promise<boolean> {
+  const { data, error } = await db
+    .from("lists")
+    .select("name, list_items(name, category, quantity, unit_price, item_matches(store, product_id))")
+    .eq("id", listId)
+    .maybeSingle();
+  if (error || !data) return false;
+
+  const list = data as unknown as {
+    name: string;
+    list_items: {
+      name: string;
+      category: string | null;
+      quantity: number;
+      unit_price: number | null;
+      item_matches: { store: Store; product_id: string }[];
+    }[];
+  };
+  if (list.list_items.length === 0) return false;
+
+  const result = await createPurchase(db, {
+    name: list.name,
+    date,
+    store,
+    sourceListId: listId,
+    importKey: null,
+    lines: list.list_items.map((item) => ({
+      name: item.name,
+      category: item.category ?? "",
+      quantity: Number(item.quantity),
+      unitPrice: item.unit_price === null ? null : Number(item.unit_price),
+      productId: item.item_matches.find((match) => match.store === store)?.product_id ?? null,
+    })),
+  });
+  return result === "imported";
+}
+
+export function importPurchase(db: SupabaseClient, session: PurchaseImport): Promise<ImportResult> {
+  return createPurchase(db, {
+    name: session.name,
+    date: session.date,
+    store: null,
+    sourceListId: null,
+    importKey: session.key,
+    lines: session.lines.map((line) => ({ ...line, productId: null })),
+  });
+}
+
+/** Which archived sessions are already in the history. */
+export async function loadImportedKeys(db: SupabaseClient): Promise<string[]> {
+  const { data, error } = await db.from("purchases").select("import_key");
+  if (error) throw new Error(error.message);
+  return (data as { import_key: string | null }[])
+    .map((row) => row.import_key)
+    .filter((key) => key !== null);
 }
 
 // ─── Products ────────────────────────────────────────────────────────────────

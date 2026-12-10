@@ -1,6 +1,6 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -12,8 +12,9 @@ import Button from "./Button";
 import ErrorBanner from "./ErrorBanner";
 import emptyStyles from "./Empty.module.css";
 import styles from "./HistoryView.module.css";
+import ImportArchive from "./ImportArchive";
+import Notice from "./Notice";
 import { Basket, CheckCircle, ChevronRight } from "./icons";
-import OldSessions from "./OldSessions";
 
 const purchaseName = (purchase: PurchaseSummary) =>
   purchase.name ?? `Compra del ${shortDate(purchase.purchasedAt)}`;
@@ -27,6 +28,13 @@ export default function HistoryView({ initial }: { initial: History }) {
   });
   const [creating, setCreating] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [imported, setImported] = useState(0);
+  const queryClient = useQueryClient();
+
+  const onImported = (count: number) => {
+    setImported(count);
+    void queryClient.invalidateQueries({ queryKey: ["history"] });
+  };
 
   const create = async () => {
     // The empty state's button cannot be disabled, so ignore a second click.
@@ -61,14 +69,21 @@ export default function HistoryView({ initial }: { initial: History }) {
           description="Tu historial de compras va a aparecer acá."
           action={{ label: "Crear una lista", onClick: create }}
         />
-        <OldSessions />
+        <ImportArchive onImported={onImported} />
       </div>
     );
   }
 
   return (
     <div className={styles.page}>
-      {error && <div className={styles.error}>{error}</div>}
+      {(error || imported > 0) && (
+        <div className={styles.error}>
+          {error}
+          {imported > 0 && (
+            <Notice>Importaste {plural(imported, "compra", "compras")}.</Notice>
+          )}
+        </div>
+      )}
 
       <section className={styles.active} aria-labelledby="active-heading">
         <h2 id="active-heading" className={styles.heading}>
@@ -158,7 +173,9 @@ export default function HistoryView({ initial }: { initial: History }) {
             </table>
           </section>
         )}
-        <OldSessions />
+        <div className={styles.import}>
+          <ImportArchive onImported={onImported} />
+        </div>
       </div>
     </div>
   );
