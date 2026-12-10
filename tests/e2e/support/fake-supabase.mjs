@@ -1,0 +1,178 @@
+/**
+ * An in-memory stand-in for the parts of Supabase the profile page uses: auth,
+ * the `profiles` table and the `avatars` bucket. The app's server talks to it,
+ * so signed-in flows run without a real account and without touching real data.
+ *
+ * It does NOT reproduce row-level security. `supabase/tests/rls_accounts.sql`
+ * covers that against the real database.
+ *
+ * Tests drive it through `/__fake/users`. Every test makes its own user, so
+ * tests can run in parallel.
+ */
+import { randomUUID } from "node:crypto";
+import { createServer } from "node:http";
+
+const port = Number(process.argv[2]);
+/** user id → everything known about that user */
+const users = new Map();
+
+const encode = (value) => Buffer.from(JSON.stringify(value)).toString("base64url");
+
+function createUser({ name = null, email, theme = "system", avatarUrl = null }) {
+  const id = randomUUID();
+  const expiresAt = Math.floor(Date.now() / 1000) + 60 * 60 * 24;
+  const token = `${encode({ alg: "HS256", typ: "JWT" })}.${encode({ sub: id, exp: expiresAt, role: "authenticated" })}.fake`;
+  const authUser = {
+    id,
+    aud: "authenticated",
+    role: "authenticated",
+    email: email ?? `${id}@example.test`,
+    app_metadata: { provider: "google" },
+    user_metadata: {},
+    created_at: new Date().toISOString(),
+  };
+  users.set(id, {
+    token,
+    authUser,
+    signedOut: false,
+    profile: { id, name, theme, avatar_url: avatarUrl, avatar_path: null },
+    files: new Map(),
+    fail: {},
+    holdProfileRead: false,
+    waiting: [],
+  });
+  const session = {
+    access_token: token,
+    refresh_token: randomUUID(),
+    token_type: "bearer",
+    expires_in: 60 * 60 * 24,
+    expires_at: expiresAt,
+    user: authUser,
+  };
+  return { id, email: authUser.email, cookieValue: `base64-${encode(session)}` };
+}
+
+function send(res, status, body) {
+  if (body === undefined) return res.writeHead(status).end();
+  res.writeHead(status, { "content-type": "application/json" }).end(JSON.stringify(body));
+}
+
+async function readBody(req) {
+  const chunks = [];
+  for await (const chunk of req) chunks.push(chunk);
+  return Buffer.concat(chunks);
+}
+
+const readJson = async (req) => JSON.parse((await readBody(req)).toString() || "{}");
+
+function signedInUser(req) {
+  const token = req.headers.authorization?.replace(/^Bearer /, "");
+  return [...users.values()].find((user) => user.token === token && !user.signedOut);
+}
+
+async function control(req, res, id) {
+  if (!id && req.method === "POST") return send(res, 201, createUser(await readJson(req)));
+  const user = users.get(id);
+  if (!user) return send(res, 404, { message: "no such user" });
+  if (req.method === "PATCH") {
+    const { fail, holdProfileRead, signedOut } = await readJson(req);
+    if (fail) user.fail = fail;
+    if (signedOut !== undefined) user.signedOut = signedOut;
+    if (holdProfileRead !== undefined) {
+      user.holdProfileRead = holdProfileRead;
+      if (!holdProfileRead) user.waiting.splice(0).forEach((resume) => resume());
+    }
+  }
+  return send(res, 200, {
+    profile: user.profile,
+    files: [...user.files.keys()],
+    signedOut: user.signedOut,
+  });
+}
+
+async function profiles(req, res, url) {
+  const user = signedInUser(req);
+  if (!user) return send(res, 401, { message: "JWT invalid" });
+  const own = url.searchParams.get("id") === `eq.${user.profile.id}`;
+  const single = req.headers.accept?.includes("vnd.pgrst.object");
+
+  if (req.method === "GET") {
+    if (user.holdProfileRead) await new Promise((resume) => user.waiting.push(resume));
+    if (user.fail.profileRead) return send(res, 500, { message: "forced read failure" });
+    const columns = url.searchParams.get("select").split(",");
+    const row = Object.fromEntries(columns.map((column) => [column, user.profile[column]]));
+    return send(res, 200, single ? row : [row]);
+  }
+  if (req.method === "PATCH") {
+    const changes = await readJson(req);
+    if (user.fail.profileWrite) return send(res, 500, { message: "forced write failure" });
+    if (!own) return send(res, 200, []);
+    Object.assign(user.profile, changes);
+    return send(res, 200, [{ id: user.profile.id }]);
+  }
+  return send(res, 405, { message: "not supported" });
+}
+
+async function storage(req, res, path) {
+  // A signed URL is opened by the browser, with no Authorization header.
+  if (req.method === "GET" && path.startsWith("object/sign/avatars/")) {
+    const key = path.slice("object/sign/avatars/".length);
+    const file = users.get(key.split("/")[0])?.files.get(key);
+    if (!file) return send(res, 404, { message: "not found" });
+    return res.writeHead(200, { "content-type": file.type }).end(file.bytes);
+  }
+
+  const user = signedInUser(req);
+  if (!user) return send(res, 401, { message: "JWT invalid" });
+  const ownFolder = `${user.profile.id}/`;
+
+  if (req.method === "POST" && path.startsWith("object/sign/avatars/")) {
+    const key = path.slice("object/sign/avatars/".length);
+    if (!user.files.has(key)) return send(res, 404, { message: "not found" });
+    return send(res, 200, { signedURL: `/object/sign/avatars/${key}?token=fake` });
+  }
+  if (req.method === "POST" && path.startsWith("object/avatars/")) {
+    const key = path.slice("object/avatars/".length);
+    const bytes = await readBody(req);
+    if (user.fail.upload) return send(res, 500, { message: "forced upload failure" });
+    if (!key.startsWith(ownFolder)) return send(res, 403, { message: "not your folder" });
+    user.files.set(key, { bytes, type: req.headers["content-type"] });
+    return send(res, 200, { Key: `avatars/${key}`, Id: randomUUID() });
+  }
+  if (req.method === "DELETE" && path === "object/avatars") {
+    const { prefixes } = await readJson(req);
+    for (const key of prefixes) user.files.delete(key);
+    return send(res, 200, []);
+  }
+  return send(res, 404, { message: "not supported" });
+}
+
+createServer(async (req, res) => {
+  try {
+    const url = new URL(req.url, "http://localhost");
+    const path = decodeURIComponent(url.pathname);
+
+    if (path === "/health") return send(res, 200, { ok: true });
+    if (path === "/__fake/users") return await control(req, res);
+    if (path.startsWith("/__fake/users/")) return await control(req, res, path.split("/")[3]);
+    if (path === "/auth/v1/user") {
+      const user = signedInUser(req);
+      return user
+        ? send(res, 200, user.authUser)
+        : send(res, 403, { code: 403, error_code: "session_not_found", msg: "no session" });
+    }
+    if (path === "/auth/v1/logout") {
+      const user = signedInUser(req);
+      if (user) user.signedOut = true;
+      return send(res, 204);
+    }
+    if (path === "/rest/v1/profiles") return await profiles(req, res, url);
+    if (path.startsWith("/storage/v1/")) {
+      return await storage(req, res, path.slice("/storage/v1/".length));
+    }
+    return send(res, 404, { message: "not supported" });
+  } catch (error) {
+    console.error(error);
+    return send(res, 500, { message: "fake server error" });
+  }
+}).listen(port, "127.0.0.1");
