@@ -3,8 +3,9 @@ import { resolveProductSize } from "@/lib/measures";
 import type { StoreId, StoreProduct } from "@/lib/stores/types";
 
 // The shared catalog (PTS section 4: signed-in users read, only the server
-// writes). Only products the server itself read from a store may be saved here,
-// never what a browser says a product is.
+// writes). Only products the server itself read from a store, or that
+// `pnpm sync:prices` sent with `SYNC_TOKEN`, may be saved here, never what a
+// browser says a product is.
 
 /** A product as a store described it, and when. */
 export type Sighting = { product: StoreProduct; fetchedAt: string };
