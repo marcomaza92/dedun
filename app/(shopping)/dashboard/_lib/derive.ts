@@ -271,6 +271,8 @@ function splitTip(
     const prices = currentPrices(product, now);
     // Only what both stores sell can be compared fairly.
     if (!STORE_IDS.every((store) => prices.has(store))) continue;
+    // A price per kilogram and a price per pack are not the same thing.
+    if (new Set([...prices.values()].map((price) => price.soldByWeight)).size > 1) continue;
     for (const store of STORE_IDS) {
       totals.set(store, totals.get(store)! + prices.get(store)!.price * line.quantity);
     }
