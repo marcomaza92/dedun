@@ -1,0 +1,43 @@
+.add {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  border: 1.5px solid var(--input);
+  border-radius: var(--radius-m);
+  background: var(--card);
+}
+
+.add:focus-within {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 1.5px var(--ring);
+}
+
+.add button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  border: 0;
+  border-radius: var(--radius-m);
+  background: none;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+.add input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--target-min);
+  padding-right: 16px;
+  border: 0;
+  background: none;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 17px;
+}
+
+.add input:focus-visible {
+  outline: none;
+}

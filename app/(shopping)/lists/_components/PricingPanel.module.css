@@ -1,0 +1,40 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-m);
+  background: var(--color-info);
+  color: var(--color-info-foreground);
+}
+
+.count {
+  font-weight: 800;
+}
+
+.bar {
+  width: 100%;
+  height: 12px;
+  appearance: none;
+  overflow: hidden;
+  border: 1px solid var(--color-info-foreground);
+  border-radius: var(--radius-pill);
+  background: var(--card);
+}
+
+.bar::-webkit-progress-bar {
+  background: var(--card);
+}
+
+.bar::-webkit-progress-value {
+  border-radius: var(--radius-pill);
+  background: var(--color-info-foreground);
+}
+
+.bar::-moz-progress-bar {
+  background: var(--color-info-foreground);
+}
+
+.status {
+  font-size: 14px;
+}

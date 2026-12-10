@@ -18,6 +18,9 @@
   --ring: #b8472b;
   --color-error: #f6dcdc;
   --color-error-foreground: #8a1f2d;
+  --color-info: #e1e8f0;
+  --color-info-foreground: #234466;
+  --color-success-foreground: #2f5a36;
 
   --radius-s: 12px;
   --radius-m: 16px;
@@ -55,6 +58,9 @@
     --ring: #e07a57;
     --color-error: #3d1e22;
     --color-error-foreground: #f5a9b0;
+    --color-info: #1f2a38;
+    --color-info-foreground: #a9c5e8;
+    --color-success-foreground: #b9ddb4;
     --shadow-card: none;
   }
 }
@@ -79,6 +85,9 @@
   --ring: #e07a57;
   --color-error: #3d1e22;
   --color-error-foreground: #f5a9b0;
+  --color-info: #1f2a38;
+  --color-info-foreground: #a9c5e8;
+  --color-success-foreground: #b9ddb4;
   --shadow-card: none;
 }
 

@@ -1,0 +1,146 @@
+/**
+ * The list tables of the Supabase stand-in: just enough of PostgREST for the
+ * list screens. Every user has their own rows. Like the real database it bumps
+ * `version` on each update and cascades deletes. It does NOT reproduce
+ * row-level security: `supabase/tests/rls_lists.sql` covers that.
+ */
+import { randomUUID } from "node:crypto";
+
+const MEASURES = ["Unidad", "Docena", "Maple", "Paquete", "Botella", "Pack"].map(
+  (name, index) => ({
+    id: `00000000-0000-4000-8000-00000000000${index}`,
+    name,
+    created_at: `2026-01-01T00:00:0${index}Z`,
+  }),
+);
+
+export const emptyTables = () => ({
+  lists: [],
+  list_items: [],
+  allocations: [],
+  people: [],
+  measures: [...MEASURES],
+  purchases: [],
+  purchase_lines: [],
+});
+
+export const LIST_TABLES = Object.keys(emptyTables());
+
+let clock = 0;
+// Strictly increasing, so "oldest first" is stable.
+const now = () => new Date(Date.now() + clock++).toISOString();
+
+const DEFAULTS = {
+  lists: () => ({ status: "active", version: 1 }),
+  list_items: () => ({
+    category: null,
+    quantity: 1,
+    unit_price: null,
+    measure_id: null,
+    version: 1,
+  }),
+};
+
+/** The related rows PostgREST would embed. */
+function embed(tables, table, row) {
+  const of = (child, key) => tables[child].filter((other) => other[key] === row.id);
+  if (table === "lists") {
+    return { ...row, list_items: of("list_items", "list_id").map((i) => embed(tables, "list_items", i)) };
+  }
+  if (table === "list_items") return { ...row, allocations: of("allocations", "item_id") };
+  if (table === "purchases") {
+    const list = tables.lists.find((l) => l.id === row.source_list_id);
+    return {
+      ...row,
+      lists: list ? { name: list.name } : null,
+      purchase_lines: of("purchase_lines", "purchase_id"),
+    };
+  }
+  return row;
+}
+
+function matches(row, params) {
+  for (const [column, filter] of params) {
+    if (["select", "order", "columns"].includes(column)) continue;
+    if (filter.startsWith("eq.")) {
+      if (String(row[column]) !== filter.slice(3)) return false;
+    } else if (filter.startsWith("in.(")) {
+      const values = filter.slice(4, -1).split(",").map((v) => v.replaceAll('"', ""));
+      if (!values.includes(String(row[column]))) return false;
+    } else {
+      throw new Error(`unsupported filter ${column}=${filter}`);
+    }
+  }
+  return true;
+}
+
+function remove(tables, table, doomed) {
+  const ids = new Set(doomed.map((row) => row.id));
+  tables[table] = tables[table].filter((row) => !ids.has(row.id));
+  const cascade = (child, key) =>
+    remove(
+      tables,
+      child,
+      tables[child].filter((row) => ids.has(row[key])),
+    );
+  if (ids.size === 0) return;
+  if (table === "lists") cascade("list_items", "list_id");
+  if (table === "list_items") cascade("allocations", "item_id");
+  if (table === "people") cascade("allocations", "person_id");
+}
+
+export async function listTable(req, res, url, table, user, { send, readJson }) {
+  const { tables } = user;
+  const single = req.headers.accept?.includes("vnd.pgrst.object");
+  const reply = (rows, status = 200) => {
+    const body = rows.map((row) => embed(tables, table, row));
+    if (!single) return send(res, status, body);
+    return body.length === 1
+      ? send(res, status, body[0])
+      : send(res, 406, { code: "PGRST116", message: "not exactly one row" });
+  };
+  const selected = () => tables[table].filter((row) => matches(row, url.searchParams));
+
+  if (req.method === "GET") {
+    if (user.fail.listsRead) return send(res, 500, { message: "forced read failure" });
+    return reply(selected());
+  }
+
+  const body = req.method === "DELETE" ? undefined : await readJson(req);
+  if (user.fail.listsWrite) return send(res, 500, { message: "forced write failure" });
+
+  if (req.method === "POST") {
+    const rows = [body].flat().map((values) => ({
+      id: randomUUID(),
+      ...DEFAULTS[table]?.(),
+      ...values,
+      created_at: now(),
+      updated_at: now(),
+    }));
+    if (
+      table === "people" &&
+      rows.some((row) =>
+        tables.people.some((p) => p.name.toLowerCase() === row.name.toLowerCase()),
+      )
+    ) {
+      return send(res, 409, { code: "23505", message: "duplicate key" });
+    }
+    tables[table].push(...rows);
+    return reply(rows, 201);
+  }
+  if (req.method === "PATCH") {
+    const rows = selected();
+    for (const row of rows) {
+      Object.assign(row, body, { updated_at: now() });
+      if (row.version) row.version += 1;
+    }
+    return reply(rows);
+  }
+  if (req.method === "DELETE") {
+    const rows = selected();
+    const gone = rows.map((row) => embed(tables, table, row));
+    remove(tables, table, rows);
+    return send(res, 200, gone);
+  }
+  return send(res, 405, { message: "not supported" });
+}

@@ -1,0 +1,19 @@
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius-m);
+  background: var(--color-error);
+  color: var(--color-error-foreground);
+  line-height: 22px;
+}
+
+.banner svg {
+  flex: none;
+}
+
+.title {
+  font-weight: 800;
+  margin-bottom: 4px;
+}
