@@ -1,0 +1,91 @@
+.form {
+  padding-bottom: 12px;
+}
+
+.form fieldset {
+  border: 0;
+}
+
+.title {
+  margin-bottom: 8px;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.hint {
+  margin-bottom: 12px;
+  color: var(--muted-foreground);
+  line-height: 22px;
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 78px;
+  padding: 0 15px;
+  border: 1.5px solid var(--input);
+  border-radius: var(--radius-l);
+  background: var(--card);
+  cursor: pointer;
+}
+
+.option + .option {
+  margin-top: 12px;
+}
+
+.option:has(input:checked) {
+  border: 3px solid var(--primary);
+  padding: 0 13.5px;
+}
+
+.option:has(input:focus-visible) {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* The whole card is the radio; the mark on the right shows its state. */
+.option input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.initial {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.name {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.mark {
+  display: inline-flex;
+  color: var(--muted-foreground);
+}
+
+.option:has(input:checked) .mark {
+  color: var(--primary);
+}
+
+@media (min-width: 700px) {
+  .form {
+    padding: 31px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    background: var(--card);
+    box-shadow: var(--shadow-card);
+  }
+}

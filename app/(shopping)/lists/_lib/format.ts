@@ -76,7 +76,7 @@ export function measurePrice(item: Pick<Item, "name" | "unitPrice" | "matched">)
 export const subtotal = (item: Pick<Item, "quantity" | "unitPrice">) =>
   item.quantity * (item.unitPrice ?? 0);
 
-export const total = (items: Item[]) => items.reduce((sum, item) => sum + subtotal(item), 0);
+export const total = (items: Pick<Item, "quantity" | "unitPrice">[]) => items.reduce((sum, item) => sum + subtotal(item), 0);
 
 export const personShare = (items: Item[], person: Person) =>
   items.reduce((sum, item) => sum + (item.split[person.id] ?? 0) * (item.unitPrice ?? 0), 0);

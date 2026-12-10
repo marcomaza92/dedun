@@ -1,4 +1,5 @@
 // Plain data shared by the server (repository, actions) and the screens.
+import type { CartLine } from "./cart";
 
 export type Person = { id: string; name: string };
 export type Measure = { id: string; name: string };
@@ -35,6 +36,8 @@ export type ListDetail = {
   list: ShoppingList;
   people: Person[];
   measures: Measure[];
+  /** What has been scanned into the cart. */
+  cart: CartLine[];
 };
 
 export type ListSummary = {
