@@ -1,7 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
 import { FAKE_SUPABASE_URL } from "./support/fake-supabase-url";
 
-/** DEV-04 — the shared empty state, as used by the list history on /lists. */
+/**
+ * DEV-04 — the shared empty state, as used by the list history on /lists.
+ * Lists live in the database (a failed load is covered in `lists.spec.ts`);
+ * the old calculator's archive is still in this browser.
+ */
 
 const STORAGE_KEY = "dedun:grocery-sessions";
 
@@ -18,6 +22,8 @@ test.beforeEach(async ({ page, request, baseURL }) => {
 
 const emptyTitle = (page: Page) =>
   page.getByRole("heading", { level: 2, name: "Todavía no hay listas" });
+const download = (page: Page) =>
+  page.getByRole("button", { name: "Descargar archivo anterior" });
 
 const store = (page: Page, value: string) =>
   page.addInitScript(([key, raw]) => localStorage.setItem(key, raw), [STORAGE_KEY, value]);
@@ -27,13 +33,11 @@ test("with no saved lists, invites creating the first one", async ({ page }) => 
 
   await expect(emptyTitle(page)).toBeVisible();
   await expect(page.getByText("Tu historial de compras va a aparecer acá.")).toBeVisible();
-
-  await page.getByRole("button", { name: "Crear una lista" }).click();
-  await expect(emptyTitle(page)).toHaveCount(0);
-  await expect(page.getByRole("textbox", { name: "Nombre", exact: true })).toHaveCount(1);
+  await expect(page.getByRole("button", { name: "Crear una lista" })).toBeVisible();
+  await expect(download(page)).toHaveCount(0);
 });
 
-test("with a saved list, shows the history instead", async ({ page }) => {
+test("offers the old calculator's sessions as a file", async ({ page }) => {
   await store(
     page,
     JSON.stringify([
@@ -42,32 +46,15 @@ test("with a saved list, shows the history instead", async ({ page }) => {
   );
   await page.goto("/lists");
 
-  await expect(page.getByText("Compra de marzo")).toBeVisible();
-  await expect(emptyTitle(page)).toHaveCount(0);
+  const saved = page.waitForEvent("download");
+  await download(page).click();
+  expect((await saved).suggestedFilename()).toBe("grocery-sessions.json");
 });
 
-test("when saved lists cannot be read, shows an error and not the empty state", async ({
-  page,
-}) => {
+test("says so when the old sessions cannot be read", async ({ page }) => {
   await store(page, "{not json");
   await page.goto("/lists");
 
-  await expect(page.getByText("No pudimos cargar tus listas")).toBeVisible();
-  await expect(emptyTitle(page)).toHaveCount(0);
-});
-
-test("before the browser has read the history, shows loading and not the empty state", async ({
-  browser,
-  baseURL,
-  context,
-}) => {
-  // Without scripts the page stays as the server sent it.
-  const noScript = await browser.newContext({ baseURL, javaScriptEnabled: false });
-  await noScript.addCookies(await context.cookies());
-  const page = await noScript.newPage();
-  await page.goto("/lists");
-
-  await expect(page.getByText("Buscando tus listas…")).toBeVisible();
-  await expect(emptyTitle(page)).toHaveCount(0);
-  await noScript.close();
+  await expect(page.getByText("No pudimos leer el archivo anterior")).toBeVisible();
+  await expect(download(page)).toHaveCount(0);
 });

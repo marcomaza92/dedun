@@ -1,0 +1,360 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type {
+  History,
+  Item,
+  ItemFields,
+  ListDetail,
+  RemoveItemResult,
+  RenameResult,
+  SaveItemResult,
+} from "./model";
+
+// Every query runs as the signed-in user, so row-level security decides what
+// is visible. Nothing here filters by owner: another user's id simply matches
+// no rows.
+//
+// Concurrent edits: the database bumps `version` on every update, and each
+// write below names the version it was based on. Zero rows matched means
+// someone else saved first.
+
+type ItemRow = {
+  id: string;
+  name: string;
+  category: string | null;
+  quantity: number;
+  unit_price: number | null;
+  measure_id: string | null;
+  version: number;
+  created_at: string;
+  allocations: { person_id: string; quantity: number }[];
+};
+
+const ITEM_COLUMNS =
+  "id, name, category, quantity, unit_price, measure_id, version, created_at, allocations(person_id, quantity)";
+
+const toItem = (row: ItemRow): Item => ({
+  id: row.id,
+  name: row.name,
+  category: row.category ?? "",
+  quantity: Number(row.quantity),
+  unitPrice: row.unit_price === null ? null : Number(row.unit_price),
+  measureId: row.measure_id,
+  version: row.version,
+  split: Object.fromEntries(
+    row.allocations
+      .filter((share) => Number(share.quantity) > 0)
+      .map((share) => [share.person_id, Number(share.quantity)]),
+  ),
+});
+
+const toColumns = (fields: ItemFields) => ({
+  name: fields.name,
+  category: fields.category || null,
+  quantity: fields.quantity,
+  unit_price: fields.unitPrice,
+  measure_id: fields.measureId,
+});
+
+const byAge = (a: ItemRow, b: ItemRow) =>
+  a.created_at.localeCompare(b.created_at) || a.name.localeCompare(b.name, "es");
+
+type Line = { quantity: number; unit_price: number | null };
+
+const sum = (lines: Line[]) =>
+  lines.reduce((total, line) => total + Number(line.quantity) * Number(line.unit_price ?? 0), 0);
+
+// ─── Reading ─────────────────────────────────────────────────────────────────
+
+export async function loadHistory(db: SupabaseClient): Promise<History> {
+  const [lists, purchases] = await Promise.all([
+    db
+      .from("lists")
+      .select("id, name, updated_at, list_items(quantity, unit_price, updated_at)")
+      .eq("status", "active"),
+    db
+      .from("purchases")
+      .select("id, source_list_id, purchased_at, lists(name), purchase_lines(quantity, unit_price)")
+      .order("purchased_at", { ascending: false }),
+  ]);
+  if (lists.error) throw new Error(lists.error.message);
+  if (purchases.error) throw new Error(purchases.error.message);
+
+  type ListRow = {
+    id: string;
+    name: string;
+    updated_at: string;
+    list_items: (Line & { updated_at: string })[];
+  };
+  type PurchaseRow = {
+    id: string;
+    source_list_id: string | null;
+    purchased_at: string;
+    lists: { name: string } | null;
+    purchase_lines: Line[];
+  };
+
+  return {
+    active: (lists.data as unknown as ListRow[])
+      .map((list) => ({
+        id: list.id,
+        name: list.name,
+        itemCount: list.list_items.length,
+        total: sum(list.list_items),
+        // Editing a product does not touch the list row, so look at both.
+        editedAt: new Date(
+          Math.max(
+            Date.parse(list.updated_at),
+            ...list.list_items.map((item) => Date.parse(item.updated_at)),
+          ),
+        ).toISOString(),
+      }))
+      .sort((a, b) => b.editedAt.localeCompare(a.editedAt)),
+    purchases: (purchases.data as unknown as PurchaseRow[]).map((purchase) => ({
+      id: purchase.id,
+      listId: purchase.source_list_id,
+      name: purchase.lists?.name ?? null,
+      purchasedAt: purchase.purchased_at,
+      total: sum(purchase.purchase_lines),
+    })),
+  };
+}
+
+/** `null` when there is no such list, or it belongs to someone else. */
+export async function loadList(db: SupabaseClient, listId: string): Promise<ListDetail | null> {
+  const [list, people, measures] = await Promise.all([
+    db
+      .from("lists")
+      .select(`id, name, version, list_items(${ITEM_COLUMNS})`)
+      .eq("id", listId)
+      .maybeSingle(),
+    db.from("people").select("id, name").order("created_at"),
+    db.from("measures").select("id, name").order("created_at"),
+  ]);
+  if (list.error) throw new Error(list.error.message);
+  if (people.error) throw new Error(people.error.message);
+  if (measures.error) throw new Error(measures.error.message);
+  if (!list.data) return null;
+
+  const row = list.data as unknown as {
+    id: string;
+    name: string;
+    version: number;
+    list_items: ItemRow[];
+  };
+  return {
+    list: {
+      id: row.id,
+      name: row.name,
+      version: row.version,
+      items: [...row.list_items].sort(byAge).map(toItem),
+    },
+    people: people.data,
+    measures: measures.data,
+  };
+}
+
+async function loadItem(db: SupabaseClient, itemId: string): Promise<Item | null> {
+  const { data, error } = await db
+    .from("list_items")
+    .select(ITEM_COLUMNS)
+    .eq("id", itemId)
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  return data ? toItem(data as unknown as ItemRow) : null;
+}
+
+// ─── Lists ───────────────────────────────────────────────────────────────────
+
+export async function createList(db: SupabaseClient, name: string): Promise<string> {
+  const { data, error } = await db.from("lists").insert({ name }).select("id").single();
+  if (error) throw new Error(error.message);
+  return (data as { id: string }).id;
+}
+
+export async function renameList(
+  db: SupabaseClient,
+  listId: string,
+  version: number,
+  name: string,
+): Promise<RenameResult> {
+  const update = await db
+    .from("lists")
+    .update({ name })
+    .eq("id", listId)
+    .eq("version", version)
+    .select("name, version");
+  if (update.error) return { status: "failed" };
+  const saved = update.data[0] as { name: string; version: number } | undefined;
+  // Fields are picked one by one: a list row has its own `status` column.
+  if (saved) return { status: "saved", name: saved.name, version: saved.version };
+
+  const current = await db.from("lists").select("name, version").eq("id", listId).maybeSingle();
+  if (current.error || !current.data) return { status: "failed" };
+  const theirs = current.data as { name: string; version: number };
+  return { status: "conflict", name: theirs.name, version: theirs.version };
+}
+
+export async function deleteList(db: SupabaseClient, listId: string): Promise<boolean> {
+  const { data, error } = await db.from("lists").delete().eq("id", listId).select("id");
+  return !error && data.length > 0;
+}
+
+// ─── Products ────────────────────────────────────────────────────────────────
+
+/** Replaces who gets what. Allocations have no version: the product's guards them. */
+async function writeSplit(
+  db: SupabaseClient,
+  itemId: string,
+  split: Record<string, number>,
+): Promise<boolean> {
+  const cleared = await db.from("allocations").delete().eq("item_id", itemId);
+  if (cleared.error) return false;
+  const rows = Object.entries(split).map(([person_id, quantity]) => ({
+    item_id: itemId,
+    person_id,
+    quantity,
+  }));
+  if (rows.length === 0) return true;
+  const { error } = await db.from("allocations").insert(rows);
+  return !error;
+}
+
+export async function addItem(
+  db: SupabaseClient,
+  listId: string,
+  fields: ItemFields,
+): Promise<SaveItemResult> {
+  const { data, error } = await db
+    .from("list_items")
+    .insert({ list_id: listId, ...toColumns(fields) })
+    .select("id, version")
+    .single();
+  if (error) return { status: "failed" };
+  const { id, version } = data as { id: string; version: number };
+  if (Object.keys(fields.split).length > 0 && !(await writeSplit(db, id, fields.split))) {
+    // Take the half-saved product back, so retrying does not add it twice.
+    await db.from("list_items").delete().eq("id", id);
+    return { status: "failed" };
+  }
+  return { status: "saved", item: { id, version, ...fields } };
+}
+
+/** Saves a product only if nobody has saved it since `version` was read. */
+export async function updateItem(
+  db: SupabaseClient,
+  itemId: string,
+  version: number,
+  fields: ItemFields,
+): Promise<SaveItemResult> {
+  const update = await db
+    .from("list_items")
+    .update(toColumns(fields))
+    .eq("id", itemId)
+    .eq("version", version)
+    .select("id, version");
+  if (update.error) return { status: "failed" };
+
+  const saved = update.data[0] as { id: string; version: number } | undefined;
+  if (!saved) return { status: "conflict", current: await loadItem(db, itemId) };
+
+  if (!(await writeSplit(db, itemId, fields.split))) {
+    return { status: "failed", version: saved.version };
+  }
+  return { status: "saved", item: { ...fields, id: itemId, version: saved.version } };
+}
+
+export async function removeItem(
+  db: SupabaseClient,
+  itemId: string,
+  version: number,
+): Promise<RemoveItemResult> {
+  const removal = await db
+    .from("list_items")
+    .delete()
+    .eq("id", itemId)
+    .eq("version", version)
+    .select("id");
+  if (removal.error) return { status: "failed" };
+  if (removal.data.length > 0) return { status: "removed" };
+
+  const current = await loadItem(db, itemId);
+  // Already gone is what the user wanted.
+  return current ? { status: "conflict", current } : { status: "removed" };
+}
+
+// ─── People ──────────────────────────────────────────────────────────────────
+
+export async function addPerson(
+  db: SupabaseClient,
+  name: string,
+): Promise<"saved" | "duplicate" | "failed"> {
+  const { error } = await db.from("people").insert({ name });
+  if (!error) return "saved";
+  return error.code === "23505" ? "duplicate" : "failed";
+}
+
+export async function removePerson(db: SupabaseClient, personId: string): Promise<boolean> {
+  const { error } = await db.from("people").delete().eq("id", personId);
+  return !error;
+}
+
+// ─── CSV import ──────────────────────────────────────────────────────────────
+
+export type ImportRow = Omit<ItemFields, "measureId" | "split"> & {
+  /** Person name → quantity. */
+  split: Record<string, number>;
+};
+
+/** Appends the rows to the list, creating any person the file mentions. */
+export async function importItems(
+  db: SupabaseClient,
+  listId: string,
+  rows: ImportRow[],
+): Promise<boolean> {
+  const people = await db.from("people").select("id, name");
+  if (people.error) return false;
+  const ids = new Map(
+    (people.data as { id: string; name: string }[]).map((p) => [p.name.toLowerCase(), p.id]),
+  );
+
+  const missing = new Map<string, { id: string; name: string }>();
+  for (const name of rows.flatMap((row) => Object.keys(row.split))) {
+    const key = name.toLowerCase();
+    if (!ids.has(key) && !missing.has(key)) missing.set(key, { id: crypto.randomUUID(), name });
+  }
+  if (missing.size > 0) {
+    const { error } = await db.from("people").insert([...missing.values()]);
+    if (error) return false;
+    for (const [key, person] of missing) ids.set(key, person.id);
+  }
+
+  const items = rows.map((row) => ({ id: crypto.randomUUID(), row }));
+  const inserted = await db.from("list_items").insert(
+    items.map(({ id, row }) => ({
+      id,
+      list_id: listId,
+      ...toColumns({ ...row, measureId: null, split: {} }),
+    })),
+  );
+  if (inserted.error) return false;
+
+  const shares = items.flatMap(({ id, row }) =>
+    Object.entries(row.split).map(([name, quantity]) => ({
+      item_id: id,
+      person_id: ids.get(name.toLowerCase())!,
+      quantity,
+    })),
+  );
+  if (shares.length === 0) return true;
+  const { error } = await db.from("allocations").insert(shares);
+  if (!error) return true;
+  // All or nothing, so importing the file again does not duplicate products.
+  await db
+    .from("list_items")
+    .delete()
+    .in(
+      "id",
+      items.map((item) => item.id),
+    );
+  return false;
+}
