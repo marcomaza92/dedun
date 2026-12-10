@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { loadCatalogEntries, matchedPrices, toMatch, writeMatches, type MatchRow } from "./matches";
 import type { BoughtLine, ChoiceData, ItemMeasure, MatchResult, MatchStatus } from "./model";
 
 // Runs as the signed-in user, so row-level security decides what is visible.
@@ -15,6 +16,7 @@ type ItemRow = {
   match_status: MatchStatus;
   measure_id: string | null;
   created_at: string;
+  item_matches: MatchRow[];
 };
 
 type MeasureRow = {
@@ -34,7 +36,7 @@ export async function loadChoiceData(
     db
       .from("lists")
       .select(
-        "id, list_items(id, name, quantity, unit_price, version, match_status, measure_id, created_at)",
+        "id, list_items(id, name, quantity, unit_price, version, match_status, measure_id, created_at, item_matches(store, product_id, chosen_by))",
       )
       .eq("id", listId)
       .maybeSingle(),
@@ -62,6 +64,10 @@ export async function loadChoiceData(
     ]),
   );
   const rows = (list.data as unknown as { list_items: ItemRow[] }).list_items;
+  const entries = await loadCatalogEntries(
+    db,
+    rows.flatMap((row) => row.item_matches.map((match) => match.product_id)),
+  );
 
   return {
     // Same order as the list editor.
@@ -75,6 +81,7 @@ export async function loadChoiceData(
         version: row.version,
         matchStatus: row.match_status,
         measure: (row.measure_id && byId.get(row.measure_id)) || null,
+        ...matchedPrices(row.item_matches.map(toMatch), entries),
       })),
     bought: (
       history.data as unknown as { name: string; products?: { barcode: string | null } | null }[]
@@ -97,5 +104,9 @@ export async function saveMatch(
     .select("version");
   if (error) return { status: "failed" };
   const saved = data[0] as { version: number } | undefined;
-  return saved ? { status: "saved", version: saved.version } : { status: "conflict" };
+  if (!saved) return { status: "conflict" };
+  // Whatever the item stood for before is no longer true. A new choice is
+  // written by `rememberChoice`.
+  await writeMatches(db, itemId, []);
+  return { status: "saved", version: saved.version };
 }

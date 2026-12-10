@@ -1,17 +1,17 @@
 import { STORE_IDS, type StoreId } from "@/lib/stores/types";
 import { formatMoney, plural } from "../../../_lib/format";
-import type { StoreTotal } from "../_lib/choices";
+import type { Basket } from "../_lib/choices";
 import StoreName, { STORE_NAMES } from "./StoreName";
 import styles from "./StoreTotals.module.css";
 
 type Props = {
-  totals: Record<StoreId, StoreTotal>;
+  totals: Record<StoreId, Basket>;
   chosen: number;
   count: number;
 };
 
-const missingNote = (missing: number) =>
-  missing > 0 ? `Sin ${plural(missing, "producto", "productos")}` : null;
+const missingNote = ({ missing }: Basket) =>
+  missing.length > 0 ? `Sin ${plural(missing.length, "producto", "productos")}` : null;
 
 /** Desktop side panel. While searching there is nothing to add up yet. */
 export function TotalsPanel({ totals, chosen, count, searching }: Props & { searching?: boolean }) {
@@ -33,7 +33,7 @@ export function TotalsPanel({ totals, chosen, count, searching }: Props & { sear
               ) : (
                 <>
                   <span className={styles.amount}>{formatMoney(totals[store].total)}</span>
-                  <span className={styles.missing}>{missingNote(totals[store].missing)}</span>
+                  <span className={styles.missing}>{missingNote(totals[store])}</span>
                 </>
               )}
             </dd>
@@ -44,22 +44,30 @@ export function TotalsPanel({ totals, chosen, count, searching }: Props & { sear
   );
 }
 
-/** The same figures in one strip, above the main button on smaller screens. */
-export function TotalsStrip({ totals }: Pick<Props, "totals">) {
+/** The same figures in one strip, above the main button on smaller screens. Opens the comparison. */
+export function TotalsStrip({ totals, onOpen }: Pick<Props, "totals"> & { onOpen: () => void }) {
   return (
-    <dl className={styles.strip} aria-label="Totales por tienda">
-      {STORE_IDS.map((store, at) => (
-        <div key={store}>
-          <dt className={styles.stripLabel}>
-            {STORE_NAMES[store]}
-            {at === 0 && ", hasta ahora"}
-          </dt>
-          <dd>
-            <span className={styles.stripAmount}>{formatMoney(totals[store].total)}</span>
-            <span className={styles.missing}>{missingNote(totals[store].missing)}</span>
-          </dd>
-        </div>
-      ))}
-    </dl>
+    <div className={styles.stripBox}>
+      <button
+        type="button"
+        className={styles.open}
+        aria-label="Ver totales por tienda"
+        onClick={onOpen}
+      />
+      <dl className={styles.strip} aria-label="Totales por tienda">
+        {STORE_IDS.map((store, at) => (
+          <div key={store}>
+            <dt className={styles.stripLabel}>
+              {STORE_NAMES[store]}
+              {at === 0 && ", hasta ahora"}
+            </dt>
+            <dd>
+              <span className={styles.stripAmount}>{formatMoney(totals[store].total)}</span>
+              <span className={styles.missing}>{missingNote(totals[store])}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }
