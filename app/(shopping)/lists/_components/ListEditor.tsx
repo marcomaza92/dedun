@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
 import EmptyState from "@/app/_components/EmptyState";
+import { refreshRemembered } from "../[id]/choose/_lib/refresh";
 import * as actions from "../_lib/actions";
 import { itemsToCsv, rowsFromCsv } from "../_lib/csv-items";
 import { downloadFile } from "../_lib/download";
@@ -236,17 +237,28 @@ export default function ListEditor({ initial }: { initial: ListDetail }) {
 
   const chooseHref = `/lists/${listId}/choose`;
 
+  /** Products already known get their price at once; the rest are searched for. */
+  const priceList = () => {
+    pricing.start();
+    void refreshRemembered(
+      listId,
+      items.map((item) => item.id),
+    ).then(reload);
+  };
+
+  const allChosen = items.every((item) => item.matched);
+
   // Once everything is priced, the next step is choosing.
   const priceButton = searching ? (
     <Button variant="secondary" onClick={pricing.cancel}>
       Pausar la búsqueda
     </Button>
-  ) : pricing.status === "complete" ? (
+  ) : pricing.status === "complete" || (allChosen && pricing.status !== "idle") ? (
     <Link href={chooseHref} className={`${buttonStyles.button} ${buttonStyles.primary}`}>
-      Elegir productos
+      {allChosen ? "Ver totales por tienda" : "Elegir productos"}
     </Link>
   ) : (
-    <Button variant="primary" onClick={pricing.start}>
+    <Button variant="primary" onClick={priceList}>
       {pricing.status === "paused" || pricing.status === "incomplete"
         ? "Seguir buscando precios"
         : "Poner precio a la lista"}
@@ -342,7 +354,7 @@ export default function ListEditor({ initial }: { initial: ListDetail }) {
                 Guardamos la compra en tu historial. <Link href="/lists">Ver historial</Link>
               </Notice>
             )}
-            <PricingPanel pricing={pricing} chooseHref={chooseHref} />
+            <PricingPanel pricing={pricing} chooseHref={chooseHref} allChosen={allChosen} />
             {!searching && <AddProduct onAdd={quickAdd} />}
             <ItemsTable
               items={items}

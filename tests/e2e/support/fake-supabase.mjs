@@ -1,6 +1,8 @@
 /**
  * An in-memory stand-in for the parts of Supabase the app uses: auth, the
- * `profiles` table, the `avatars` bucket and the list tables (`fake-lists.mjs`). The app's server talks to it,
+ * `profiles` table, the `avatars` bucket, the list tables (`fake-lists.mjs`) and
+ * the shared catalog (`fake-catalog.mjs`). It also plays the two stores
+ * (`fake-stores.mjs`). The app's server talks to it,
  * so signed-in flows run without a real account and without touching real data.
  *
  * It does NOT reproduce row-level security. `supabase/tests/rls_accounts.sql`
@@ -11,7 +13,9 @@
  */
 import { randomUUID } from "node:crypto";
 import { createServer } from "node:http";
-import { createPurchase, emptyTables, LIST_TABLES, listTable } from "./fake-lists.mjs";
+import { ageSnapshots, CATALOG_TABLES, catalogTable, SERVICE_KEY } from "./fake-catalog.mjs";
+import { createPurchase, emptyTables, LIST_TABLES, listTable, matches } from "./fake-lists.mjs";
+import { stock, storeResponse } from "./fake-stores.mjs";
 
 const port = Number(process.argv[2]);
 /** user id → everything known about that user */
@@ -155,6 +159,15 @@ createServer(async (req, res) => {
     const path = decodeURIComponent(url.pathname);
 
     if (path === "/health") return send(res, 200, { ok: true });
+    if (path.startsWith("/__stores/")) return send(res, 200, storeResponse(url, path));
+    if (path === "/__fake/stores") {
+      stock(await readJson(req));
+      return send(res, 200, {});
+    }
+    if (path === "/__fake/age-prices") {
+      ageSnapshots(await readJson(req));
+      return send(res, 200, {});
+    }
     if (path === "/__fake/users") return await control(req, res);
     if (path.startsWith("/__fake/users/")) return await control(req, res, path.split("/")[3]);
     if (path === "/auth/v1/user") {
@@ -175,6 +188,11 @@ createServer(async (req, res) => {
       return await createPurchase(req, res, user, { send, readJson });
     }
     const table = path.match(/^\/rest\/v1\/(\w+)$/)?.[1];
+    if (CATALOG_TABLES.includes(table)) {
+      const isService = req.headers.authorization === `Bearer ${SERVICE_KEY}`;
+      if (!isService && !signedInUser(req)) return send(res, 401, { message: "JWT invalid" });
+      return await catalogTable(req, res, url, table, isService, { send, readJson, matches });
+    }
     if (LIST_TABLES.includes(table)) {
       const user = signedInUser(req);
       if (!user) return send(res, 401, { message: "JWT invalid" });

@@ -39,6 +39,10 @@ export default defineConfig({
           env: {
             NEXT_PUBLIC_SUPABASE_URL: FAKE_SUPABASE_URL,
             NEXT_PUBLIC_SUPABASE_ANON_KEY: "fake-anon-key",
+            SUPABASE_SERVICE_ROLE_KEY: "fake-service-key",
+            // Nor the real stores.
+            FAKE_STORES_URL: FAKE_SUPABASE_URL,
+            NODE_OPTIONS: "--import ./tests/e2e/support/redirect-stores.mjs",
           },
         },
       ],
