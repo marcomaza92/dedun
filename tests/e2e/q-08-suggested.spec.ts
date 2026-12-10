@@ -289,9 +289,8 @@ test.describe("editing the suggestion", () => {
     ).toEqual([["Detergente", "Limpieza", 3]]);
   });
 
-  // BUG-05 (DED-56): the measure is not saved with a purchase, so two maples of
-  // eggs come back as two eggs. Change to `test` with the fix.
-  test.fixme("the new list keeps the measure the product was bought in", async ({
+  // BUG-05 (DED-56): two maples of eggs must not come back as two eggs.
+  test("the new list keeps the measure the product was bought in", async ({
     page,
     request,
     baseURL,
@@ -317,6 +316,7 @@ test.describe("editing the suggestion", () => {
     await expect(page.getByText("Guardamos la compra en tu historial.")).toBeVisible();
 
     await open(page);
+    await expect(card(page, "Huevos")).toContainText("Solés llevar 2 (Maple).");
     await button(page, "Crear lista con 1 producto").click();
     await expect(
       page.getByRole("heading", { name: `Compra de ${monthName(nextMonth())}` }),

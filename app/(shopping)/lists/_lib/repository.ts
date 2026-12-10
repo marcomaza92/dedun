@@ -216,7 +216,7 @@ type NewPurchase = {
   store: Store | null;
   sourceListId: string | null;
   importKey: string | null;
-  lines: (NewPurchaseLine & { productId: string | null })[];
+  lines: (NewPurchaseLine & { productId: string | null; measureId: string | null })[];
 };
 
 /** One database call, so a purchase is never saved with some of its lines. */
@@ -233,6 +233,7 @@ async function createPurchase(db: SupabaseClient, purchase: NewPurchase): Promis
       category: line.category || null,
       quantity: line.quantity,
       unit_price: line.unitPrice,
+      measure_id: line.measureId,
     })),
   });
   if (!error) return "imported";
@@ -254,7 +255,9 @@ export async function recordPurchase(
 ): Promise<boolean> {
   const { data, error } = await db
     .from("lists")
-    .select("name, list_items(name, category, quantity, unit_price, item_matches(store, product_id))")
+    .select(
+      "name, list_items(name, category, quantity, unit_price, measure_id, item_matches(store, product_id))",
+    )
     .eq("id", listId)
     .maybeSingle();
   if (error || !data) return false;
@@ -266,6 +269,7 @@ export async function recordPurchase(
       category: string | null;
       quantity: number;
       unit_price: number | null;
+      measure_id: string | null;
       item_matches: { store: Store; product_id: string }[];
     }[];
   };
@@ -276,6 +280,7 @@ export async function recordPurchase(
     category: item.category ?? "",
     quantity: Number(item.quantity),
     unitPrice: item.unit_price === null ? null : Number(item.unit_price),
+    measureId: item.measure_id,
     productId: item.item_matches.find((match) => match.store === store)?.product_id ?? null,
   }));
   const result = await createPurchase(db, {
@@ -304,7 +309,7 @@ export function importPurchase(db: SupabaseClient, session: PurchaseImport): Pro
     store: null,
     sourceListId: null,
     importKey: session.key,
-    lines: session.lines.map((line) => ({ ...line, productId: null })),
+    lines: session.lines.map((line) => ({ ...line, productId: null, measureId: null })),
   });
 }
 

@@ -48,6 +48,7 @@ const event = (productId: string, kind: ActivityEvent["kind"], day = "2026-12-01
 });
 
 const line = (more: Partial<PurchaseLine> & { name: string }): PurchaseLine => ({
+  measureId: null,
   productId: null,
   category: null,
   quantity: 1,

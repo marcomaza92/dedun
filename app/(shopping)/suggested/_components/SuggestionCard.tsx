@@ -8,6 +8,8 @@ import { Sun } from "./icons";
 
 type Props = {
   candidate: Candidate;
+  /** The name of the measure the quantity counts, if it has one. */
+  measure: string | undefined;
   rules: readonly SeasonRule[];
   month: number;
   /** What the user set by hand, if they did. */
@@ -20,6 +22,7 @@ const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1
 
 export default function SuggestionCard({
   candidate,
+  measure,
   rules,
   month,
   chosen,
@@ -33,7 +36,7 @@ export default function SuggestionCard({
   return (
     <article className={styles.card} aria-label={candidate.name}>
       <h3 className={styles.name}>{candidate.name}</h3>
-      <p className={styles.reason}>{reason(candidate)}</p>
+      <p className={styles.reason}>{reason(candidate, measure)}</p>
       {suggested !== usual && (
         <p className={styles.season}>
           <Sun size={16} /> {capitalize(seasonName(month))}: {suggested} en vez de {usual}
