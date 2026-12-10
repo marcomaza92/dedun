@@ -35,7 +35,9 @@ async function signIn(page: Page, request: APIRequestContext, baseURL: string) {
 }
 
 /** Words and barcodes no other test uses: the stand-in is shared. */
-const newWord = () => `z${Math.random().toString(36).slice(2, 9)}`;
+// Letters only: a word such as "z4kg" would be read as a package size.
+const newWord = () =>
+  `z${Array.from({ length: 8 }, () => String.fromCharCode(97 + Math.floor(Math.random() * 26))).join("")}`;
 const newBarcode = () => `779${Math.floor(Math.random() * 1e10).toString().padStart(10, "0")}`;
 
 const stockCarrefour = (request: APIRequestContext, name: string, barcode: string, price: number) =>

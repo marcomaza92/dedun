@@ -1,5 +1,9 @@
 import { defineConfig, devices } from "@playwright/test";
-import { FAKE_SUPABASE_PORT, FAKE_SUPABASE_URL } from "./tests/e2e/support/fake-supabase-url";
+import {
+  FAKE_SUPABASE_PORT,
+  FAKE_SUPABASE_URL,
+  FAKE_SYNC_TOKEN,
+} from "./tests/e2e/support/fake-supabase-url";
 
 const vercelUrl = process.env.VERCEL_URL;
 const port = process.env.PORT ?? "3000";
@@ -40,6 +44,7 @@ export default defineConfig({
             NEXT_PUBLIC_SUPABASE_URL: FAKE_SUPABASE_URL,
             NEXT_PUBLIC_SUPABASE_ANON_KEY: "fake-anon-key",
             SUPABASE_SERVICE_ROLE_KEY: "fake-service-key",
+            SYNC_TOKEN: FAKE_SYNC_TOKEN,
             // Nor the real stores.
             FAKE_STORES_URL: FAKE_SUPABASE_URL,
             NODE_OPTIONS: "--import ./tests/e2e/support/redirect-stores.mjs",
