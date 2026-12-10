@@ -47,6 +47,10 @@ for (const outcome of outcomes) {
 - `pnpm test:live` compares 20 prices per store with what each website shows, and checks the region. Run it after changing an adapter or when a store looks different.
 - `GET /api/stores/health` does the same from wherever the app runs (Vercel included). It is public, returns counts only, and reuses one result for five minutes.
 
+## Dino prices from your own computer
+
+Dino answers 403 to Vercel, so `pnpm sync:prices` (code in `lib/sync/`, see the root README) runs the Dino adapter on a home computer and posts the answers to `/api/sync/results`. They go into the catalog and `price_snapshots`, and into `synced_lookups` by typed name or barcode (migration `20261210140000_synced_lookups.sql`).
+
 ## Weekly price snapshots
 
 `GET /api/cron/price-snapshots` (Vercel Cron, daily at 06:00 UTC, see `vercel.json`) looks up every `store_products` row that has a barcode and has not been checked in 7 days, and saves its price in `price_snapshots` (one per product, region and UTC day). Code in `lib/snapshots/`. It needs `CRON_SECRET` in Vercel, migration `20261206132000_price_snapshots.sql`, and rows in `store_products` (written by pricing, DEV-08). The job stops at 240 s and the next run finishes the rest. The response and the Vercel log list, per store, how many prices were saved, how many products the store no longer sells, and how many are left.
