@@ -44,7 +44,7 @@ for (const outcome of outcomes) {
 ## Checking against the real stores
 
 - `pnpm test` uses saved responses in `tests/fixtures/stores/` and never touches the network.
-- `pnpm test:live` compares 16 prices per store with what each website shows, and checks the region. Run it after changing an adapter or when a store looks different.
+- `pnpm test:live` compares 20 prices per store with what each website shows, and checks the region. Run it after changing an adapter or when a store looks different.
 - `GET /api/stores/health` does the same from wherever the app runs (Vercel included). It is public, returns counts only, and reuses one result for five minutes.
 
 ## Weekly price snapshots
