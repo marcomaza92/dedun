@@ -1,0 +1,127 @@
+/* Tighter than the other list screens: the store picker shares this row. */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 56px;
+  padding: 4px 8px;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.store {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--target-min);
+  padding: 0 14px;
+  border: 1.5px solid var(--input);
+  border-radius: var(--radius-pill);
+  background: var(--card);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.layout {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 592px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.empty {
+  font-weight: 800;
+  line-height: 21px;
+  text-align: center;
+}
+
+.problem {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}
+
+/* In thumb reach at the bottom, across the whole screen. */
+.actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: auto calc(50% - 50vw) 0;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--background);
+}
+
+@media (min-width: 700px) {
+  .header {
+    min-height: 72px;
+    padding: 12px 20px;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+
+  .actions {
+    flex-direction: row-reverse;
+    justify-content: center;
+    gap: 16px;
+    padding: 16px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .header {
+    padding: 12px 40px;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 720px) 360px;
+    grid-template-areas: "content panel";
+    justify-content: center;
+    align-items: start;
+    gap: 32px;
+    max-width: none;
+    padding: 8px 48px 24px;
+  }
+
+  .content {
+    grid-area: content;
+    min-height: calc(100dvh - 104px);
+  }
+
+  /* Under the card, not pinned to the window. */
+  .actions {
+    position: static;
+    margin: 0;
+    padding: 4px 0 0;
+    border-top: 0;
+    background: none;
+  }
+}

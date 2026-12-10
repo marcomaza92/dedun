@@ -16,7 +16,7 @@ import { createServer } from "node:http";
 import { ageSnapshots, CATALOG_TABLES, catalogTable, SERVICE_KEY } from "./fake-catalog.mjs";
 import { createPurchase, emptyTables, LIST_TABLES, listTable, matches } from "./fake-lists.mjs";
 import { outageStatus, setOutage, stock, storeResponse } from "./fake-stores.mjs";
-import { syncedLookups } from "./fake-synced.mjs";
+import { scannedBarcodes, syncedLookups } from "./fake-synced.mjs";
 
 const port = Number(process.argv[2]);
 /** user id → everything known about that user */
@@ -197,12 +197,13 @@ createServer(async (req, res) => {
       return await createPurchase(req, res, user, { send, readJson });
     }
     const table = path.match(/^\/rest\/v1\/(\w+)$/)?.[1];
-    if (table === "synced_lookups") {
-      // Server only, like the real table.
+    if (table === "synced_lookups" || table === "scanned_barcodes") {
+      // Server only, like the real tables.
       if (req.headers.authorization !== `Bearer ${SERVICE_KEY}`) {
         return send(res, 403, { code: "42501", message: "permission denied" });
       }
-      return await syncedLookups(req, res, url, { send, readJson });
+      const handler = table === "synced_lookups" ? syncedLookups : scannedBarcodes;
+      return await handler(req, res, url, { send, readJson });
     }
     if (CATALOG_TABLES.includes(table)) {
       const isService = req.headers.authorization === `Bearer ${SERVICE_KEY}`;
