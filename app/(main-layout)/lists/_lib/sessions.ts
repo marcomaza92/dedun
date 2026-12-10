@@ -4,6 +4,12 @@ import type { GroceryRow, GrocerySession, Person } from "./types";
 const STORAGE_KEY = "dedun:grocery-sessions";
 const NO_SESSIONS: GrocerySession[] = [];
 
+/**
+ * The saved history as the page sees it. "Not read yet" and "cannot be read"
+ * are kept apart from an empty list so neither shows the empty state.
+ */
+export type SessionHistory = GrocerySession[] | "loading" | "error";
+
 // ─── Validation ──────────────────────────────────────────────────────────────
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -51,20 +57,36 @@ const toSessions = (values: unknown[]) =>
 
 const listeners = new Set<() => void>();
 let cachedRaw: string | null = null;
-let cachedSessions = NO_SESSIONS;
+let cachedHistory: GrocerySession[] | "error" = NO_SESSIONS;
 
-const readSessions = (): GrocerySession[] => {
-  const raw = localStorage.getItem(STORAGE_KEY);
+const parseHistory = (raw: string | null): GrocerySession[] | "error" => {
+  if (raw === null) return NO_SESSIONS;
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? toSessions(parsed) : "error";
+  } catch {
+    return "error";
+  }
+};
+
+const readHistory = (): GrocerySession[] | "error" => {
+  let raw: string | null;
+  try {
+    raw = localStorage.getItem(STORAGE_KEY);
+  } catch {
+    // The browser can block storage altogether.
+    return "error";
+  }
   if (raw !== cachedRaw) {
     cachedRaw = raw;
-    try {
-      const parsed: unknown = JSON.parse(raw ?? "[]");
-      cachedSessions = Array.isArray(parsed) ? toSessions(parsed) : NO_SESSIONS;
-    } catch {
-      cachedSessions = NO_SESSIONS;
-    }
+    cachedHistory = parseHistory(raw);
   }
-  return cachedSessions;
+  return cachedHistory;
+};
+
+const readSessions = (): GrocerySession[] => {
+  const history = readHistory();
+  return history === "error" ? NO_SESSIONS : history;
 };
 
 const writeSessions = (sessions: GrocerySession[]) => {
@@ -81,8 +103,8 @@ const subscribe = (listener: () => void) => {
   };
 };
 
-export const useSessions = () =>
-  useSyncExternalStore(subscribe, readSessions, () => NO_SESSIONS);
+export const useSessionHistory = () =>
+  useSyncExternalStore<SessionHistory>(subscribe, readHistory, () => "loading");
 
 // ─── Actions ─────────────────────────────────────────────────────────────────
 

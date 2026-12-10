@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { parseCsv, toCsv } from "../_lib/csv";
 import { downloadFile } from "../_lib/download";
-import { importJson, saveSession, useSessions } from "../_lib/sessions";
+import { importJson, saveSession, useSessionHistory } from "../_lib/sessions";
 import type { GroceryList, GroceryRow } from "../_lib/types";
 import { usePricing } from "../_lib/usePricing";
 import GroceryTable from "./GroceryTable";
@@ -20,7 +20,7 @@ const CALCULATOR_LIST_ID = "calculator";
 const GroceryCalculator = () => {
   const [{ people, rows }, setList] = useState<GroceryList>(EMPTY_LIST);
   const [notice, setNotice] = useState("");
-  const sessions = useSessions();
+  const history = useSessionHistory();
   const pricingItems = useMemo(
     () => rows.map(({ id, name }) => ({ id, name })),
     [rows],
@@ -112,7 +112,9 @@ const GroceryCalculator = () => {
         <p>Importación CSV · reparto por persona</p>
       </div>
       <SessionArchive
-        sessions={sessions}
+        history={history}
+        hasDraft={rows.length > 0 || people.length > 0}
+        onCreate={addRow}
         onLoad={({ people, rows }) => setList({ people, rows })}
       />
       <Summary people={people} rows={rows} />

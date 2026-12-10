@@ -1,11 +1,16 @@
+import EmptyState from "@/app/_components/EmptyState";
 import { downloadFile } from "../_lib/download";
-import { deleteSession } from "../_lib/sessions";
+import { deleteSession, type SessionHistory } from "../_lib/sessions";
 import type { GrocerySession } from "../_lib/types";
+import BasketIcon from "./BasketIcon";
 import controls from "./controls.module.css";
 import styles from "./SessionArchive.module.css";
 
 type Props = {
-  sessions: GrocerySession[];
+  history: SessionHistory;
+  /** A list is being edited, so there is no need to invite creating one. */
+  hasDraft: boolean;
+  onCreate: () => void;
   onLoad: (session: GrocerySession) => void;
 };
 
@@ -16,8 +21,35 @@ const exportJson = (data: unknown, name: string) =>
     "application/json",
   );
 
-const SessionArchive = ({ sessions, onLoad }: Props) => {
-  if (sessions.length === 0) return null;
+const SessionArchive = ({ history, hasDraft, onCreate, onLoad }: Props) => {
+  if (history === "loading") {
+    return (
+      <p className={styles.loading} role="status">
+        Buscando tus listas…
+      </p>
+    );
+  }
+
+  if (history === "error") {
+    return (
+      <div className={styles.error} role="alert">
+        <p className={styles.errorTitle}>No pudimos cargar tus listas</p>
+        <p>No se puede leer lo que está guardado en este navegador.</p>
+      </div>
+    );
+  }
+
+  if (history.length === 0) {
+    if (hasDraft) return null;
+    return (
+      <EmptyState
+        icon={<BasketIcon />}
+        title="Todavía no hay listas"
+        description="Tu historial de compras va a aparecer acá."
+        action={{ label: "Crear una lista", onClick: onCreate }}
+      />
+    );
+  }
 
   return (
     <div className={styles.archive}>
@@ -25,13 +57,13 @@ const SessionArchive = ({ sessions, onLoad }: Props) => {
         <h2 className={controls.label}>Archivo de sesiones</h2>
         <button
           className={controls.button}
-          onClick={() => exportJson(sessions, "grocery-sessions")}
+          onClick={() => exportJson(history, "grocery-sessions")}
         >
           ↓ Archivo
         </button>
       </div>
       <ul>
-        {sessions.map((session) => (
+        {history.map((session) => (
           <li key={session.id} className={styles.session}>
             <div className={styles.details}>
               <p className={styles.name}>{session.name}</p>
