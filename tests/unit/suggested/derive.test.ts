@@ -29,6 +29,20 @@ const bought = (date: string, ...lines: [name: string, quantity: number][]): Pur
     category: null,
     quantity,
     unitPrice: null,
+    measureId: null,
+  })),
+});
+
+/** A purchase of eggs, each line in its own measure. */
+const eggs = (date: string, ...lines: [quantity: number, measureId: string | null][]): Purchase => ({
+  ...bought(date),
+  lines: lines.map(([quantity, measureId]) => ({
+    productId: null,
+    name: "Huevos",
+    category: null,
+    quantity,
+    unitPrice: null,
+    measureId,
   })),
 });
 
@@ -55,6 +69,26 @@ describe("candidates", () => {
       bought("2026-11-27", ["Yerba", 3]),
     ]);
     expect(yerba).toMatchObject({ everyDays: 35, dueOn: "2027-01-01", usual: 2 });
+  });
+
+  it("keeps the measure of the last purchase", () => {
+    const [found] = find([
+      eggs("2026-11-12", [1, "maple"]),
+      eggs("2026-12-10", [2, "maple"]),
+    ]);
+    expect(found).toMatchObject({ measureId: "maple", usual: 1.5 });
+    expect(reason(found, "Maple")).toMatch(/Solés llevar 2 \(Maple\)\.$/);
+  });
+
+  it("never mixes quantities of different measures", () => {
+    const [found] = find([
+      eggs("2026-10-15", [3, "maple"]),
+      eggs("2026-11-12", [12, "unit"]),
+      // The same day in both: only the maples count.
+      eggs("2026-12-10", [1, "maple"], [6, "unit"]),
+    ]);
+    // Every day still counts for how often; the 12 and the 6 do not count for how many.
+    expect(found).toMatchObject({ measureId: "maple", everyDays: 28, usual: 2 });
   });
 
   it("needs two different days", () => {
@@ -107,6 +141,7 @@ describe("quantity", () => {
     seasonCategory: seasonCategory(name),
     everyDays: 30,
     dueOn: "2027-01-05",
+    measureId: null,
     usual,
   });
 
@@ -165,6 +200,7 @@ describe("copy", () => {
     seasonCategory: null,
     everyDays: 35,
     dueOn: "2027-01-02",
+    measureId: null,
     usual: 2,
   };
 

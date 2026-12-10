@@ -39,12 +39,15 @@ export function nextMonth(now: Date): { month: number; first: string; last: stri
 }
 
 type History = {
-  /** The name and category used the last time. */
+  /** The name, category and measure used the last time. */
   name: string;
   category: string;
+  measureId: string | null;
   productIds: string[];
-  /** Day → quantity bought that day. */
-  days: Map<string, number>;
+  /** Every day it was bought, in any measure. */
+  days: Set<string>;
+  /** Day → quantity bought that day in `measureId`. */
+  quantities: Map<string, number>;
 };
 
 /** Purchases grouped by product. The typed name identifies it across stores. */
@@ -59,10 +62,19 @@ function histories(purchases: readonly Purchase[]): Map<string, History> {
       const history = found.get(key) ?? {
         name: line.name,
         category: line.category ?? "",
+        measureId: line.measureId,
         productIds: [],
-        days: new Map<string, number>(),
+        days: new Set<string>(),
+        quantities: new Map<string, number>(),
       };
-      history.days.set(purchase.date, (history.days.get(purchase.date) ?? 0) + line.quantity);
+      history.days.add(purchase.date);
+      // Two maples and two eggs cannot be added up or compared.
+      if (line.measureId === history.measureId) {
+        history.quantities.set(
+          purchase.date,
+          (history.quantities.get(purchase.date) ?? 0) + line.quantity,
+        );
+      }
       if (line.productId) history.productIds.push(line.productId);
       found.set(key, history);
     }
@@ -89,7 +101,7 @@ export function candidates(
   const today = dayNumber(localDay(now));
 
   const found = [...histories(purchases)].flatMap(([key, history]): Candidate[] => {
-    const days = [...history.days.keys()].sort();
+    const days = [...history.days].sort();
     if (days.length < 2) return [];
     const gaps = days.slice(1).map((day, i) => dayNumber(day) - dayNumber(days[i]));
     const everyDays = Math.max(1, Math.round(median(gaps)));
@@ -111,7 +123,12 @@ export function candidates(
         ]),
         everyDays,
         dueOn: dayString(due),
-        usual: median(days.slice(-QUANTITY_PURCHASES).map((day) => history.days.get(day)!)),
+        measureId: history.measureId,
+        usual: median(
+          days
+            .flatMap((day) => history.quantities.get(day) ?? [])
+            .slice(-QUANTITY_PURCHASES),
+        ),
       },
     ];
   });
@@ -142,11 +159,11 @@ function pronoun(name: string): string {
   return first.endsWith("a") || ["leche", "carne", "sal", "miel"].includes(first) ? "La" : "Lo";
 }
 
-/** "La comprás cada 35 días y te toca el 2 de enero. Solés llevar 2." */
-export function reason(candidate: Candidate): string {
+/** "La comprás cada 35 días y te toca el 2 de enero. Solés llevar 2 (Maple)." */
+export function reason(candidate: Candidate, measure?: string): string {
   const [, month, day] = candidate.dueOn.split("-").map(Number);
   const often = candidate.everyDays === 1 ? "todos los días" : `cada ${candidate.everyDays} días`;
-  return `${pronoun(candidate.name)} comprás ${often} y te toca el ${day} de ${monthName(month)}. Solés llevar ${whole(candidate.usual)}.`;
+  return `${pronoun(candidate.name)} comprás ${often} y te toca el ${day} de ${monthName(month)}. Solés llevar ${whole(candidate.usual)}${measure ? ` (${measure})` : ""}.`;
 }
 
 /** "Leche, yerba, arroz y 11 más." from the first word of each product. */

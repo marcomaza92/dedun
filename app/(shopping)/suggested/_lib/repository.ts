@@ -26,6 +26,12 @@ async function loadOwnRules(db: SupabaseClient, userId: string): Promise<RuleRow
     .map((row) => ({ ...row, factor: Number(row.factor) }));
 }
 
+async function loadMeasureNames(db: SupabaseClient): Promise<Record<string, string>> {
+  const { data, error } = await db.from("measures").select("id, name");
+  if (error) throw new Error(error.message);
+  return Object.fromEntries((data as { id: string; name: string }[]).map((m) => [m.id, m.name]));
+}
+
 async function loadStoreCategories(
   db: SupabaseClient,
   purchases: readonly Purchase[],
@@ -107,7 +113,7 @@ async function latestList(
       name: line.name,
       category: line.category ?? "",
       quantity: line.quantity,
-      measureId: null,
+      measureId: line.measureId,
     })),
   };
 }
@@ -131,9 +137,10 @@ export async function loadSuggested(
   const purchases = await loadPurchases(db);
   if (purchases.length === 0) return { kind: "no-purchases" };
 
-  const [rules, categories] = await Promise.all([
+  const [rules, categories, measureNames] = await Promise.all([
     loadOwnRules(db, userId),
     loadStoreCategories(db, purchases),
+    loadMeasureNames(db),
   ]);
   const found = candidates(purchases, categories, now);
   const options: (StartOption | null)[] =
@@ -145,6 +152,7 @@ export async function loadSuggested(
     kind: "ready",
     month: nextMonth(now).month,
     candidates: found,
+    measureNames,
     rules: rules.map(({ category, month, factor }) => ({ category, month, factor })),
     hasPattern: hasPattern(purchases),
     options: options.filter((option): option is StartOption => option !== null),

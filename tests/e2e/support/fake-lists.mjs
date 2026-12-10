@@ -45,6 +45,7 @@ let clock = 0;
 const now = () => new Date(Date.now() + clock++).toISOString();
 
 const DEFAULTS = {
+  purchase_lines: () => ({ measure_id: null }),
   lists: () => ({ status: "active", version: 1 }),
   list_items: () => ({
     category: null,
@@ -195,7 +196,12 @@ export async function createPurchase(req, res, user, { send, readJson }) {
     created_at: now(),
   });
   tables.purchase_lines.push(
-    ...body.p_lines.map((line) => ({ id: randomUUID(), purchase_id: id, ...line })),
+    ...body.p_lines.map((line) => ({
+      id: randomUUID(),
+      purchase_id: id,
+      ...DEFAULTS.purchase_lines(),
+      ...line,
+    })),
   );
   return send(res, 200, id);
 }
