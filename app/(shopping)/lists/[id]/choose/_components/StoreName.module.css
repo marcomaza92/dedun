@@ -1,0 +1,26 @@
+.store {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.initial {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  font-weight: 800;
+}
+
+.dino {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.carrefour {
+  background: var(--color-info);
+  color: var(--color-info-foreground);
+}

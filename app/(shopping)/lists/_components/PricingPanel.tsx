@@ -1,9 +1,16 @@
+import Link from "next/link";
 import { missingMessage, pausedMessage, progressLabel } from "../_lib/pricing-copy";
 import type { PricingView } from "../_lib/usePricing";
 import styles from "./PricingPanel.module.css";
 
 /** How the search in the stores is going. Hidden until it is first used. */
-export default function PricingPanel({ pricing }: { pricing: PricingView }) {
+export default function PricingPanel({
+  pricing,
+  chooseHref,
+}: {
+  pricing: PricingView;
+  chooseHref: string;
+}) {
   const { status, progress, reason, saved } = pricing;
   if (status === "idle") return null;
 
@@ -20,9 +27,14 @@ export default function PricingPanel({ pricing }: { pricing: PricingView }) {
         {status === "running" && "Buscando en Dino y Carrefour…"}
         {status === "paused" && pausedMessage(reason)}
         {status === "incomplete" && missingMessage(progress.total - progress.done)}
-        {status === "complete" &&
-          "Listo: ya buscamos todo. Pronto vas a poder elegir cuál comprar; mientras, podés poner el precio a mano."}
+        {status === "complete" && "Listo: ya buscamos todo. Ahora elegí cuál comprar de cada uno."}
       </p>
+      {/* When complete, the main button leads there instead. */}
+      {(status === "incomplete" || status === "paused") && progress.done > 0 && (
+        <Link href={chooseHref} className={styles.choose}>
+          Elegir los que ya tienen precio
+        </Link>
+      )}
       {!saved && (
         <p className={styles.status} role="alert">
           No pudimos guardar los resultados en este navegador: si recargás, se pierden.

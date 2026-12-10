@@ -14,6 +14,7 @@ import type { Item, ItemFields, ListDetail, SaveItemResult, Store } from "../_li
 import { usePricing } from "../_lib/usePricing";
 import AddProduct from "./AddProduct";
 import Button from "./Button";
+import buttonStyles from "./Button.module.css";
 import ConflictView, { type Conflict } from "./ConflictView";
 import DeleteListSheet from "./DeleteListSheet";
 import ErrorBanner from "./ErrorBanner";
@@ -233,12 +234,19 @@ export default function ListEditor({ initial }: { initial: ListDetail }) {
 
   const pickCsv = () => csvInput.current?.click();
 
+  const chooseHref = `/lists/${listId}/choose`;
+
+  // Once everything is priced, the next step is choosing.
   const priceButton = searching ? (
     <Button variant="secondary" onClick={pricing.cancel}>
       Pausar la búsqueda
     </Button>
+  ) : pricing.status === "complete" ? (
+    <Link href={chooseHref} className={`${buttonStyles.button} ${buttonStyles.primary}`}>
+      Elegir productos
+    </Link>
   ) : (
-    <Button variant="primary" onClick={pricing.start} disabled={pricing.status === "complete"}>
+    <Button variant="primary" onClick={pricing.start}>
       {pricing.status === "paused" || pricing.status === "incomplete"
         ? "Seguir buscando precios"
         : "Poner precio a la lista"}
@@ -334,7 +342,7 @@ export default function ListEditor({ initial }: { initial: ListDetail }) {
                 Guardamos la compra en tu historial. <Link href="/lists">Ver historial</Link>
               </Notice>
             )}
-            <PricingPanel pricing={pricing} />
+            <PricingPanel pricing={pricing} chooseHref={chooseHref} />
             {!searching && <AddProduct onAdd={quickAdd} />}
             <ItemsTable
               items={items}

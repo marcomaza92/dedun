@@ -21,6 +21,8 @@ export interface PricingView {
   reason?: PauseReason;
   /** False when results could not be written to the browser and will not survive a reload. */
   saved: boolean;
+  /** False until what an earlier visit saved has been read. */
+  loaded: boolean;
   results: ReadonlyMap<string, ItemPricing>;
   start: () => void;
   cancel: () => void;
@@ -38,6 +40,7 @@ export function usePricing(listId: string, items: readonly PricingItem[]): Prici
   const [last, setLast] = useState<PricingRunResult>();
   const [batch, setBatch] = useState({ done: 0, total: 0 });
   const [saved, setSaved] = useState(true);
+  const [loaded, setLoaded] = useState(false);
   const storage = useRef<PricingStorage>(undefined);
   const controller = useRef<AbortController>(undefined);
   const runningRef = useRef(false);
@@ -49,11 +52,14 @@ export function usePricing(listId: string, items: readonly PricingItem[]): Prici
     let cancelled = false;
     getStorage()
       .load(listId)
-      .then((loaded) => {
-        if (!cancelled) setResults((current) => (current.size > 0 ? current : loaded));
+      .then((stored) => {
+        if (!cancelled) setResults((current) => (current.size > 0 ? current : stored));
       })
       .catch(() => {
         if (!cancelled) setSaved(false);
+      })
+      .finally(() => {
+        if (!cancelled) setLoaded(true);
       });
     return () => {
       cancelled = true;
@@ -107,6 +113,7 @@ export function usePricing(listId: string, items: readonly PricingItem[]): Prici
     progress,
     reason: last?.status === "paused" ? last.reason : undefined,
     saved,
+    loaded,
     results,
     start,
     cancel,
