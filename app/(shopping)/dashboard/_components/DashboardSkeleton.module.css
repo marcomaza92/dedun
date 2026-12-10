@@ -1,0 +1,116 @@
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--muted-foreground);
+}
+
+.status svg {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status svg {
+    animation: none;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.bar {
+  display: block;
+  border-radius: var(--radius-s);
+  background: var(--secondary);
+}
+
+.name {
+  grid-column: 1 / -1;
+  width: 190px;
+  height: 18px;
+}
+
+.row:nth-child(even) .name {
+  width: 150px;
+}
+
+.detail {
+  width: 100px;
+  height: 16px;
+}
+
+.chip {
+  width: 72px;
+  height: 24px;
+}
+
+/* The doubled classes win over the frame's and the section's own rules. */
+.page.page {
+  /* Full width even with nothing but placeholders inside. */
+  align-self: center;
+}
+
+.page .wideOnly {
+  display: none;
+}
+
+@media (max-width: 699px) {
+  .row:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+@media (min-width: 700px) and (max-width: 1099px) {
+  .row:nth-child(n + 5) {
+    display: none;
+  }
+}
+
+@media (max-width: 1099px) {
+  .page.page {
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .page.page {
+    grid-template-areas:
+      "status status"
+      "prices tips";
+    row-gap: 32px;
+  }
+
+  .status {
+    grid-area: status;
+  }
+
+  .page .narrowOnly {
+    display: none;
+  }
+
+  .page .wideOnly {
+    display: flex;
+  }
+}

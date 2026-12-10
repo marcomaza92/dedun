@@ -74,11 +74,14 @@ function embed(tables, table, row) {
 
 export function matches(row, params) {
   for (const [column, filter] of params) {
-    if (["select", "order", "columns", "limit", "on_conflict"].includes(column)) continue;
+    if (["select", "order", "columns", "limit", "offset", "on_conflict"].includes(column)) continue;
     // Options for embedded rows (`price_snapshots.order`).
     if (column.includes(".")) continue;
     if (filter.startsWith("eq.")) {
       if (String(row[column]) !== filter.slice(3)) return false;
+    } else if (filter.startsWith("gte.")) {
+      // Only used on timestamps, which compare by instant.
+      if (!(Date.parse(row[column]) >= Date.parse(filter.slice(4)))) return false;
     } else if (filter === "is.null") {
       if (row[column] != null) return false;
     } else if (filter.startsWith("in.(")) {
