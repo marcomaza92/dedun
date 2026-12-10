@@ -33,20 +33,24 @@ export function ageSnapshots(storeProductIds) {
   }
 }
 
-function embed(table, row) {
+/** Newest first, filtered and cut as `price_snapshots.*` parameters ask. */
+function embed(table, row, params) {
   if (table !== "store_products") return row;
   const product = tables.products.find((p) => p.id === row.product_id);
-  const latest = tables.price_snapshots
+  const since = params.get("price_snapshots.fetched_at")?.replace(/^gte\./, "");
+  const limit = params.get("price_snapshots.limit");
+  const snapshots = tables.price_snapshots
     .filter((s) => s.store_product_id === row.id)
+    .filter((s) => !since || Date.parse(s.fetched_at) >= Date.parse(since))
     .sort((a, b) => b.fetched_at.localeCompare(a.fetched_at))
-    .slice(0, 1);
-  return { ...row, products: product ?? null, price_snapshots: latest };
+    .slice(0, limit ? Number(limit) : undefined);
+  return { ...row, products: product ?? null, price_snapshots: snapshots };
 }
 
 export async function catalogTable(req, res, url, table, isService, { send, readJson, matches }) {
   const single = req.headers.accept?.includes("vnd.pgrst.object");
   const reply = (rows, status) => {
-    const body = rows.map((row) => embed(table, row));
+    const body = rows.map((row) => embed(table, row, url.searchParams));
     return send(res, status, single ? body[0] : body);
   };
 

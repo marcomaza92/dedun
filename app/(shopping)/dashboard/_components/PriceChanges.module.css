@@ -1,0 +1,143 @@
+.list {
+  list-style: none;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 0;
+}
+
+.item + .item {
+  border-top: 1px solid var(--border);
+}
+
+.name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.price {
+  font-size: 22px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.before {
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.up {
+  background: var(--color-warning);
+  color: var(--color-warning-foreground);
+}
+
+.down {
+  background: var(--color-success);
+  color: var(--color-success-foreground);
+}
+
+.same {
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.frame {
+  display: none;
+}
+
+@media (min-width: 700px) {
+  .list {
+    display: none;
+  }
+
+  .frame {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-m);
+    background: var(--card);
+  }
+
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .table th,
+  .table td {
+    padding: 8px;
+  }
+
+  .table tr > :first-child {
+    padding-left: 16px;
+  }
+
+  .table tr > :last-child {
+    padding-right: 16px;
+  }
+
+  .table thead th {
+    height: 44px;
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .table tbody tr {
+    height: 60px;
+  }
+
+  .table tbody tr + tr {
+    border-top: 1px solid var(--border);
+  }
+
+  .table tbody th {
+    text-align: left;
+  }
+
+  .table .number {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .muted {
+    color: var(--muted-foreground);
+    font-size: 15px;
+  }
+
+  .current {
+    font-size: 17px;
+    font-weight: 800;
+  }
+}
