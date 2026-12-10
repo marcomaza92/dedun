@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { recordActivity } from "@/lib/activity/record";
 import { productKey, saveToCatalog, type Sighting } from "@/lib/catalog/save";
 import { CANDIDATES_PER_STORE } from "@/lib/pricing/batch";
 import { aliasName } from "@/lib/pricing/query";
@@ -112,6 +113,11 @@ export async function rememberChoice(
   });
   await writeMatches(deps.db, itemId, matches);
   await writeAliases(deps.db, { name: row.name, measureId: row.measure_id }, matches);
+  await recordActivity(
+    deps.db,
+    "selected",
+    matches.filter((m) => m.chosenBy === "user").map((m) => m.productId),
+  );
   return { status: "remembered", prices };
 }
 
@@ -266,6 +272,10 @@ export async function refreshItems(
       if (data.length === 0) continue;
     }
     await writeMatches(deps.db, item.id, matches);
+    // A remembered product just joined this list; a new price is not news.
+    if (fromMemory) {
+      await recordActivity(deps.db, "added", matches.map((m) => m.productId));
+    }
   }
   return { status: "done", failed };
 }
