@@ -123,6 +123,9 @@ test("hides a product, undoes it, and shows it again later", async ({ page, requ
   await expect(page.getByText("Ocultaste Leche Entera 1 l.")).toBeVisible();
   await page.getByRole("button", { name: "Deshacer" }).click();
   await expect(card(page, "Leche Entera 1 l")).toBeVisible();
+  // Otherwise the first "hide" satisfies the wait below, and the reload can
+  // overtake the undo and the second "hide".
+  await user.saved({ pinned: false, hidden: false });
 
   await card(page, "Leche Entera 1 l").getByRole("button", { name: "Ocultar" }).click();
   await user.saved({ pinned: false, hidden: true });
