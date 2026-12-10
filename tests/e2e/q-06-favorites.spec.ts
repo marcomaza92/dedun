@@ -436,9 +436,7 @@ test.describe("pin and hide", () => {
 });
 
 test.describe("page states and access", () => {
-  // DED-53: now and then the retry never finishes and the button stays disabled
-  // (4 of 160 runs on this page). Turn on when the bug is fixed.
-  test.fixme("a failed load can be retried", async ({ page, request, baseURL }) => {
+  test("a failed load can be retried", async ({ page, request, baseURL }) => {
     const user = await signIn(page, request, baseURL!);
     await chosen(user, "Yerba 1 kg", 2);
     await user.fail({ listsRead: true });
