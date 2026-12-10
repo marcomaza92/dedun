@@ -21,6 +21,8 @@ const KEYS = {
     `${row.store_product_id}:${row.region_postal_code}:${day(row.fetched_at)}`,
 };
 
+export const catalogProducts = () => tables.products;
+
 /** Makes the prices of these store codes look like they were seen long ago. */
 export function ageSnapshots(storeProductIds) {
   const ids = new Set(
