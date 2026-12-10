@@ -103,6 +103,7 @@ describe("prices of matched products", () => {
     ];
     expect(matchedPrices([match("dino")], entries, now)).toEqual({
       prices: { dino: 100 },
+      pricedAt: { dino: "2026-12-10T01:00:00Z" },
       outdated: false,
     });
   });
@@ -111,6 +112,10 @@ describe("prices of matched products", () => {
     expect(
       matchedPrices([match("dino")], [entry("dino", 90, "2026-12-09T23:00:00Z")], now).outdated,
     ).toBe(true);
-    expect(matchedPrices([match("carrefour")], [], now)).toEqual({ prices: {}, outdated: true });
+    expect(matchedPrices([match("carrefour")], [], now)).toEqual({
+      prices: {},
+      pricedAt: {},
+      outdated: true,
+    });
   });
 });

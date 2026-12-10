@@ -1,3 +1,4 @@
+import { createClient } from "@supabase/supabase-js";
 import { createCarrefourAdapter } from "./carrefour";
 import { createDinoAdapter } from "./dino";
 import {
@@ -6,6 +7,8 @@ import {
   createSupabaseQuota,
   type QuotaStore,
 } from "./limits";
+import { withSavedPrices } from "./saved";
+import { createSupabaseSavedLookups } from "./saved-repository";
 import { createStoreService, type StoreService } from "./service";
 import type { StoreAdapter } from "./types";
 
@@ -39,6 +42,19 @@ function createQuota(): QuotaStore {
  * after checking the session, never with a value the browser sent.
  */
 export function getStoreService(): StoreService {
-  service ??= createStoreService({ adapters: getStoreAdapters(), quota: createQuota() });
+  service ??= createService();
   return service;
+}
+
+function createService(): StoreService {
+  const live = createStoreService({ adapters: getStoreAdapters(), quota: createQuota() });
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !serviceRoleKey) return live;
+  const db = createClient(url, serviceRoleKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  return withSavedPrices(live, createSupabaseSavedLookups(db), (error) => {
+    console.error("[stores] saved Dino prices unavailable", error);
+  });
 }

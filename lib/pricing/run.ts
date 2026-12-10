@@ -1,5 +1,5 @@
 import { STORE_IDS } from "@/lib/stores/types";
-import { normalizeQuery, storesToAsk } from "./query";
+import { isNotSynced, normalizeQuery, storesToAsk } from "./query";
 import {
   BATCH_SIZE,
   type BatchItemResult,
@@ -47,8 +47,19 @@ export function summarize(
     const stores = saved && saved.query === query ? saved.stores : {};
     const answered = STORE_IDS.filter((store) => stores[store] !== undefined).length;
     if (answered === 0) progress.pending++;
-    else if (STORE_IDS.every((store) => stores[store]?.status === "ok")) progress.done++;
-    else progress.failed++;
+    else if (STORE_IDS.every((s) => stores[s]?.status === "ok" || isNotSynced(stores[s]))) {
+      progress.done++;
+      if (STORE_IDS.some((s) => isNotSynced(stores[s]))) {
+        progress.unsynced = (progress.unsynced ?? 0) + 1;
+      }
+    } else progress.failed++;
+    for (const store of STORE_IDS) {
+      const result = stores[store];
+      if (result?.status !== "ok" || !result.saved || result.products.length === 0) continue;
+      if (!progress.savedAt || result.fetchedAt < progress.savedAt) {
+        progress.savedAt = result.fetchedAt;
+      }
+    }
   }
   return progress;
 }
@@ -64,7 +75,10 @@ function mergeResult(
   const stores = { ...kept };
   for (const store of STORE_IDS) {
     const answer = result.stores[store];
-    if (answer && asked.includes(store)) stores[store] = answer;
+    if (!answer || !asked.includes(store)) continue;
+    // Checking for a newer saved price must not lose the one we have.
+    if (answer.status === "error" && stores[store]?.status === "ok") continue;
+    stores[store] = answer;
   }
   return { itemId: result.id, query, stores };
 }

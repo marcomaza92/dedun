@@ -1,5 +1,27 @@
 import { describe, expect, it } from "vitest";
-import { incompleteMessage } from "@/app/(shopping)/lists/_lib/pricing-copy";
+import { dinoPriceAge, incompleteMessage } from "@/app/(shopping)/lists/_lib/pricing-copy";
+
+describe("dinoPriceAge", () => {
+  const now = new Date("2026-12-10T15:00:00Z");
+
+  it("counts calendar days in Córdoba", () => {
+    expect(dinoPriceAge("2026-12-10T04:00:00Z", now).label).toBe("Precio de Dino de hoy");
+    // 23:00 on the 9th in Córdoba.
+    expect(dinoPriceAge("2026-12-10T02:00:00Z", now).label).toBe("Precio de Dino de ayer");
+    expect(dinoPriceAge("2026-12-08T15:00:00Z", now).label).toBe("Precio de Dino de hace 2 días");
+  });
+
+  it("marks a price as old after 7 days", () => {
+    expect(dinoPriceAge("2026-12-03T15:00:00Z", now)).toEqual({
+      label: "Precio de Dino de hace 7 días",
+      old: false,
+    });
+    expect(dinoPriceAge("2026-12-02T15:00:00Z", now)).toEqual({
+      label: "Precio de Dino de hace 8 días (viejo)",
+      old: true,
+    });
+  });
+});
 
 describe("incompleteMessage", () => {
   it("blames a store only for the products it failed on", () => {

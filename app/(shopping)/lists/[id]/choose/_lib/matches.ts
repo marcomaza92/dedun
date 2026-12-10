@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { aliasName } from "@/lib/pricing/query";
 import type { StoreId } from "@/lib/stores/types";
-import type { StorePrices } from "./model";
+import type { PriceDates, StorePrices } from "./model";
 
 // Which store products a list item stands for (`item_matches`), what the user
 // calls them (`aliases`), and the catalog rows behind both. Runs as the
@@ -76,19 +76,23 @@ export function matchedPrices(
   matches: readonly Match[],
   entries: readonly CatalogEntry[],
   now = new Date(),
-): { prices: StorePrices; outdated: boolean } {
+): { prices: StorePrices; pricedAt: PriceDates; outdated: boolean } {
   const today = now.toISOString().slice(0, 10);
   const prices: StorePrices = {};
+  const pricedAt: PriceDates = {};
   let outdated = false;
   for (const match of matches) {
     // One product can have several codes in a store: take the one seen last.
     const latest = entries
       .filter((e) => e.productId === match.productId && e.store === match.store && e.fetchedAt)
       .sort((a, b) => Date.parse(b.fetchedAt!) - Date.parse(a.fetchedAt!))[0];
-    if (latest?.price != null) prices[match.store] = latest.price;
+    if (latest?.price != null) {
+      prices[match.store] = latest.price;
+      pricedAt[match.store] = latest.fetchedAt!;
+    }
     if (!latest || new Date(latest.fetchedAt!).toISOString().slice(0, 10) < today) outdated = true;
   }
-  return { prices, outdated };
+  return { prices, pricedAt, outdated };
 }
 
 /** Replaces what an item stands for. An empty list forgets it. */

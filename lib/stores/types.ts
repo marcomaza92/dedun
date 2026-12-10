@@ -63,8 +63,14 @@ export interface StoreSearchResult {
   region: StoreRegion;
   ranking: Ranking;
   products: StoreProduct[];
-  /** ISO timestamp of the request. */
+  /** ISO timestamp of the request. For saved answers, of the oldest one used. */
   fetchedAt: string;
+  /** The store could not be asked: this is what `pnpm sync:prices` saved. */
+  saved?: true;
+  /** Saved barcode lookups only: when each product was seen, by `storeProductId`. */
+  seenAt?: Record<string, string>;
+  /** Saved barcode lookups only: barcodes nothing is saved for. Unknown, not "not sold". */
+  unsyncedBarcodes?: string[];
 }
 
 export interface RegionCheckItem {
