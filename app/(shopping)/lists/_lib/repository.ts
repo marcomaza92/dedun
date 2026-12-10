@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { recordActivity } from "@/lib/activity/record";
 import { aliasName } from "@/lib/pricing/query";
 import type {
   History,
@@ -270,21 +271,30 @@ export async function recordPurchase(
   };
   if (list.list_items.length === 0) return false;
 
+  const lines = list.list_items.map((item) => ({
+    name: item.name,
+    category: item.category ?? "",
+    quantity: Number(item.quantity),
+    unitPrice: item.unit_price === null ? null : Number(item.unit_price),
+    productId: item.item_matches.find((match) => match.store === store)?.product_id ?? null,
+  }));
   const result = await createPurchase(db, {
     name: list.name,
     date,
     store,
     sourceListId: listId,
     importKey: null,
-    lines: list.list_items.map((item) => ({
-      name: item.name,
-      category: item.category ?? "",
-      quantity: Number(item.quantity),
-      unitPrice: item.unit_price === null ? null : Number(item.unit_price),
-      productId: item.item_matches.find((match) => match.store === store)?.product_id ?? null,
-    })),
+    lines,
   });
-  return result === "imported";
+  if (result !== "imported") return false;
+  await recordActivity(
+    db,
+    "purchased",
+    lines.map((line) => line.productId),
+    // Noon in Córdoba, so the event stays on the day of the purchase.
+    `${date}T12:00:00-03:00`,
+  );
+  return true;
 }
 
 export function importPurchase(db: SupabaseClient, session: PurchaseImport): Promise<ImportResult> {
