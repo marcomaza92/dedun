@@ -23,12 +23,17 @@ export type ChoiceItem = {
   measure: ItemMeasure | null;
   /** What the chosen product costs in each store that sells it. */
   prices: StorePrices;
+  /** When each of those prices was seen in the store. */
+  pricedAt?: PriceDates;
   /** Some of those prices are from before today. */
   outdated: boolean;
 };
 
 /** A store without an entry does not sell the product, as far as we know. */
 export type StorePrices = Partial<Record<StoreId, number>>;
+
+/** ISO timestamps. */
+export type PriceDates = Partial<Record<StoreId, string>>;
 
 /** Which store product was picked. The server reads the rest from the store. */
 export type ProductRef = {
@@ -39,7 +44,15 @@ export type ProductRef = {
   query: string;
 };
 
-export type RememberResult = { status: "remembered"; prices: StorePrices } | { status: "failed" };
+export type RememberResult =
+  | {
+      status: "remembered";
+      prices: StorePrices;
+      pricedAt: PriceDates;
+      /** Stores whose price for this product has not been synced yet. */
+      unsynced: StoreId[];
+    }
+  | { status: "failed" };
 
 export type RefreshResult =
   /** `failed`: known products no store could price right now. */

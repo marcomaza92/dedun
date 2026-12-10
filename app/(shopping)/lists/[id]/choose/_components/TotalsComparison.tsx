@@ -1,5 +1,6 @@
 import { STORE_IDS, type StoreId } from "@/lib/stores/types";
 import { formatMoney, plural } from "../../../_lib/format";
+import { dinoPriceAge, NOT_SYNCED_MESSAGE } from "../../../_lib/pricing-copy";
 import type { Comparison } from "../_lib/choices";
 import type { ChoiceItem } from "../_lib/model";
 import { STORE_NAMES } from "./StoreName";
@@ -36,6 +37,14 @@ function whereToBuy(from: Record<StoreId, ChoiceItem[]>): string {
 const missingLabel = (missing: ChoiceItem[]) =>
   `${missing.length === 1 ? "Falta" : "Faltan"}: ${joined(missing.map(lower))}`;
 
+/** The age of the oldest Dino price among these products. */
+function dinoAge(items: ChoiceItem[]) {
+  const oldest = items.flatMap((item) => item.pricedAt?.dino ?? []).sort(
+    (a, b) => Date.parse(a) - Date.parse(b),
+  )[0];
+  return oldest ? dinoPriceAge(oldest) : null;
+}
+
 type CardProps = {
   id: string;
   title: string;
@@ -43,10 +52,23 @@ type CardProps = {
   cheapest: boolean;
   description: string;
   missing: ChoiceItem[];
+  /** Missing only because the Dino price has not been synced yet. */
+  unsynced?: ChoiceItem[];
+  age?: ReturnType<typeof dinoAge>;
   saving?: number;
 };
 
-function Card({ id, title, total, cheapest, description, missing, saving }: CardProps) {
+function Card({
+  id,
+  title,
+  total,
+  cheapest,
+  description,
+  missing,
+  unsynced = [],
+  age,
+  saving,
+}: CardProps) {
   return (
     <section
       className={`${styles.card} ${cheapest ? styles.best : ""}`}
@@ -64,6 +86,11 @@ function Card({ id, title, total, cheapest, description, missing, saving }: Card
       )}
       <div className={styles.details}>
         {description && <p className={styles.description}>{description}</p>}
+        {age && (
+          <p className={age.old ? `${styles.chip} ${styles.missing}` : styles.description}>
+            {age.label}
+          </p>
+        )}
         {!!saving && (
           <p className={`${styles.chip} ${styles.saving}`}>
             <PiggyBank size={18} />
@@ -76,13 +103,26 @@ function Card({ id, title, total, cheapest, description, missing, saving }: Card
             {missingLabel(missing)}
           </p>
         )}
+        {unsynced.length > 0 && (
+          <p className={`${styles.chip} ${styles.missing}`}>
+            <AlertCircle size={18} />
+            {NOT_SYNCED_MESSAGE}: {joined(unsynced.map(lower))}
+          </p>
+        )}
       </div>
     </section>
   );
 }
 
 /** D-04 "Comparing Store Totals": both stores combined, then each on its own. */
-export default function TotalsComparison({ comparison }: { comparison: Comparison }) {
+export default function TotalsComparison({
+  comparison,
+  unsynced,
+}: {
+  comparison: Comparison;
+  /** Ids of products whose Dino price has not been synced yet. */
+  unsynced: ReadonlySet<string>;
+}) {
   const { chosen, combined, stores, cheapest, saving } = comparison;
   return (
     <div className={styles.cards}>
@@ -93,11 +133,13 @@ export default function TotalsComparison({ comparison }: { comparison: Compariso
         cheapest={cheapest === "combined"}
         description={whereToBuy(combined.from)}
         missing={combined.missing}
+        age={dinoAge(combined.from.dino)}
         saving={cheapest === "combined" ? saving : 0}
       />
       {STORE_IDS.map((store) => {
         const { total, missing } = stores[store];
         const has = chosen.length - missing.length;
+        const waiting = store === "dino" ? missing.filter((item) => unsynced.has(item.id)) : [];
         return (
           <Card
             key={store}
@@ -114,7 +156,9 @@ export default function TotalsComparison({ comparison }: { comparison: Compariso
                   ? "No suma ningún producto."
                   : `Suma solo ${plural(has, "producto", "productos")}.`
             }
-            missing={missing}
+            missing={missing.filter((item) => !waiting.includes(item))}
+            unsynced={waiting}
+            age={store === "dino" ? dinoAge(chosen) : null}
           />
         );
       })}

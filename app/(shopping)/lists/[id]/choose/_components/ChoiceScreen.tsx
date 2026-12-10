@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import EmptyState from "@/app/_components/EmptyState";
 import { priceListBatch } from "@/lib/pricing/actions";
-import { normalizeQuery } from "@/lib/pricing/query";
+import { isNotSynced, isStale, normalizeQuery } from "@/lib/pricing/query";
 import type { ItemPricing, PauseReason } from "@/lib/pricing/types";
 import { STORE_IDS } from "@/lib/stores/types";
 import Button from "../../../_components/Button";
@@ -15,7 +15,7 @@ import ListNotFound from "../../../_components/ListNotFound";
 import screen from "../../../_components/Screen.module.css";
 import { ArrowLeft, Basket, CheckCircle } from "../../../_components/icons";
 import { plural, quantityLabel } from "../../../_lib/format";
-import { pausedMessage, progressLabel } from "../../../_lib/pricing-copy";
+import { NOT_SYNCED_MESSAGE, pausedMessage, progressLabel } from "../../../_lib/pricing-copy";
 import { usePricing } from "../../../_lib/usePricing";
 import * as actions from "../_lib/actions";
 import { compareStores, needsChoice } from "../_lib/choices";
@@ -63,6 +63,8 @@ export default function ChoiceScreen({ listId, initial }: { listId: string; init
   const [started, setStarted] = useState<ReadonlySet<string>>(new Set());
   const [writing, setWriting] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
+  /** Products picked here whose Dino price turned out not to be synced yet. */
+  const [awaitingDino, setAwaitingDino] = useState<ReadonlySet<string>>(new Set());
   const [saving, setSaving] = useState(false);
   const [problem, setProblem] = useState("");
 
@@ -94,8 +96,11 @@ export default function ChoiceScreen({ listId, initial }: { listId: string; init
   const running = pricing.status === "running";
   const { loaded, start } = pricing;
 
-  // Look in the stores as soon as a product has nothing to show.
-  const unpriced = item && !found && !search ? item.id : null;
+  // Look in the stores as soon as a product has nothing to show, or a sync may
+  // have saved something newer since.
+  const outdated =
+    found && STORE_IDS.some((s) => isNotSynced(found.stores[s]) || isStale(found.stores[s]));
+  const unpriced = item && !search && (!found || outdated) ? item.id : null;
   useEffect(() => {
     if (!unpriced || refreshing || !loaded || running || started.has(unpriced)) return;
     setStarted((current) => new Set(current).add(unpriced));
@@ -124,15 +129,28 @@ export default function ChoiceScreen({ listId, initial }: { listId: string; init
   const chosen = comparison.chosen.length;
   const skipped = items.filter((other) => other.matchStatus === "skipped");
   const totals = comparison.stores;
+  const dino = found?.stores.dino;
+  const dinoNotSynced = isNotSynced(dino);
   const failedStores = found
-    ? STORE_IDS.filter((store) => found.stores[store]?.status !== "ok")
+    ? STORE_IDS.filter(
+        (store) => found.stores[store]?.status !== "ok" && !isNotSynced(found.stores[store]),
+      )
     : [];
+  const unsynced = new Set(
+    items
+      .filter(
+        (other) =>
+          other.prices.dino === undefined &&
+          (awaitingDino.has(other.id) || isNotSynced(pricing.results.get(other.id)?.stores.dino)),
+      )
+      .map((other) => other.id),
+  );
   const noOptions = options !== null && options.popular.length === 0;
   const searching =
     !!item &&
     (!!search?.running ||
       (!search && !found && (!loaded || running || !started.has(item.id))) ||
-      (running && noOptions && failedStores.length > 0));
+      (running && noOptions && (failedStores.length > 0 || dinoNotSynced)));
   const view = !item
     ? "done"
     : writing
@@ -196,6 +214,8 @@ export default function ChoiceScreen({ listId, initial }: { listId: string; init
 
     // What this search already says about both stores, shown while we check.
     const prices = { [store]: price };
+    const searched = found?.stores.dino;
+    const dinoSeenAt = searched?.status === "ok" ? searched.fetchedAt : undefined;
     for (const other of STORE_IDS) {
       const result = found?.stores[other];
       const same =
@@ -207,7 +227,14 @@ export default function ChoiceScreen({ listId, initial }: { listId: string; init
 
     const version = await write(() => actions.chooseProduct(target.id, target.version, price));
     if (version === null) return;
-    put(target.id, { matchStatus: "matched", unitPrice: price, version, prices, outdated: false });
+    put(target.id, {
+      matchStatus: "matched",
+      unitPrice: price,
+      version,
+      prices,
+      pricedAt: prices.dino === undefined ? {} : { dino: dinoSeenAt },
+      outdated: false,
+    });
     moveOn(target.id);
 
     setChecking((count) => count + 1);
@@ -215,8 +242,12 @@ export default function ChoiceScreen({ listId, initial }: { listId: string; init
       .rememberChoice(target.id, { store, storeProductId, barcode, query })
       .catch((): RememberResult => ({ status: "failed" }));
     setChecking((count) => count - 1);
-    if (result.status === "remembered") put(target.id, { prices: result.prices });
-    else {
+    if (result.status === "remembered") {
+      put(target.id, { prices: result.prices, pricedAt: result.pricedAt });
+      if (result.unsynced.includes("dino")) {
+        setAwaitingDino((current) => new Set(current).add(target.id));
+      }
+    } else {
       setProblem(
         `Guardamos el precio de “${target.name}”, pero no pudimos recordar el producto para comparar tiendas.`,
       );
@@ -226,7 +257,7 @@ export default function ChoiceScreen({ listId, initial }: { listId: string; init
   const skip = async (target: ChoiceItem) => {
     const version = await write(() => actions.skipProduct(target.id, target.version));
     if (version === null) return;
-    put(target.id, { matchStatus: "skipped", version, prices: {} });
+    put(target.id, { matchStatus: "skipped", version, prices: {}, pricedAt: {} });
     moveOn(target.id);
   };
 
@@ -369,7 +400,7 @@ export default function ChoiceScreen({ listId, initial }: { listId: string; init
             </p>
           ) : chosen > 0 ? (
             <>
-              <TotalsComparison comparison={comparison} />
+              <TotalsComparison comparison={comparison} unsynced={unsynced} />
               <p className={styles.note}>
                 {comparison.chosen.some((other) => other.outdated)
                   ? "Son estimados, con los últimos precios que vimos en Córdoba."
@@ -443,7 +474,9 @@ export default function ChoiceScreen({ listId, initial }: { listId: string; init
         })
       : reason && reason.kind !== "network"
         ? pausedMessage(reason)
-        : failedStores.length === 1
+        : dinoNotSynced
+          ? `${NOT_SYNCED_MESSAGE} y Carrefour no respondió. Lo que ya elegiste está guardado.`
+          : failedStores.length === 1
           ? `${STORE_NAMES[failedStores[0]]} no respondió y la otra tienda no tiene opciones. Lo que ya elegiste está guardado.`
           : "Dino y Carrefour no respondieron. Lo que ya elegiste está guardado.";
     const retry = () => (search ? void searchFor(item.id, search.query) : start());
@@ -459,8 +492,12 @@ export default function ChoiceScreen({ listId, initial }: { listId: string; init
             {view === "empty" ? (
               <EmptyState
                 icon={<SearchX />}
-                title="No encontramos opciones"
-                description="No encontramos suficientes opciones para este producto."
+                title={dinoNotSynced ? NOT_SYNCED_MESSAGE : "No encontramos opciones"}
+                description={
+                  dinoNotSynced
+                    ? "Y en Carrefour no encontramos opciones para este producto."
+                    : "No encontramos suficientes opciones para este producto."
+                }
               />
             ) : (
               <StateMessage
@@ -556,6 +593,11 @@ export default function ChoiceScreen({ listId, initial }: { listId: string; init
               </Button>
             </div>
           )}
+          {!waiting && dinoNotSynced && (
+            <div className={styles.partial} role="status">
+              <p>{NOT_SYNCED_MESSAGE}: estas opciones son de Carrefour.</p>
+            </div>
+          )}
           {waiting || !options ? (
             <SkeletonLists />
           ) : (
@@ -563,8 +605,9 @@ export default function ChoiceScreen({ listId, initial }: { listId: string; init
               <OptionLists
                 key={item.id}
                 options={options}
-                bothStores={failedStores.length === 0}
+                bothStores={failedStores.length === 0 && !dinoNotSynced}
                 selected={selected}
+                dinoSavedAt={dino?.status === "ok" && dino.saved ? dino.fetchedAt : undefined}
                 onSelect={(option) => setSelected(option.key)}
                 onSearchAgain={() => setWriting(true)}
               />
