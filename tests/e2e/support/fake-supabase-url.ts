@@ -4,3 +4,6 @@
  */
 export const FAKE_SUPABASE_PORT = Number(process.env.FAKE_SUPABASE_PORT ?? 54399);
 export const FAKE_SUPABASE_URL = `http://127.0.0.1:${FAKE_SUPABASE_PORT}`;
+
+/** `SYNC_TOKEN` of the app under test, for `/api/sync`. */
+export const FAKE_SYNC_TOKEN = "fake-sync-token";
