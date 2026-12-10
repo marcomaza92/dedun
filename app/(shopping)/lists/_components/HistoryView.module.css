@@ -84,6 +84,11 @@
   gap: 16px;
 }
 
+/* A card on its own, so it must not stretch to the column's height. */
+.past > .card {
+  height: auto;
+}
+
 .table {
   display: none;
 }

@@ -1,0 +1,114 @@
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius-m);
+  background: var(--color-info);
+  color: var(--color-info-foreground);
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.notice svg {
+  flex: none;
+}
+
+.notice p {
+  align-self: center;
+}
+
+.options {
+  min-width: 0;
+  border: 0;
+}
+
+.legend {
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.grid {
+  display: grid;
+  gap: 12px;
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+}
+
+/* An outline-like ring, so choosing does not shift the content. */
+.option:has(.radio:checked) {
+  border-color: var(--primary);
+  box-shadow:
+    0 0 0 2px var(--primary),
+    var(--shadow-card);
+}
+
+.option:has(.radio:focus-visible) {
+  outline: 3px solid var(--ring);
+  outline-offset: 4px;
+}
+
+.radio {
+  position: absolute;
+  opacity: 0;
+}
+
+.mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--muted-foreground);
+  border-radius: 50%;
+  color: transparent;
+}
+
+.radio:checked + .mark {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.count {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.summary {
+  color: var(--muted-foreground);
+  font-size: 15px;
+  line-height: 20px;
+}
+
+@media (min-width: 700px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
