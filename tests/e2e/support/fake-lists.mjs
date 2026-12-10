@@ -1,7 +1,8 @@
 /**
  * The list tables of the Supabase stand-in: just enough of PostgREST for the
  * list screens. Every user has their own rows. Like the real database it bumps
- * `version` on each update and cascades deletes. It does NOT reproduce
+ * `version` on each update, cascades deletes and unlinks purchases from a
+ * deleted list. It does NOT reproduce
  * row-level security: `supabase/tests/rls_lists.sql` covers that.
  */
 import { randomUUID } from "node:crypto";
@@ -84,7 +85,13 @@ function remove(tables, table, doomed) {
       tables[child].filter((row) => ids.has(row[key])),
     );
   if (ids.size === 0) return;
-  if (table === "lists") cascade("list_items", "list_id");
+  if (table === "lists") {
+    cascade("list_items", "list_id");
+    // `on delete set null`: a purchase outlives the list it came from.
+    for (const purchase of tables.purchases) {
+      if (ids.has(purchase.source_list_id)) purchase.source_list_id = null;
+    }
+  }
   if (table === "list_items") cascade("allocations", "item_id");
   if (table === "people") cascade("allocations", "person_id");
 }
