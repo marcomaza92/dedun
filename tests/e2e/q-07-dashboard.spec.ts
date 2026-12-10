@@ -569,9 +569,7 @@ test.describe("journey, page states and access", () => {
     await expect(card(page, "Productos")).toContainText("$ 4.000,00");
   });
 
-  // DED-53: now and then the retry never finishes and the button stays disabled.
-  // Turn on when the bug is fixed.
-  test.fixme("a failed load can be retried", async ({ page, request, baseURL }) => {
+  test("a failed load can be retried", async ({ page, request, baseURL }) => {
     const user = await signIn(page, request, baseURL!);
     const fail = (listsRead: boolean) =>
       request.patch(`${FAKE_SUPABASE_URL}/__fake/users/${user.id}`, {

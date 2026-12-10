@@ -315,9 +315,7 @@ test.describe("empty, loading and error states", () => {
     await expect(row(page, "Pan")).toBeVisible();
   });
 
-  // DED-53: the refresh behind this button sometimes never commits (7 of 160
-  // runs), leaving the button disabled. Turn back on when the bug is fixed.
-  test.fixme("retrying a list that failed to open brings it back", async ({ page }) => {
+  test("retrying a list that failed to open brings it back", async ({ page }) => {
     await failToOpenAList(page);
     await user.fail({});
     await hydrated(page);
