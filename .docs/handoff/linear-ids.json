@@ -226,6 +226,66 @@
   "I-09": {
    "id": "120abe41-0a7c-4388-a6d9-6a9a447cb84f",
    "identifier": "DED-50"
+  },
+  "BUG-05": {
+   "id": "817e2300-e554-449c-9073-15caabc11f07",
+   "identifier": "DED-56"
+  },
+  "BUG-04": {
+   "id": "76e10025-5c11-43b6-af48-c97f9a28843b",
+   "identifier": "DED-55"
+  },
+  "BUG-03": {
+   "id": "012809fc-45c5-42a9-99ba-571af3ac4f44",
+   "identifier": "DED-54"
+  },
+  "BUG-02": {
+   "id": "beea1bf9-4aec-478b-bf6e-84ae21e35c34",
+   "identifier": "DED-53"
+  },
+  "BUG-06": {
+   "id": "e1f6b10d-a6cf-4638-8194-75bbb5bf146d",
+   "identifier": "DED-57"
+  },
+  "DEV-17": {
+   "id": "81f85b69-d561-42e8-a1b8-dca1ea68cbd5",
+   "identifier": "DED-58"
+  },
+  "DEV-18": {
+   "id": "af215c9d-19af-49ba-ae6e-7aac273487c1",
+   "identifier": "DED-59"
+  },
+  "D-08": {
+   "id": "590f64e6-2ee0-4208-9846-6fd9ab535b07",
+   "identifier": "DED-60"
+  },
+  "DEV-19": {
+   "id": "12e0dd1f-da2c-431d-b188-9b936da16325",
+   "identifier": "DED-61"
+  },
+  "Q-10": {
+   "id": "36e3e50a-b510-4dd9-828b-0739a828929a",
+   "identifier": "DED-62"
+  },
+  "Q-11": {
+   "id": "d6388d7c-a699-45e0-9474-3a7b0ce1921d",
+   "identifier": "DED-63"
+  },
+  "Q-12": {
+   "id": "f61827a6-aead-4f20-99b7-3f3fbdc40b10",
+   "identifier": "DED-64"
+  },
+  "DEV-20": {
+   "id": "ce5c2d18-f682-4134-8a02-8ab3804a5365",
+   "identifier": "DED-65"
+  },
+  "DOC-01": {
+   "id": "0b085678-b16e-4b3d-bad2-00ff07463347",
+   "identifier": "DED-66"
+  },
+  "DOC-02": {
+   "id": "a7b92a33-b415-4091-9d64-9eae971597f5",
+   "identifier": "DED-67"
   }
  },
  "relations": [
