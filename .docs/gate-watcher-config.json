@@ -7,8 +7,8 @@
   ],
   "roadmap_doc_id": "f64e5dda-4cdb-4fea-921c-a59b2a0bd5a2",
   "pts_url": "https://linear.app/dedun/document/pts-shopping-assistant-a60875787e6a",
-  "prod_url": "https://dedun-ebon.vercel.app",
-  "staging_url": "",
+  "prod_url": "https://dedunapp.vercel.app",
+  "staging_url": "https://dedunapp-staging.vercel.app",
   "supabase_project_ref": "oiyjafxzfmkiyxcccemw",
   "gate0_issues": [
     "G-01",
@@ -58,6 +58,12 @@
       "DED-23",
       "suggested list",
       "Suggestions with reasons, editable season factors, empty state. PTS section 9."
+    ],
+    [
+      "D-08",
+      "DED-60",
+      "barcode scanner",
+      "Mobile-first shopping mode: pick the store, scan with the camera or type the barcode, correct the shelf price, put it in the cart, running total. States: camera denied, not found, weighed product, save failed. Read the issue description in Linear for the full scope."
     ]
   ],
   "ds_issues": {
@@ -70,7 +76,8 @@
     "D-04": "DS-01",
     "D-05": "DS-01",
     "D-06": "DS-01",
-    "D-07": "DS-01"
+    "D-07": "DS-01",
+    "D-08": "DS-01"
   },
   "design_dev_map": {
     "D-01": [
@@ -121,6 +128,12 @@
         "DEV-05",
         "DEV-04",
         "DEV-11"
+      ]
+    ],
+    "D-08": [
+      "DEV-19",
+      [
+        "DEV-18"
       ]
     ]
   },
@@ -195,6 +208,41 @@
       "DED-48",
       "Translate the interface to Spanish. No English text is visible; html lang is es; lint and build pass",
       "I-02"
+    ],
+    "BUG-02": [
+      "DED-53",
+      "Fix: retry after a failed load sometimes never finishes. Read the issue description in Linear for reproduction steps. The test that exposes it is marked fixme or expected-to-fail in tests/e2e: make it a normal passing test.",
+      "DEV-03"
+    ],
+    "BUG-03": [
+      "DED-54",
+      "Fix: a product added after pricing is reported as a store failure. Read the issue description in Linear for reproduction steps. The test that exposes it is marked fixme or expected-to-fail in tests/e2e: make it a normal passing test.",
+      "DEV-08"
+    ],
+    "BUG-04": [
+      "DED-55",
+      "Fix: split-shop saving compares a price per kilo with a price per pack. Read the issue description in Linear for reproduction steps. The test that exposes it is marked fixme or expected-to-fail in tests/e2e: make it a normal passing test.",
+      "DEV-12"
+    ],
+    "BUG-05": [
+      "DED-56",
+      "Fix: the suggested list drops the measure a product was bought in. If it needs a migration, give it a new unique version after the latest one, add its SQL test, and post the Migration pending marker. Read the issue description in Linear for reproduction steps. The test that exposes it is marked fixme or expected-to-fail in tests/e2e: make it a normal passing test.",
+      "DEV-13"
+    ],
+    "DEV-17": [
+      "DED-58",
+      "Sync Dino prices from any computer with one command (pnpm sync:prices). Read the issue description in Linear first: it holds the scope and acceptance criteria.",
+      "none"
+    ],
+    "DEV-18": [
+      "DED-59",
+      "Price lists from the saved Dino prices when Dino cannot be asked live. Read the issue description in Linear first: it holds the scope and acceptance criteria.",
+      "DEV-17"
+    ],
+    "DEV-19": [
+      "DED-61",
+      "Scan barcodes while shopping, following the D-08 design. Read the issue description in Linear first: it holds the scope and acceptance criteria.",
+      "D-08, DEV-18"
     ]
   },
   "qa_triggers": {
@@ -252,6 +300,21 @@
       ],
       "DED-44",
       "Test the suggested list"
+    ],
+    "Q-10": [
+      [
+        "DEV-17",
+        "DEV-18"
+      ],
+      "DED-62",
+      "Test the Dino price sync"
+    ],
+    "Q-11": [
+      [
+        "DEV-19"
+      ],
+      "DED-63",
+      "Test the barcode scanner"
     ]
   },
   "qa_spawn": {
@@ -294,6 +357,16 @@
       "DED-44",
       "Test the suggested list",
       "DEV-13"
+    ],
+    "Q-10": [
+      "DED-62",
+      "Test the Dino price sync",
+      "DEV-17, DEV-18"
+    ],
+    "Q-11": [
+      "DED-63",
+      "Test the barcode scanner",
+      "DEV-19"
     ]
   },
   "all_dev_keys": [
@@ -310,12 +383,20 @@
     "DEV-11",
     "DEV-12",
     "DEV-13",
-    "DEV-16"
+    "DEV-16",
+    "BUG-02",
+    "BUG-03",
+    "BUG-04",
+    "BUG-05",
+    "DEV-17",
+    "DEV-18",
+    "DEV-19"
   ],
-  "regression_issue": "Q-09",
-  "regression_lid": "DED-45",
-  "staging_issue": "DEV-14",
-  "staging_lid": "DED-46",
+  "regression_issue": "Q-12",
+  "regression_lid": "DED-64",
+  "staging_issue": "DEV-20",
+  "staging_lid": "DED-65",
   "releases": [],
-  "cycle_sequence": []
+  "cycle_sequence": [],
+  "spawn_timeout_seconds": 5400
 }
