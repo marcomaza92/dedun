@@ -20,6 +20,7 @@ import os
 import re
 import subprocess
 import sys
+import urllib.parse
 import urllib.request
 import urllib.error
 from datetime import datetime, timezone
@@ -2174,12 +2175,17 @@ def _download_attachments(attachments: list[dict], issue_key: str) -> list[dict]
     for att in attachments:
         url   = att.get("url", "")
         title = att.get("title", "untitled")
-        if not url:
+        # Attachments can point anywhere (PR links, third-party sites). The API key
+        # goes only to Linear's own upload host, and only over https.
+        parts = urllib.parse.urlsplit(url)
+        if parts.scheme != "https" or parts.netloc != "uploads.linear.app":
             continue
         safe_name = "".join(c if c.isalnum() or c in "-_ " else "_" for c in title).strip().replace(" ", "_") + ".png"
         dest = dest_dir / safe_name
         try:
-            req = urllib.request.Request(url, headers={"Authorization": LINEAR_API_KEY})
+            req = urllib.request.Request(url)
+            # Unredirected: urllib must not forward the key if Linear redirects elsewhere.
+            req.add_unredirected_header("Authorization", LINEAR_API_KEY)
             with urllib.request.urlopen(req, timeout=20) as r:
                 dest.write_bytes(r.read())
             result.append({"title": title, "path": str(dest)})
