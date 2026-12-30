@@ -1,0 +1,4 @@
+# The one place tool versions are set, for local shells and CI.
+[tools]
+node = "26.15.1"
+pnpm = "10.13.1"
